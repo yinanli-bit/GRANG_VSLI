@@ -1,0 +1,48 @@
+# Vivado generated files
+.Xil/
+xsim.dir/
+*.cache/
+*.runs/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.srcs/
+*.jou
+*.log
+*.wdb
+*.wcfg
+*.pb
+*.str
+*.dcp
+*.bit
+*.ltx
+*.xpr
+webtalk*
+
+# Simulation and build outputs
+build/
+out/
+*.vcd
+*.fst
+*.vvp
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# IDE and OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Reference papers
+*.pdf
+
+# Secrets
+.env
+*.pem
+*.key
+.ssh/

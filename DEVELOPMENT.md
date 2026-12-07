@@ -1,0 +1,351 @@
+# ORBGRAND RTL Development Plan
+
+> 研究目标：基于 Abbas 2022 的 ORBGRAND VLSI 架构，完成可复现、可综合、可逐步优化的 SystemVerilog 译码器，并在 Zynq AX7020 上开展架构对比。
+>
+> 本文是开发规范与路线图，不是已完成的 RTL 或实验报告。先实现 V0/V1，再实现 V2；后续优化必须保留可比较的基准版本。
+
+## 1. 文献与项目边界
+
+- **主要硬件参考**：S. M. Abbas et al., *High-Throughput and Energy-Efficient VLSI Architecture for Ordered Reliability Bits GRAND*, IEEE TVLSI, 2022, DOI: [10.1109/TVLSI.2022.3153605](https://doi.org/10.1109/TVLSI.2022.3153605)。重点 Section III、IV、V，Fig.5–11。
+- **算法参考**：K. R. Duffy et al., *Ordered Reliability Bits Guessing Random Additive Noise Decoding*, IEEE TSP, 2022。V0–V3 主要实现 Basic ORBGRAND，不实现多段拟合。
+- **VLSI 方法**：Parhi 教材中的流水线、重定时、并行处理、展开、折叠、算法强度缩减。
+- 开发环境：Windows + VS Code + Codex + Python；已有 Vivado 2025.1。最终面向 AX7020（具体 part/package/speed grade 以实际开发板为准）。
+- 当前不做 AXI、PS、DMA、UART、板级驱动、GUI、复杂构建系统或 UVM。RTL 不依赖厂商 IP，测试代码不进入综合文件列表。
+- 这是一项缩小规模的论文架构复现，非原论文 128 bit、65 nm ASIC 的逐项复刻。
+
+## 2. 初始规格与统一约定
+
+| 参数 | 默认值 | 说明 |
+|---|---:|---|
+| N | 31 | BCH(31,21) |
+| K | 21 | 信息位 |
+| R | 10 | N-K，syndrome 位宽 |
+| Q | 5 | 有符号 LLR 位宽 |
+| FRAC_BITS | 3 | 初始量化小数位数 |
+| LW_MAX | 20 | 最大 logistic weight |
+| HW_MAX | 4 | 最大 Hamming weight；区别于物理并行度 |
+| H | 固定 | 后续可选扩展为运行时加载 |
+| 时钟/复位 | 单时钟、同步高有效 reset | 统一到所有时序模块 |
+
+### 2.1 BCH 与位序
+
+选择二进制 primitive narrow-sense BCH(31,21)，设计距离 5。以 GF(2^5) 本原多项式 `x^5+x^2+1`（0x25）为例，根为 α^1…α^4，生成多项式为：
+
+`g(x) = x^10+x^9+x^8+x^6+x^5+x^3+1`（0x769）。
+
+系统编码：`c(x)=u(x)x^10 + rem(u(x)x^10,g(x))`。软件与 RTL 约定 `codeword[i]` 对应 x^i 系数（i=0…30），信息位为 `codeword[30:10]`。
+
+可构造 H 的第 i 列为 `x^i mod g(x)` 的 10 bit 系数向量，syndrome 的 bit t 对应 x^t。该 H 与上述编码相容，且低 10 列为单位阵。Golden Model 必须独立验证生成多项式、编码和 H 的秩与校验关系；不要直接采用未经确认的网上矩阵。
+
+### 2.2 LLR 与索引
+
+采用 LLR = ln(P(y|1)/P(y|0)) 的符号约定：LLR > 0 判 1，否则判 0；零判 0。BPSK: 0→−1，1→+1。
+采用 5 bit 二补码定点数，初始小数位数为 3；软件量化（四舍五入规则须写清楚）饱和到 [-16,15] 的整数编码。绝对值输出使用 5 bit **无符号** 幅度，正确表示 abs(-16)=16，避免有符号溢出。
+
+- `i` / `ind`：原始位置采用 0-based。
+- `rank` / λ：算法可靠性排名采用 1-based；越小越不可靠。
+- `s_rank = H[:, ind[rank-1]]`：按可靠性重排的校验矩阵列，宽度 R，绝非整数排名本身。
+- 数组槽位可以 0-based，但公式仍保持 1-based；在模块边界明确转换。
+- 精确排序按 `(abs(LLR), original_index)` 升序，平局取原始索引较小者；交换时保留索引与列向量的对应关系。
+
+### 2.3 搜索策略（必须明确，不混为同一种算法）
+
+**STRICT_LW（主基准）**：
+1. 零错误检查。
+2. 候选按 `(LW, HW, λ_P, λ_{P-1}, …, λ_2)` 升序排列，λ_1>λ_2>…>λ_P≥1。
+3. 仅搜索 LW≤LW_MAX、HW≤HW_MAX、λ_1≤N 的候选，选择第一个合法码字。
+
+**ABBAS_SCHEDULE（复现对照）**：
+1. 零错误检查。
+2. 按论文 IV-D，提前检查全部 N 个 HW=1 的候选，若多个命中则选可靠性排名最小者（明确的工程约定）。
+3. 再按 STRICT_LW 中的多比特候选顺序搜索；对同一 LW，HW=2 优先于 HW=3，以适配并行 bus。
+4. 其单比特搜索不限于 LW_MAX，这是与 STRICT_LW 不同的调度；两种策略可能给出不同译码结果。论文未公开完整 tie-break RTL，本项目采用确定性规则，不宣称逐 bit 等同作者私有实现。
+
+V0 为两种策略提供独立参考，V1 默认 STRICT_LW，V2 优先实现 STRICT_LW 等价并行版本，再实现 ABBAS_SCHEDULE 对照配置（可使用独立 wrapper/编译期参数，而非复杂动态模式）。性能对比必须使用相同搜索策略与参数；不同策略单独比较 FER。
+
+零 syndrome 不等于一定恢复了原始发送码字；搜索耗尽应输出失败状态而不是假装译码成功。
+
+## 3. 项目目录（建议）
+
+```text
+orbgrand/
+├── DEVELOPMENT.md          # 本文
+├── README.md               # 运行方法、已验证结果
+├── docs/
+│   ├── references/         # 本地论文 PDF（受版权许可限制，不公开提交）
+│   └── design_notes.md
+├── model/
+│   ├── bch.py
+│   ├── orbgrand.py
+│   ├── generate_vectors.py
+│   └── test_model.py
+├── rtl/
+│   ├── common/
+│   │   ├── bch_config_pkg.sv
+│   │   ├── hard_decision.sv
+│   │   ├── syndrome_calc.sv
+│   │   ├── reliability_sorter.sv
+│   │   └── word_generator.sv
+│   ├── serial/
+│   │   ├── partition_iterator.sv
+│   │   └── decoder_core_serial.sv
+│   ├── abbas/              # V2 时创建
+│   │   ├── partition_scheduler.sv
+│   │   ├── syndrome_windows.sv
+│   │   ├── xor_bus_array.sv
+│   │   ├── priority_encoder.sv
+│   │   └── decoder_core_abbas.sv
+│   └── orbgrand_top.sv
+├── tb/
+│   ├── tb_partition_iterator.sv
+│   ├── tb_orbgrand.sv
+│   └── vectors/
+├── scripts/
+│   └── rtl.f               # RTL 编译顺序；各版本按需使用独立 filelist
+└── .gitignore
+```
+
+V0/V1 阶段只创建实际使用的文件；无需提前填满 V2 目录。不要为每一个 XOR、MUX 或计数器创建无意义的小模块。顶层负责控制与连接，独立模块对应可独立验证、后续可替换的硬件功能。保留基准代码，不在原地覆盖掉对照架构。
+
+## 4. 顶层接口与公共数据流
+
+初版使用整帧并行输入（这是内部实验接口，不代表板级 I/O）。推荐扁平向量形式方便 Vivado 集成：
+
+```systemverilog
+input  logic           clk;
+input  logic           rst;
+input  logic           start;
+input  logic [N*Q-1:0] llr_in;   // 第 i 个 LLR: llr_in[i*Q +: Q]
+output logic           busy;
+output logic           done;
+output logic           decode_fail;
+output logic [N-1:0]   codeword_out;
+output logic [K-1:0]   message_out;
+```
+
+- 只在空闲且 start=1 的上升沿接受一帧并锁存；busy 期间不接受新帧。
+- done 为单周期脉冲；结果及失败标记保持至下一次接受新帧或复位。
+- 成功返回修正后的合法码字和系统信息位；搜索耗尽时 decode_fail=1，保留硬判决向量作为诊断输出（不得当成有效译码）。
+- 单帧串行事务：暂不重叠多帧。初始 syndrome 为零时直接完成，无需排序。
+- 查询计数、译码周期数用于 TB 或轻量可选调试信号，避免为测量引入额外的综合开销。
+
+公共前端：硬判决→初始 syndrome；必要时精确排序并生成 ind 和 sorted_H；核心输入 sc、sorted_H，返回 hit/fail 与排序坐标的错误掩码或翻转索引；公共后端还原原始位置并纠错。
+
+```mermaid
+flowchart TD
+    IN[LLR buffer] --> HD[Hard decision]
+    HD --> SC[Initial syndrome]
+    SC --> Z{sc == 0?}
+    Z -->|yes| OUT[Word generator / output]
+    Z -->|no| SORT[Exact reliability sorter]
+    IN --> SORT
+    H[Fixed H columns] --> SC
+    H --> SORT
+    SORT --> CORE[Replaceable decoder core]
+    SC --> CORE
+    CORE --> OUT
+    HD --> OUT
+    SORT --> OUT
+```
+
+V1/V2 共享前端、后端和接口；核心可通过编译期参数或独立顶层选择，不能将两个核心同时综合为基准。
+
+## 5. V0：软件 Golden Model（第一步）
+
+1. 只用 Python 标准库完成 GF(2) 多项式余数、BCH 系统编码、H 列生成、syndrome、硬判决与可靠性排序。可选 NumPy 用于后续大规模 Monte Carlo，不是基本功能依赖。
+2. 使用 `itertools.combinations` 独立枚举所有满足限制的候选，排序得到 Golden 查询序列。不要复制 RTL 迭代器的实现逻辑作为唯一参考。
+3. 实现两种搜索策略、返回码字/信息位/命中候选/失败/查询数，并用全体码字的穷举或小码型参考验证基本性质。对 n=31 的完整 ML 比较不是当前必需。
+4. 导出可供 SystemVerilog `$readmemh` 读取的十六进制向量及对应预期结果；文件位序、行格式、随机种子、生成命令写入 README。随机测试不依赖外部服务。
+5. 验证 H 的秩为 10、编码输出 syndrome=0；逐列校验和直接多项式余数校验一致。
+
+已通过独立组合枚举核对的确定性检查点（N=31）：
+
+| 参数 | 合法候选数 |
+|---|---:|
+| STRICT_LW，LW≤20，HW≤4（含零模式） | 352 |
+| HW=0 / 1 / 2 / 3 / 4 | 1 / 20 / 90 / 147 / 94 |
+| ABBAS_SCHEDULE（含全部 31 个单比特候选） | 363 |
+| m=20，HW=2 | 9 |
+| m=20，HW=3 | 24 |
+| m=20，HW=4 | 23 |
+
+这些是**候选集合大小**，不是最坏译码时钟周期数。包括排序、窗口准备、控制和输出的周期由实际实现测量。
+
+## 6. V1：串行 RTL Baseline（当前实现目标）
+
+- 精确排序器先选容易实现和验证的逐轮比较/选择排序结构。暂不复制原论文 Bitonic 排序网络。
+- 运行时整数分拆迭代器采用有界计数器/FSM，按既定顺序输出互异、合法的排名；不扫描 `2^N` 全部错误模式、不依赖巨大组合 ROM。先求清晰正确，不追求生成阶段每拍都有候选。
+- 每次最多验证一个候选，直接计算 `sc ^ s[λ1] ^ ... ^ s[λP]`，再做零值检测。
+- 验证 sc=0 快速路径、候选顺序、搜索边界、输出接口与 Golden Model 一致。
+- 先独立测试迭代器的完整候选序列，再测试 decoder core 与全链路；不要让排序错误和分拆错误混在一起。
+
+### V1 完成标准
+
+- 复现 V0 的全部有向测试与固定随机种子测试。
+- 分拆枚举无遗漏、无重复、无非法排名，逐项匹配 352 个参考候选。
+- 每帧 codeword、message、decode_fail 与参考结果一致（对失败帧按接口定义比较）。
+- 使用可用 HDL 工具完成编译、lint 和功能仿真；工具不可用时如实说明未运行，不能声明通过。
+- 记录实际候选生成间隔与时钟周期。V1 暂不声称一个候选必然每周期生成。
+- 保留 V1 可独立构建版本。V0/V1 完成后暂停，审阅代码与波形再开始 V2。
+
+## 7. V2：Abbas 2022 并行 Decoder Core
+
+原论文 Section IV、Fig.5–11 的主架构。目标：复现数据窗口、固定连接、并行 syndrome 检查、二维优先选择和 P>3 的时间复用，而不是直接将所有分拆做成 ROM。
+
+### 7.1 固定连接
+
+数学采用 1-based 地址：
+
+- `SR1[l] = s_(m-l)`，逆序窗口。
+- `SR2[j] = s_j`，正序窗口。
+- `SR3[b] = s_b`。
+- P=2：`check = sc XOR SR1[j] XOR SR2[j]`。
+- P=3：`check = sc XOR SR1[j+b] XOR SR2[j] XOR SR3[b]`。
+- P>3：`check = s_comp XOR SR1[j+b] XOR SR2[j] XOR SR3[b]`。
+
+每个 s 是 R bit 校验矩阵列，j、b、l 是固定物理槽位，rank 是算法可靠性排名，ind 是原始位置。用 `genvar`/`generate` 实现常数连接。不要在每条 lane 中引入动态地址 MUX。
+
+### 7.2 时间复用
+
+对 P>3，Controller 固定 λ4…λP：
+
+`a=λ4; T=sum(λ4…λP); s_comp=sc XOR s_λ4 XOR … XOR s_λP`
+
+窗口映射（我们的延伸推导）：
+
+```text
+SR1[l] = s_(m-T-2a-l)
+SR2[j] = s_(j+a)
+SR3[b] = s_(b+a)
+l      = j+b
+```
+
+对于 P=4、m=20，三个任务分别固定 λ4=1、2、3。对 m=20 的有效候选数检查：
+
+| Bus | HW | λ3（未折叠时） | 有效候选数 |
+|---|---:|---:|---:|
+| 1 | 2 | — | 9 |
+| 2 | 3 | 1 | 8 |
+| 3 | 3 | 2 | 6 |
+| 4 | 3 | 3 | 5 |
+| 5 | 3 | 4 | 3 |
+| 6 | 3 | 5 | 2 |
+
+| Fig.9 时间步 | λ4 | 有效候选数 |
+|---|---:|---:|
+| 1 | 1 | 14 |
+| 2 | 2 | 7 |
+| 3 | 3 | 2 |
+
+m=20 时核心示例含 12、12、5 个 syndrome 槽位。参数化物理阵列按 LW_MAX 和支持范围决定，不能在运行时改变物理规模。对每个 m 验证窗口容量、边界、有效 lane 与完整枚举一致。
+
+论文图中的红色 0 指禁用连接，不应将零数据当成有效 syndrome 检查。计算 `hit = lane_valid && (check == '0)`；有效性仅检查真实算法约束。二维编码器在同一批命中中按查询顺序选择最优先候选，并将当前 m/a/T 与 lane 地址对应到真实翻转排名。若 HW2 与 HW3 同时检查，HW2 优先。
+
+先实现单独的窗口/阵列 TB，覆盖 Fig.5、6、9，再实现控制器和顶层。窗口加载是否能与校验同拍完成需要由 RTL 时序验证；论文的一个 time step 不能未经验证直接当作本实现的一个周期。
+
+### 7.3 复现边界
+
+- V2a：保持前端与 V1 完全相同，验证 STRICT_LW 等价，隔离核心并行收益。
+- V2b：实现 Abbas 全部单比特提前检查（与对应 Golden Model 比较）。
+- V2c：替换前端为精确 Bitonic 排序器；N=31 时可补一个无效输入到 32，保证无效项永远排在有效项之后，不能仅用可能冲突的最大幅度常数。
+- 论文原实现采用 65 nm ASIC、n=128、量化 5 bit；核心无流水线。454 MHz、42.5 Gb/s（高 SNR 平均值）与 9.3 µs 最坏延迟为论文基准设置下报告值，不能用作 FPGA 的目标保证。
+
+## 8. V3 / V4：后续优化（现在不实现）
+
+| 版本 | 方向 | 必须验证 |
+|---|---|---|
+| V3a | XOR/NOR/优先编码流水线、重定时 | 候选及元数据同步、提前终止、Fmax 与平均周期 |
+| V3b | XOR 公共子表达式、平衡 XOR 树、扇出/互连优化 | 实际 LUT/布线时序，非单纯理论 XOR 数 |
+| V3c | 2/3/4 索引核心、lane 折叠/时分复用 | 面积与最坏延迟、候选利用率 |
+| V4a | 精确 top-L 部分排序（STRICT_LW 中 L=min(N,LW_MAX)） | 等价候选顺序、FER 不变 |
+| V4b | 分段近似排序、改进噪声模式生成或 LUT 调度 | FER/BER 与面积、吞吐率重新对比 |
+
+延伸阅读：Condo 2022（固定延迟与 LUT 调度）、Ji 2025（并行噪声序列生成）、Riaz 2025（JSSC 实际芯片、排序与译码重叠）。不要求立即复现。
+
+## 9. SystemVerilog 编码原则
+
+- 采用清晰层次和少量必要模块；模块/文件同名，`snake_case` 信号、`UPPER_CASE` 参数。
+- 时序用 `always_ff` 非阻塞赋值，组合用 `always_comb` 或 `assign`；避免 latch、多驱动、意外符号扩展与截断。
+- 常量可用 `localparam`、`package`；位宽由合理参数决定。限制参数范围并在 README 记录，不为从未计划支持的特殊配置堆叠运行时兜底。
+- **严谨但不做过度防御式编程**：不引入多余异常分支、重复检查、泛型框架、巨型 FSM 或无意义包装层。只保留算法有效性、握手、复位、计数边界等必要逻辑；非法输入/不变量优先在 TB 中用断言检查。
+- 可综合 RTL 禁止延时、动态数组、队列、文件 I/O、不可综合的软件式搜索；必要常量表可离线生成。TB 可使用仿真专用功能。
+- 不添加不存在的功能，不为消除 lint 报警随意禁用检查；明确解释有意的位宽、符号和警告。
+- 关键公式、位序和数据窗口映射用简短注释，避免逐行解释显然的语句。
+- 先实现可测试的最小版本，不提前优化。不承诺无依据的综合、时序或仿真结果。
+
+## 10. 验证与工具流程
+
+### 10.1 必测场景
+
+无错误、单比特错误、低可靠性双/三/四比特候选、LLR 零与最小负数、相同幅度、非连续原始位置、多个 syndrome 命中、无匹配搜索耗尽、最后一个合法候选命中、busy 期间 start、连续帧、复位中断。可构造合法 syndrome/排序列来单测核心，完整系统使用真实 BCH H。
+
+注意：多比特候选被搜到不保证恢复真实码字；TB 的逐帧一致性是与指定算法参考输出比较，BER/FER 则与发送码字比较。
+
+### 10.2 在 VS Code 内开发和测试
+
+推荐扩展（不必同时安装多个提供 HDL 补全的扩展）：
+- [Verilog-HDL/SystemVerilog](https://marketplace.visualstudio.com/items?itemName=mshr-h.veriloghdl)：编辑、语法高亮、lint 工具接入。
+- [Verible](https://marketplace.visualstudio.com/items?itemName=CHIPSAlliance.verible)：可选语言服务、格式化/风格检查。
+- [Verilog/SystemVerilog Tools](https://marketplace.visualstudio.com/items?itemName=AndrewNolte.vscode-system-verilog)：主 HDL 扩展的备选，按需要选用。
+
+扩展本身不能代替仿真器。优先复用已经安装的 Vivado Simulator；若有 WSL2，可选 Verilator 做快速 lint 和仿真。无需为 V0 安装额外 EDA。VS Code 与 Vivado 使用同一份 RTL 文件。
+
+V0 运行测试（从项目根目录）：
+
+```powershell
+python -m unittest discover -s model -p "test_*.py"
+```
+
+在 Vivado 2025.1 环境 PATH 已正确设置时，可调用独立工具；以下为示意，文件列表由实际项目生成：
+
+```powershell
+xvlog -sv <ordered RTL source files> tb/tb_orbgrand.sv
+xelab work.tb_orbgrand -s orbgrand_sim
+xsim orbgrand_sim -R
+```
+
+参考 [AMD UG900 2025.1](https://docs.amd.com/r/2025.1-English/ug900-vivado-logic-simulation/Vivado-Simulator-Quick-Reference-Guide)。
+
+Verilator 可选 lint（已安装且 `rtl.f` 已生成后）：
+
+```bash
+verilator --lint-only --sv -Wall --top-module orbgrand_top -f scripts/rtl.f
+```
+
+### 10.3 何时进入 Vivado
+
+- V0：Python 验证，无需打开 Vivado GUI。
+- V1 各模块：尽早做 compile/lint 和小规模仿真，可从 VS Code 终端调用现有 XSim；不要积累到完整项目才编译。
+- V1 全链路通过：正式在 Vivado 建立 RTL/TB file set，跑 behavioral simulation，检查关键波形；完成第一次综合与资源报告，形成可追溯 baseline。
+- V2 核心/顶层通过：使用与 V1 一致的器件、约束、参数和工具版本运行综合/实现。
+- V3/V4：按优化点单独修改，使用一致 test vectors、时钟约束、实现策略与统计口径评估。
+- 板级集成、实际 I/O、PS/PL 接口放在核心优化之后。
+
+## 11. 性能记录与公平对比
+
+每个版本保留编译/仿真日志、随机种子、版本号、Vivado 时钟约束、报告、架构说明。建议记录：
+
+| 指标 | 口径 |
+|---|---|
+| LUT / FF / BRAM / DSP | 相同器件和综合/实现阶段 |
+| 时序 | WNS、TNS、关键路径；通过约束扫描确认可达 Fmax |
+| 周期数 | 从接受 start 到 done 的时钟间隔，分别统计平均/最坏/分位数 |
+| 候选数量 | 逻辑候选数与物理检查数量分开记录 |
+| 吞吐率 | 单帧非重叠时 k/平均帧处理间隔；多帧时用稳态完成率 |
+| FER / BER | 相同编码、调制、噪声、量化、搜索边界与足够样本 |
+| 功耗/能量 | 一致活动条件与工具估计方法；注明非实测 |
+| 有效 lane 利用率 | 有效候选检查数/可用 lane 时间槽 |
+
+等价优化必须先通过 Golden Model；改变搜索顺序、阈值、近似排序的设计则单独评估 FER，不混为硬件加速。不得直接与 65 nm ASIC 数据做资源或功耗的绝对对比。
+
+## 12. 当前任务与验收
+
+- [ ] 建立最小项目目录、README、RTL 文件清单。
+- [ ] V0：完成 BCH、两种查询策略与独立穷举参考；测试及向量生成通过。
+- [ ] V1a：整数分拆迭代器独立验证。
+- [ ] V1b：串行 syndrome 校验与控制器。
+- [ ] V1c：前端排序、顶层及自检 TB。
+- [ ] 运行可用工具，记录实际命令、通过/失败与未验证项。
+- [ ] 审查 V0/V1，之后才进入 V2。
+
+**开发原则：先保证正确性，再验证论文核心，最后基于真实瓶颈优化。**
