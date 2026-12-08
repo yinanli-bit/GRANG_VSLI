@@ -1,0 +1,29 @@
+COMMAND: wsl -d Ubuntu --cd D:\G3S1\VLSI\Project --exec verilator --lint-only --sv -Wall -Wno-fatal --top-module orbgrand_top -f scripts/rtl.f
+EXIT_CODE: 0
+
+%Warning-PINCONNECTEMPTY: rtl/serial/decoder_core_serial.sv:35:10: Instance pin connected by name with empty reference: 'busy'
+   35 |         .busy(), .done(iter_done), .valid(iter_valid), .lw(iter_lw),
+      |          ^~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.047
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl/orbgrand_top.sv:32:10: Instance pin connected by name with empty reference: 'busy'
+   32 |         .busy(), .done(sort_done), .sorted_ind(sorted_ind), .sorted_h(sorted_h)
+      |          ^~~~
+%Warning-PINCONNECTEMPTY: rtl/orbgrand_top.sv:38:10: Instance pin connected by name with empty reference: 'busy'
+   38 |         .busy(), .done(core_done), .decode_fail(core_fail), .error_mask(error_mask)
+      |          ^~~~
+%Warning-UNUSEDSIGNAL: rtl/serial/decoder_core_serial.sv:22:21: Signal is not used: 'iter_lw'
+                                                              : ... note: In instance 'orbgrand_top.u_core'
+   22 |     wire [LW_W-1:0] iter_lw;
+      |                     ^~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.047
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:8:20: Parameter is not used: 'FRAC_BITS'
+                                                       : ... note: In instance 'orbgrand_top.u_core.u_iterator'
+    8 |     localparam int FRAC_BITS = 3;
+      |                    ^~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.047
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.047 devel rev v5.046-127-g9180eebdb
+- Verilator: Built from 0.169 MB sources in 9 modules, into 0.254 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.110 s (elab=0.004, cvt=0.031, bld=0.000); cpu 0.057 s on 1 threads; allocated 34.707 MB

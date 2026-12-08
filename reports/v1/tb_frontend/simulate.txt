@@ -1,0 +1,28 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_frontend -testplusarg VECTORS=D:/G3S1/VLSI/Project/tb/vectors -tclbatch D:/G3S1/VLSI/Project/scripts/sim.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Tue Dec  8 00:03:02 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_frontend/xsim_script.tcl
+# xsim {tb_frontend} -testplusarg VECTORS=D:/G3S1/VLSI/Project/tb/vectors -autoloadwcfg -tclbatch {D:/G3S1/VLSI/Project/scripts/sim.tcl}
+Time resolution is 1 ps
+source D:/G3S1/VLSI/Project/scripts/sim.tcl
+## log_wave -r /*
+## if {[llength [get_objects -quiet /tb_orbgrand/clk]]} {
+##     open_vcd protocol.vcd
+##     log_vcd /tb_orbgrand/clk /tb_orbgrand/rst /tb_orbgrand/start /tb_orbgrand/busy /tb_orbgrand/done /tb_orbgrand/decode_fail /tb_orbgrand/codeword_out
+## }
+## run all
+FRONTEND frames=299 sort_cycles=465 llr_values=32
+PASS tb_frontend
+$finish called at time : 1399370 ns : File "D:/G3S1/VLSI/Project/tb/tb_frontend.sv" Line 79
+## if {[llength [get_objects -quiet /tb_orbgrand/clk]]} {close_vcd}
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 00:03:05 2026...

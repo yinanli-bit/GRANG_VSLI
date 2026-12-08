@@ -1,0 +1,5 @@
+Time resolution is 1 ps
+TOP frames=299 failed=138 fast=30 min=1 max=990 mean=730.608696 p50=892 p95=990
+PASS tb_orbgrand
+$finish called at time : 2221410 ns : File "D:/G3S1/VLSI/Project/tb/tb_orbgrand.sv" Line 143
+

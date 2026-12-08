@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Tue Dec  8 00:05:15 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/G3S1/VLSI/Project/reports/v1/synthesis/utilization.rpt
+| Design       : orbgrand_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|     Instance     |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| orbgrand_top     |               (top) |       2635 |       2635 |       0 |    0 | 914 |      0 |      0 |          0 |
+|   (orbgrand_top) |               (top) |          2 |          2 |       0 |    0 | 193 |      0 |      0 |          0 |
+|   u_core         | decoder_core_serial |        327 |        327 |       0 |    0 |  73 |      0 |      0 |          0 |
+|     u_iterator   |  partition_iterator |        310 |        310 |       0 |    0 |  27 |      0 |      0 |          0 |
+|   u_sorter       |  reliability_sorter |       2270 |       2270 |       0 |    0 | 648 |      0 |      0 |          0 |
++------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

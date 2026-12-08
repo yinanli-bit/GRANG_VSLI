@@ -22,6 +22,7 @@ webtalk*
 
 # Simulation and build outputs
 build/
+tmp/
 out/
 *.vcd
 *.fst
