@@ -1,0 +1,24 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_ax7020 -tclbatch D:/G3S1/VLSI/Project/board/sim.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  9 13:11:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_ax7020/xsim_script.tcl
+# xsim {tb_ax7020} -autoloadwcfg -tclbatch {D:/G3S1/VLSI/Project/board/sim.tcl}
+Time resolution is 1 ps
+source D:/G3S1/VLSI/Project/board/sim.tcl
+## log_wave -r /tb_ax7020/dut/*
+## run all
+BOARD frames=299 pass=299 fail=0 expected_decode_fail=138 max_cycles=990 total_cycles=218452
+Fatal: board test timeout
+Time: 12 ms  Iteration: 0  Process: /tb_ax7020/Initial76_19  Scope: tb_ax7020  File: D:/G3S1/VLSI/Project/board/tb_ax7020.sv Line: 78
+$finish called at time : 12 ms
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  9 13:11:28 2026...

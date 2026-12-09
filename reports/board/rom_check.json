@@ -1,0 +1,6 @@
+{
+  "frames": 299,
+  "expected_decode_failures": 138,
+  "result": "PASS",
+  "verification": "Independent software decode of each unpacked ROM record"
+}

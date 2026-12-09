@@ -2,7 +2,9 @@
 
 > 研究目标：基于 Abbas 2022 的 ORBGRAND VLSI 架构，完成可复现、可综合、可逐步优化的 SystemVerilog 译码器，并在 Zynq AX7020 上开展架构对比。
 >
-> 本文是开发规范与路线图，不是已完成的 RTL 或实验报告。先实现 V0/V1，再实现 V2；后续优化必须保留可比较的基准版本。
+> 本文是开发规范与路线图。V0/V1 的已运行结果见 README 和 reports/v1。
+> 2026-12-09 新增 V1 布局布线评估与 AX7020 PL 独立测试阶段（第 13 节），完成后等待人工审查；尚不进入 V2。
+> 后续优化必须保留可比较的基准版本。
 
 ## 1. 文献与项目边界
 
@@ -10,7 +12,8 @@
 - **算法参考**：K. R. Duffy et al., *Ordered Reliability Bits Guessing Random Additive Noise Decoding*, IEEE TSP, 2022。V0–V3 主要实现 Basic ORBGRAND，不实现多段拟合。
 - **VLSI 方法**：Parhi 教材中的流水线、重定时、并行处理、展开、折叠、算法强度缩减。
 - 开发环境：Windows + VS Code + Codex + Python；已有 Vivado 2025.1。最终面向 AX7020（具体 part/package/speed grade 以实际开发板为准）。
-- 当前不做 AXI、PS、DMA、UART、板级驱动、GUI、复杂构建系统或 UVM。RTL 不依赖厂商 IP，测试代码不进入综合文件列表。
+- 当前不做 AXI、PS、DMA、UART、嵌入式软件、复杂构建系统或 UVM。译码器 RTL 不依赖厂商 IP，测试代码不进入综合文件列表。
+  2026-12-09 授权的板级阶段仅在 board/ 增加 ROM 自检、PL I/O 和 ILA，ILA 不进入核心 OOC 实验。
 - 这是一项缩小规模的论文架构复现，非原论文 128 bit、65 nm ASIC 的逐项复刻。
 
 ## 2. 初始规格与统一约定
@@ -319,7 +322,7 @@ verilator --lint-only --sv -Wall --top-module orbgrand_top -f scripts/rtl.f
 - V1 全链路通过：正式在 Vivado 建立 RTL/TB file set，跑 behavioral simulation，检查关键波形；完成第一次综合与资源报告，形成可追溯 baseline。
 - V2 核心/顶层通过：使用与 V1 一致的器件、约束、参数和工具版本运行综合/实现。
 - V3/V4：按优化点单独修改，使用一致 test vectors、时钟约束、实现策略与统计口径评估。
-- 板级集成、实际 I/O、PS/PL 接口放在核心优化之后。
+- PS/PL 联合系统放在最终核心架构确定之后。本次提前建立可复用的 PL 独立测试平台，核心 RTL 保持不变。
 
 ## 11. 性能记录与公平对比
 
@@ -340,12 +343,70 @@ verilator --lint-only --sv -Wall --top-module orbgrand_top -f scripts/rtl.f
 
 ## 12. 当前任务与验收
 
-- [ ] 建立最小项目目录、README、RTL 文件清单。
-- [ ] V0：完成 BCH、两种查询策略与独立穷举参考；测试及向量生成通过。
-- [ ] V1a：整数分拆迭代器独立验证。
-- [ ] V1b：串行 syndrome 校验与控制器。
-- [ ] V1c：前端排序、顶层及自检 TB。
-- [ ] 运行可用工具，记录实际命令、通过/失败与未验证项。
+- [x] 建立最小项目目录、README、RTL 文件清单。
+- [x] V0：完成 BCH、两种查询策略与独立穷举参考；测试及向量生成通过。
+- [x] V1a：整数分拆迭代器独立验证。
+- [x] V1b：串行 syndrome 校验与控制器。
+- [x] V1c：前端排序、顶层及自检 TB。
+- [x] 运行可用工具，记录实际命令、通过/失败与未验证项。
 - [ ] 审查 V0/V1，之后才进入 V2。
 
 **开发原则：先保证正确性，再验证论文核心，最后基于真实瓶颈优化。**
+
+## 13. V1 布局布线与 AX7020 PL 独立验证（2026-12-09）
+
+本阶段由用户单独授权，保持 V1 译码器、算法、量化、搜索策略不变；不进行 VLSI 架构优化，
+不开发 V2 或 PS+PL 联合系统，不提交或推送 Git。原始 V1 报告不覆盖。
+
+### 13.1 独立 OOC 实验
+
+- `scripts/implementation.tcl` / `run_impl.py`：在新实验目录中重新综合、opt/place/route，保存 synthesized/placed/routed DCP。
+- `scripts/implementation_reports.tcl`：统一输出资源、Setup/Hold summary、关键路径、route status、DRC、methodology、check_timing、vectorless power。
+- 10 ns 与 20 ns 是独立实现，约束在综合前加入；扫描实验同样使用独立目录、同一源码和默认实现指令。
+- OOC 端口时钟使用明确的 `HD.CLK_SRC` 虚拟全局缓冲位置。数据端口不分配板级管脚，也不编造边界 I/O 时序预算。
+  只将寄存器间时序作为核心评估；OOC 外部接口/时钟模型与真实板级时钟树有区别。
+- 频率扫描的结论是特定工具/器件/约束及单次布局结果下的已测试范围，不宣称全局最优 Fmax。
+- 吞吐率以 K=21 信息位计算，明确区分译码器最小帧间隔与 ROM 自检平台的额外握手周期。
+- 功耗为工具估计，保留其默认活动、环境和置信度报告；不等同实测功耗。
+
+### 13.2 板级测试平台
+
+```mermaid
+flowchart LR
+    CLK[U18 50 MHz] --> TEST[ROM / 自检 FSM / 周期与结果计数]
+    KEY[KEY1 N15] --> SYNC[两级同步复位]
+    SYNC --> TEST
+    TEST -->|LLR/start/reset| DUT[未修改的 orbgrand_top]
+    DUT -->|busy/done/fail/word/message| TEST
+    TEST --> LED[低有效 LED1..4]
+    TEST --> ILA[综合网表插入 ILA]
+    DUT --> ILA
+```
+
+- `board/` 与核心 RTL 分离；内部 299×208-bit 同步 ROM 由现有 Golden 向量打包，不生成新算法期望。
+- 每帧比较完整结果，138 帧预期 decode_fail 也应通过；另外计入实际 decode_fail 数，不能混作硬件错误数。
+- 周期计数只覆盖译码器的接受 start 到输出 done；ROM/FSM 帧间开销单独记录。
+- 超时标记为测试失败并停止，保持结果便于观察；按 KEY1 可清零、取消当前事务并重跑。
+- 正常最终结果为 frames=299、passed=299、failed=0、decode_failures=138、timeouts=0。
+- 官方教程依据：芯片第 28/31/94 页，PL 时钟第 36–37 页，PL LED/KEY 第 58–60 页，
+  LVCMOS33 第 34/103–104 页，JTAG 第 33–35/114–115 页，ILA 第 115–122 页。
+  详细引脚表及 GUI 步骤见 `board/README.md`，不猜测外设参数。
+- 板级系统直接使用板载 50 MHz，20 ns 约束，使用同步高有效内部 reset；ILA 与 BIST 同一自由运行时钟域。
+
+### 13.3 下载与验收
+
+- `board/tb_ax7020.sv` 验证真实 V1、ROM 顺序、结果比较、独立时间戳、自动启动和复位恢复。
+- `board/tb_bist_faults.sv` 验证错误结果/错误 decode_fail/超时都能被平台发现。
+- `board/build.tcl` / `scripts/run_board.py` 创建工程并完成带 ILA 的板级实现。
+  只有 20 ns Setup/Hold 满足、无 routing error、无阻止 bitstream 的 DRC Error，才生成下载文件。
+- `board/program.tcl` / `scripts/program_board.py` 先检查构建文件哈希与门限，再发现器件、下载和保存 ILA 捕获。
+- 必须分别记录 simulation passed、bitstream generated、device programmed、hardware verified 四种状态。
+  没有 JTAG 目标或缺少硬件采样时保留阻塞原因，不能宣称实际板上通过。
+- 原报告快照与受保护文件哈希在 `reports/v1_impl/baseline_snapshot/`；新增核心报告在 `reports/v1_impl/`，板级报告在 `reports/board/`。
+- 最终实测汇总见 README 和 `reports/v1_impl/summary.json`。完成后停止等待人工审查。
+
+本次结果：100 MHz OOC WNS/WHS=0.072/0.156 ns，50 MHz OOC=8.443/0.139 ns；
+独立扫描最高已测通过为 105.263 MHz（9.5 ns），111.111 MHz（9 ns）失败。
+50 MHz 完整板级系统含 ROM/BIST/ILA，WNS/WHS=8.568/0.042 ns，全部可布线网络完成、bitstream DRC 无 Error，
+`.bit/.ltx/routed.dcp` 已生成。原四组 V1 自检及板级自检/故障注入通过。
+用户选择本轮仅交付文件和下载流程，未下载、未实际板上验证；后续手工上板步骤见 board/README.md。

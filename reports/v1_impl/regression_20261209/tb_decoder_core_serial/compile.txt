@@ -1,0 +1,20 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xvlog.bat -sv -i D:\G3S1\VLSI\Project D:\G3S1\VLSI\Project\rtl\common\bch_config_pkg.sv D:\G3S1\VLSI\Project\rtl\common\hard_decision.sv D:\G3S1\VLSI\Project\rtl\common\syndrome_calc.sv D:\G3S1\VLSI\Project\rtl\common\reliability_sorter.sv D:\G3S1\VLSI\Project\rtl\common\word_generator.sv D:\G3S1\VLSI\Project\rtl\serial\partition_iterator.sv D:\G3S1\VLSI\Project\rtl\serial\decoder_core_serial.sv D:\G3S1\VLSI\Project\rtl\orbgrand_top.sv D:\G3S1\VLSI\Project\tb\tb_decoder_core_serial.sv
+EXIT_CODE: 0
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/common/bch_config_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/common/hard_decision.sv" into library work
+INFO: [VRFC 10-311] analyzing module hard_decision
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/common/syndrome_calc.sv" into library work
+INFO: [VRFC 10-311] analyzing module syndrome_calc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/common/reliability_sorter.sv" into library work
+INFO: [VRFC 10-311] analyzing module reliability_sorter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/common/word_generator.sv" into library work
+INFO: [VRFC 10-311] analyzing module word_generator
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/serial/partition_iterator.sv" into library work
+INFO: [VRFC 10-311] analyzing module partition_iterator
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/serial/decoder_core_serial.sv" into library work
+INFO: [VRFC 10-311] analyzing module decoder_core_serial
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/orbgrand_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module orbgrand_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/tb/tb_decoder_core_serial.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_decoder_core_serial

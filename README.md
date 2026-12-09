@@ -1,8 +1,9 @@
-# ORBGRAND V0 / V1
+# ORBGRAND V0 / V1 与 AX7020 PL 测试平台
 
 当前实现为 BCH(31,21) 的 Basic ORBGRAND 软件参考和串行 RTL Baseline。
 已按 [DEVELOPMENT.md](DEVELOPMENT.md) 阅读 Abbas 2022 全文，V1 使用 **STRICT_LW**；
-Python 同时提供 **ABBAS_SCHEDULE**。本次开发停在 V0/V1，等待代码审查。
+Python 同时提供 **ABBAS_SCHEDULE**。2026-12-09 新增 V1 OOC 布局布线评估和可复用的 AX7020 PL 独立测试平台。
+译码器 RTL、算法和参数保持原样；本阶段结束后等待人工审查，尚未进入 V2。
 
 ## 配置与接口
 
@@ -95,8 +96,9 @@ python scripts/run_synth.py --part xc7z020clg400-2
 
 综合脚本创建 `build/vivado_v1/orbgrand_v1.xpr`，正式区分 sources_1 和 sim_1，
 先执行项目模式 behavioral simulation，再执行 OOC synthesis 和资源/时序/DRC 报告。
-`constraints/baseline.xdc` 仅指定 10 ns 时钟，器件是暂定参考型号，尚未确认实际板卡封装/速度等级。
-没有板级引脚、I/O 延时约束或实现结果。报告在 [reports/v1/synthesis](reports/v1/synthesis)。
+原 V1 `constraints/baseline.xdc` 仅指定 10 ns 时钟；该历史 OOC 综合实验没有板级引脚约束。
+器件型号已在本次 AX7020 官方教程第 94 页确认。原始报告保留在 [reports/v1/synthesis](reports/v1/synthesis)，
+新增布局布线/板级实验见后文，各自独立保存。
 
 仿真后可用 Vivado 打开 `build/tb_orbgrand/tb_orbgrand.wdb` 查看 RTL 内部波形。
 协议 VCD 为 `build/tb_orbgrand/protocol.vcd`。
@@ -173,7 +175,7 @@ python scripts/run_synth.py --part xc7z020clg400-2
 Vivado 还报告 OOC 时钟位置缺失、排序器 primitives 较多不适于直接 floorplan，以及未启用并行综合等提示；
 未为消除这些提示增加板级逻辑或修改综合策略。
 
-## 已知限制与待审查项
+## 原 V1 基线限制
 
 - 只支持固定 BCH(31,21)、5-bit LLR、LW≤20、HW≤4，未实现运行时 H 加载、其他码长或其他 RTL 搜索策略。
 - 顺序排序器的动态读写 MUX 和寄存器开销较大，465 拍排序占短搜索帧的主要延迟；保留其作为 V1 基准。
@@ -181,6 +183,151 @@ Vivado 还报告 OOC 时钟位置缺失、排序器 primitives 较多不适于�
   1 条 `UNUSEDSIGNAL` 是仅供观察的 `iter_lw`；1 条 `UNUSEDPARAM` 是用于说明定点规格的 `FRAC_BITS`。
   使用 `-Wno-fatal` 保留全部诊断，没有关闭对应检查；直接使用默认 `-Wall` 会因这些警告返回非零。
 - 项目模式波形窗口无法显示整个 151,294-bit TB 参考数组，XSim 会提示显示/日志大小限制；RTL 信号仍记录在 WDB，功能检查通过。
-- OOC 缺少实际时钟缓冲位置及 I/O 时序预算，DRC 提示 Zynq PS7 缺失；这些保持为独立译码核心的集成待办。
-  10 ns 下仍有负 WNS；尚未做布局布线、板上验证、Fmax 扫描、功耗或大样本 FER/BER 测量。
-- V2 Abbas 并行阵列、Bitonic 排序以及 V3/V4 优化均未实现。请先审查 V0/V1 的 RTL、TB 和波形。
+- 原综合 OOC 缺少实际时钟缓冲位置及 I/O 时序预算，DRC 提示 Zynq PS7 缺失。
+  原报告的 10 ns 综合 WNS 为负；新增布局布线结果单独报告，保留该历史数据。
+- V2 Abbas 并行阵列、Bitonic 排序以及 V3/V4 优化均未实现。
+
+## V1 布局布线评估（2026-12-09）
+
+本次新增流程没有修改 `rtl/` 的任何文件。现有 V1 仿真/综合报告及其本地修改均保留，
+起始快照和 SHA-256 清单在 [baseline_snapshot](reports/v1_impl/baseline_snapshot)。
+正式比较使用综合前已经加入周期约束的独立实验；Vivado 2025.1、`xc7z020clg400-2`、默认 opt/place/route 指令、最多两线程。
+
+```powershell
+python scripts/run_impl.py --period 10 --name review_ooc_10ns
+python scripts/run_impl.py --period 20 --name review_ooc_20ns
+python scripts/run_impl.py --period 9.5 --name review_ooc_scan_9p5ns
+python scripts/summarize_impl.py
+```
+
+实验名必须新建，已有目录不会覆盖。实现流程重新综合，然后执行 `opt_design`、`place_design`、`route_design`。
+各阶段 DCP 在 `build/v1_impl/<实验名>/`；统一报告在 `reports/v1_impl/<实验名>/`，包括：
+utilization、Setup/Hold timing_summary、critical_setup/hold、route_status、DRC、methodology、check_timing、power。
+[summary.json](reports/v1_impl/summary.json) 和 [summary.csv](reports/v1_impl/summary.csv) 从实际报告生成。
+
+| 实验 | 时钟条件 | LUT / FF | BRAM / DSP | WNS / TNS (ns) | WHS / THS (ns) | 结果 |
+|---|---|---:|---:|---:|---:|---|
+| 原 V1 综合 | 100 MHz / 10 ns | 2635 / 914 | 0 / 0 | −0.303 / −9.452 | 未报告完整 Hold | 综合完成；Setup 估计未达标 |
+| OOC 正式布局布线 | 100 MHz / 10 ns | 2599 / 914 | 0 / 0 | 0.072 / 0 | 0.156 / 0 | 通过内部 Setup/Hold |
+| OOC 正式布局布线 | 50 MHz / 20 ns | 2597 / 914 | 0 / 0 | 8.443 / 0 | 0.139 / 0 | 通过内部 Setup/Hold |
+| OOC 扫描 | 125 MHz / 8 ns | 2633 / 914 | 0 / 0 | −0.731 / −24.348 | 0.115 / 0 | Setup 失败 |
+| OOC 扫描 | 111.111 MHz / 9 ns | 2624 / 914 | 0 / 0 | −0.321 / −7.478 | 0.124 / 0 | Setup 失败 |
+| OOC 扫描 | 105.263 MHz / 9.5 ns | 2607 / 914 | 0 / 0 | 0.276 / 0 | 0.116 / 0 | 通过内部 Setup/Hold |
+
+正式 10 ns 目录为 `ooc_10ns_constrained`，20 ns 为 `ooc_20ns`。
+`ooc_10ns` 是保留的流程检查实验，周期在综合后加入，不用于正式频率比较。
+扫描的各次实现互相独立，不用修改同一个已布线 DCP 的时钟来冒充重新实现。
+各正式实验 routing errors=0；OOC 数据端口没有 PartPin 位置和 I/O 时序预算，
+因此 212 条缺少边界延时的 methodology 提示保留。`HD.CLK_SRC=BUFGCTRL_X0Y0` 是虚拟父级时钟来源，
+不是板级引脚；这里的通过仅涵盖孤立译码器内部路径，不代表完整系统时序或板上验证。
+
+10 ns 最差 Setup 路径为 `u_core/u_iterator/lambda4_reg[3]/C` → `u_core/error_mask_reg[15]/CE`，
+Hold 为顶层 FSM 到 decode_fail 寄存器；20 ns 同样以候选产生至命中控制为关键路径。
+按同一次布线结果的 `1000/(period−WNS)` 计算，10 ns 拓扑的 Setup 频率估计约 100.73 MHz；
+这不是重新布局后的最大频率保证。独立扫描的最高已测通过频率是 **105.263 MHz（9.5 ns）**，
+111.111 MHz（9 ns）失败；9.0–9.5 ns 之间未进一步细扫。单次布局结果不保证随约束严格单调，也不代表所有布局种子的全局最优值。
+扫描图见 [clock_scan.png](reports/v1_impl/clock_scan.png)，可用 `python scripts/plot_impl.py`（可选 matplotlib）重建。
+
+译码周期没有变化。299 帧平均 730.608696 拍、最大 990 拍：
+
+| 条件 | 平均 / 最大译码延迟 | 最小帧间隔下的信息吞吐率 |
+|---|---:|---:|
+| 100 MHz OOC | 7.3061 / 9.9000 µs | 2.8704 Mbit/s |
+| 50 MHz OOC | 14.6122 / 19.8000 µs | 1.4352 Mbit/s |
+
+吞吐率使用 K=21 和平均帧间隔 `平均译码周期+1`，是该功能测试集下的调度换算，
+不包含原 TB 人为插入的空闲周期，也不是某个 Eb/N0 下的统计性能。
+未满足时序的扫描点不报告为有效吞吐率。
+
+100/50 MHz OOC 的 vectorless 总片上功耗估计分别为 0.149/0.126 W。
+50 MHz 的动态/静态为 0.023/0.103 W，环境默认 25°C、250 LFM、无散热片、typical process，置信度 Medium，
+没有 SAIF 活动文件。这些是工具默认条件下包含器件静态项的估计，不是 AX7020 电源实测，也不用于与论文 ASIC 作绝对对比。
+
+## AX7020 50 MHz PL 独立测试
+
+板级文件和操作说明见 [board/README.md](board/README.md)，其中记录官方教程页码、完整引脚表、系统框图、ILA 探针格式及详细 GUI 下载步骤。
+本平台使用 U18 上的实际 50 MHz；KEY1 N15 复位；低有效 LED 使用 M14/M15/K16/J16；全部 I/O 为 LVCMOS33。
+依据为教程第 28/31/34/36–37/58–60/94/103–104 页，未猜测板卡参数。
+
+```powershell
+python -m board.generate_rom
+python -m board.verify_rom
+python scripts/run_board_sim.py --tb tb_ax7020 --name review_board_sim
+python scripts/run_board_sim.py --tb tb_bist_faults --name review_fault_sim
+python scripts/run_board.py --name review_ax7020_50mhz
+python scripts/program_board.py --probe
+python scripts/program_board.py --build build/board/review_ax7020_50mhz
+```
+
+新 ROM 复用原始 299 帧向量及期望结果。BIST 比较整个 `{decode_fail,message,codeword}`，
+正常时 pass_count=299、fail_count=0；138 次预期 decode_fail 另行计数。
+时钟周期计数、frame/pass/fail/decode_fail/timeout 计数及最后结果经 ILA 观察。
+超时门限 2048 拍，超时停止并保持译码器复位；按 KEY1 清零和重跑。
+板级握手的帧间开销为 3 拍，50 MHz 下按同一测试集换算的信息吞吐率约 1.4313 Mbit/s。
+
+已执行的验证：独立 Python 对打包 ROM 重新译码 299 帧通过；50 MHz 自检 TB 的全部帧、独立周期时间戳、自动启动和复位恢复通过；
+错误码字、错误 decode_fail 和缺失 done 的故障注入均被发现；CSV 检查器的 3 个人工夹具测试通过。
+最终行为仿真日志为 `reports/board/simulation/tb_ax7020_filelist` 和 `tb_bist_faults`。
+测试平台用独立边沿时间戳检查周期计数，不将 V1 的延迟常数写进通过条件，方便后续替换核心。
+早期 TB 的复位等待方式未按时结束，改为时钟边沿采样后通过；失败诊断日志仍保留。
+板级 lint 0 error、11 条保留警告，其中新增的 INIT 警告对应 FPGA 配置初始化，5 条未使用总线对应综合后连接的 ILA。
+
+下载脚本只接受已通过 20 ns Setup/Hold、无 routing error、无阻挡 bitstream DRC 的构建，并校验文件哈希。
+会分别记录 `programmed` 与 `hardware_verified`，采不到实际硬件结果时不会报告板上通过。
+当前 JTAG 检测没有发现下载目标，记录见 `reports/board/hardware/probe_checked/status.json`；
+可能需要检查供电、USB-JTAG 接口、线缆或驱动，现有证据无法进一步区分原因。
+用户随后选择本轮仅交付文件和下载流程，因此本轮未执行 Program Device、未进行实际板上验证。
+
+最终板级构建为 **`ax7020_50mhz_ila`**，报告位于
+[reports/board/implementation/ax7020_50mhz_ila](reports/board/implementation/ax7020_50mhz_ila)。
+
+| 板级项目 | 50 MHz / 20 ns 结果 |
+|---|---:|
+| LUT / FF | 4,372 / 4,330 |
+| BRAM / DSP | 10 RAMB36 + 1 RAMB18（10.5 个 36K 等效）/ 0 |
+| WNS / TNS | 8.568 / 0 ns |
+| WHS / THS | 0.042 / 0 ns |
+| 可布线网络 / 已完成网络 / routing errors | 7,777 / 7,777 / 0 |
+| 未约束内部端点 | 0 |
+| bitstream DRC | 0 Error，5 条 Warning 保留 |
+| 总片上 / 动态 / 静态功耗估计 | 0.124 / 0.018 / 0.107 W（显示值有独立舍入） |
+| behavioral simulation | 299 帧通过，预期 decode_fail=138，测试 fail=0，timeout=0 |
+| bitstream generated / device programmed / hardware verified | 是 / 否 / 否 |
+
+最终下载文件：
+
+- [ax7020_bist.bit](build/board/ax7020_50mhz_ila/ax7020_bist.bit)
+- [ax7020_bist.ltx](build/board/ax7020_50mhz_ila/ax7020_bist.ltx)
+- [routed.dcp](build/board/ax7020_50mhz_ila/routed.dcp)
+- [ax7020_bist.xpr](build/board/ax7020_50mhz_ila/ax7020_bist.xpr)
+
+后续连接开发板后可直接执行（本轮未执行此下载命令）：
+
+```powershell
+python scripts/program_board.py --build build/board/ax7020_50mhz_ila
+```
+
+`ready_to_program.json` 保存 bit/LTX/DCP 哈希和已通过的实现门限。
+本次完整板级实现复用了 `ax7020_50mhz_release` 的匹配综合工程，再在新目录保存 ILA 约束并完成 opt/place/route/bitgen；
+使用 `--from-project` 时脚本核对 RTL/XDC/ROM 源哈希，不允许将修改后的 RTL 与旧综合结果混用。
+默认不指定该选项时会自动从源码执行完整综合。
+ILA 自动插入需要已保存的工程综合 run 和专用 debug XDC，本次最终流程使用 `save_constraints -force` 写入新建的 debug 文件，
+没有向 `board/ax7020.xdc` 写入 ILA 约束，原 V1 约束保持原样。板级 XDC 当前字节哈希与构建前记录存在文本格式差异，
+已用综合/布线 DCP 内保存的原约束逐行复核一致；原 provenance 保留，核对结果见最终复核记录。
+早期工具参数诊断和失败实验完整保留在独立目录。
+
+5 条 DRC Warning 为厂商 Debug Hub 中的 3 条 PDCN-1569、1 条无可布线负载提示 RTSTAT-10、1 条 Zynq PS7 提示 ZPS7-1；
+methodology 保留 Debug Hub 的 4 条异步复位 LUT 提示和 2 条 XDC 对象查找效率提示。
+这些没有降级或关闭。异步按钮与静态 LED 的时序例外在 XDC 中显式说明，其余内部路径受检查。
+带 BIST/ILA 的 vectorless 功耗估计低于裸 OOC，并不能说明增加这些逻辑更省电：两者的边界、默认活动传播和静态器件项不同，
+未使用真实运行 SAIF，也未测量板卡供电。
+
+新增 OOC、板级构建及板级仿真脚本均接受 `--rtl-filelist`，默认 `scripts/rtl.f`。
+后续核心版本提供同名 `orbgrand_top` 和相同端口契约，通过独立 RTL 文件列表选择；无需修改 ROM、自检 FSM、计数器或板级引脚。
+文件列表中的相对源码路径按仓库根目录解析。这里只提供版本选择入口，未创建 V2 实现。
+已报告实验的执行脚本快照在 `reports/v1_impl/flow_snapshot/` 和板级报告的 `build_script_used.tcl`，便于追溯。
+完整实验分类和早期诊断说明见 [EXPERIMENTS.md](reports/v1_impl/EXPERIMENTS.md)。
+最终文件保护、仿真、产物哈希、引脚/约束与硬件状态核对见 [validation_platform.json](reports/v1_impl/validation_platform.json)。
+
+原始 V1 基线、OOC、带 ROM/ILA 的完整板级系统属于不同资源和功耗口径。
+本次未做 FER/BER 大样本统计、板级电源测量或 PS+PL 联合开发；完成后停止等待人工审查。

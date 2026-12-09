@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Tue Dec  8 00:05:20 2026
+| Date         : Tue Dec  8 23:48:41 2026
 | Host         : liyinan running 64-bit major release  (build 9200)
 | Command      : check_timing -verbose -file D:/G3S1/VLSI/Project/reports/v1/synthesis/check_timing.rpt
 | Design       : orbgrand_top

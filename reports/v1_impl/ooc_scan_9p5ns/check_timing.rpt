@@ -1,0 +1,312 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Wed Dec  9 13:35:09 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : check_timing -verbose -file D:/G3S1/VLSI/Project/reports/v1_impl/ooc_scan_9p5ns/check_timing.rpt
+| Design       : orbgrand_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (157)
+6. checking no_output_delay (55)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (157)
+--------------------------------
+ There are 157 input ports with no input delay specified. (HIGH)
+
+llr_in[0]
+llr_in[100]
+llr_in[101]
+llr_in[102]
+llr_in[103]
+llr_in[104]
+llr_in[105]
+llr_in[106]
+llr_in[107]
+llr_in[108]
+llr_in[109]
+llr_in[10]
+llr_in[110]
+llr_in[111]
+llr_in[112]
+llr_in[113]
+llr_in[114]
+llr_in[115]
+llr_in[116]
+llr_in[117]
+llr_in[118]
+llr_in[119]
+llr_in[11]
+llr_in[120]
+llr_in[121]
+llr_in[122]
+llr_in[123]
+llr_in[124]
+llr_in[125]
+llr_in[126]
+llr_in[127]
+llr_in[128]
+llr_in[129]
+llr_in[12]
+llr_in[130]
+llr_in[131]
+llr_in[132]
+llr_in[133]
+llr_in[134]
+llr_in[135]
+llr_in[136]
+llr_in[137]
+llr_in[138]
+llr_in[139]
+llr_in[13]
+llr_in[140]
+llr_in[141]
+llr_in[142]
+llr_in[143]
+llr_in[144]
+llr_in[145]
+llr_in[146]
+llr_in[147]
+llr_in[148]
+llr_in[149]
+llr_in[14]
+llr_in[150]
+llr_in[151]
+llr_in[152]
+llr_in[153]
+llr_in[154]
+llr_in[15]
+llr_in[16]
+llr_in[17]
+llr_in[18]
+llr_in[19]
+llr_in[1]
+llr_in[20]
+llr_in[21]
+llr_in[22]
+llr_in[23]
+llr_in[24]
+llr_in[25]
+llr_in[26]
+llr_in[27]
+llr_in[28]
+llr_in[29]
+llr_in[2]
+llr_in[30]
+llr_in[31]
+llr_in[32]
+llr_in[33]
+llr_in[34]
+llr_in[35]
+llr_in[36]
+llr_in[37]
+llr_in[38]
+llr_in[39]
+llr_in[3]
+llr_in[40]
+llr_in[41]
+llr_in[42]
+llr_in[43]
+llr_in[44]
+llr_in[45]
+llr_in[46]
+llr_in[47]
+llr_in[48]
+llr_in[49]
+llr_in[4]
+llr_in[50]
+llr_in[51]
+llr_in[52]
+llr_in[53]
+llr_in[54]
+llr_in[55]
+llr_in[56]
+llr_in[57]
+llr_in[58]
+llr_in[59]
+llr_in[5]
+llr_in[60]
+llr_in[61]
+llr_in[62]
+llr_in[63]
+llr_in[64]
+llr_in[65]
+llr_in[66]
+llr_in[67]
+llr_in[68]
+llr_in[69]
+llr_in[6]
+llr_in[70]
+llr_in[71]
+llr_in[72]
+llr_in[73]
+llr_in[74]
+llr_in[75]
+llr_in[76]
+llr_in[77]
+llr_in[78]
+llr_in[79]
+llr_in[7]
+llr_in[80]
+llr_in[81]
+llr_in[82]
+llr_in[83]
+llr_in[84]
+llr_in[85]
+llr_in[86]
+llr_in[87]
+llr_in[88]
+llr_in[89]
+llr_in[8]
+llr_in[90]
+llr_in[91]
+llr_in[92]
+llr_in[93]
+llr_in[94]
+llr_in[95]
+llr_in[96]
+llr_in[97]
+llr_in[98]
+llr_in[99]
+llr_in[9]
+rst
+start
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (55)
+--------------------------------
+ There are 55 ports with no output delay specified. (HIGH)
+
+busy
+codeword_out[0]
+codeword_out[10]
+codeword_out[11]
+codeword_out[12]
+codeword_out[13]
+codeword_out[14]
+codeword_out[15]
+codeword_out[16]
+codeword_out[17]
+codeword_out[18]
+codeword_out[19]
+codeword_out[1]
+codeword_out[20]
+codeword_out[21]
+codeword_out[22]
+codeword_out[23]
+codeword_out[24]
+codeword_out[25]
+codeword_out[26]
+codeword_out[27]
+codeword_out[28]
+codeword_out[29]
+codeword_out[2]
+codeword_out[30]
+codeword_out[3]
+codeword_out[4]
+codeword_out[5]
+codeword_out[6]
+codeword_out[7]
+codeword_out[8]
+codeword_out[9]
+decode_fail
+done
+message_out[0]
+message_out[10]
+message_out[11]
+message_out[12]
+message_out[13]
+message_out[14]
+message_out[15]
+message_out[16]
+message_out[17]
+message_out[18]
+message_out[19]
+message_out[1]
+message_out[20]
+message_out[2]
+message_out[3]
+message_out[4]
+message_out[5]
+message_out[6]
+message_out[7]
+message_out[8]
+message_out[9]
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+

@@ -1,0 +1,8 @@
+test_complete_fixture (test_capture_checker.CaptureCheckerTests.test_complete_fixture) ... ok
+test_failed_fixture_rejected (test_capture_checker.CaptureCheckerTests.test_failed_fixture_rejected) ... ok
+test_incomplete_fixture_rejected (test_capture_checker.CaptureCheckerTests.test_incomplete_fixture_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.019s
+
+OK

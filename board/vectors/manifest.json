@@ -1,0 +1,12 @@
+{
+  "frames": 299,
+  "width_bits": 208,
+  "layout": "LLR[154:0], expected_word[185:155], expected_message[206:186], expected_decode_fail[207]",
+  "expected_decode_failures": 138,
+  "source_sha256": {
+    "llrs.mem": "474ed394f4528e5de1aa84230bcfd6726344bc585ebe81a23d6d6f818394f417",
+    "expected.mem": "f7b1ed7b9ede09701eba775db42f53a58d5922107622ed0745c5d102389bfe76",
+    "manifest.json": "23769cd6790630c3b3b1302089aee684fce1fd192130215599bfc9144f443261"
+  },
+  "rom_sha256": "330d2c47ca1800e8b6d801f574b58ba9f0c8650b033d6959f1415c29844ac4ab"
+}

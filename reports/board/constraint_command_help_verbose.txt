@@ -1,0 +1,295 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\vivado.bat -mode batch -nojournal -source D:/G3S1/VLSI/Project/tmp/vivado_help.tcl
+EXIT_CODE: 0
+
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  9 13:35:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source D:/G3S1/VLSI/Project/tmp/vivado_help.tcl
+# puts [help save_constraints_as]
+save_constraints_as
+
+Description: 
+Save current design's constraints as a new set of constraints files
+
+Syntax: 
+save_constraints_as  [-dir <arg>] [-target_constrs_file <arg>] [-quiet]
+                     [-verbose] <name>
+
+Usage: 
+  Name                    Description
+  -----------------------------------
+  [-dir]                  Directory to save constraints to
+  [-target_constrs_file]  Target constraints file for the new fileset
+  [-quiet]                Ignore command errors
+  [-verbose]              Suspend message limits during command execution
+  <name>                  Name of the new constraints fileset
+
+Categories: 
+Project
+
+Description:
+
+  Copies the active constraints set to create a new constraints set, with
+  local copies of any constraints files that are part of the constraints set.
+  You can also specify a new constraints file to use as the target for the
+  copied constraints set.
+
+  Use this command to save changes to the constraints in a design without
+  affecting the current constraints files. This allows you to do some
+  "what-if" type development of design constraints.
+
+  Note: The new constraint set created by the save_constraints_as command
+  will not be active in the design, although it will be referenced by the
+  design. To make the constraints set active you must set the constrset
+  property to point to the new constraints set for specific runs. See the
+  example below.
+
+Arguments:
+
+  -dir <arg> - (Optional) The directory into which constraints files are
+  saved. If the directory is not specified, the new constraints set is
+  located in the project sources directory. The constraints files from the
+  active constraints set are copied into the specified directory.
+
+  -target_constrs_file <arg> - (Optional) Specifies a new target constraints
+  file for the new constraints fileset. If a path is not specified as part of
+  the file name, the file will be created in the fileset directory.
+
+  Note: You must specify the .xdc file extension, or the command will report
+  a warning that the filetype is invalid, and cannot be set to the target
+  constraint set. In this case, the existing target constraints file will be
+  used as the target.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <name> - (Required) The name of the constraints set to write.
+
+Examples:
+
+  The following example saves the active constraints set into a new
+  constraints set called constrs_2, and copies any constraints files into the
+  specified directory, as well as creating a new target constraints file for
+  the constraints set:
+
+    save_constraints_as -dir C:/Data/con1 \  
+       -target_constrs_file rev1.xdc constrs_2 
+    
+
+  The following example saves the active constraints set as a new constraints
+  set called newCon2, and copies any constraint files into the newCon2
+  constraint directory under project sources. The constrset property for the
+  specified synthesis and implementation runs are then set to point to the
+  new constraints set:
+
+    save_constraints_as newCon2  
+    set_property CONSTRSET newCon2 [get_runs synth_1]  
+    set_property CONSTRSET newCon2 [get_runs impl_1] 
+    
+
+  Note: The constraints set is not active in the design until it has been set
+  to active for the current runs.
+
+See Also:
+
+   *  save_constraints
+
+# puts [help save_constraints]
+save_constraints
+
+Description: 
+Save the current design's constraints
+
+Syntax: 
+save_constraints  [-force] [-quiet] [-verbose]
+
+Usage: 
+  Name        Description
+  -----------------------
+  [-force]    Force constraints save, overwriting the target and source XDC 
+              if necessary
+  [-quiet]    Ignore command errors
+  [-verbose]  Suspend message limits during command execution
+
+Categories: 
+Project
+
+Description:
+
+  Saves any changes to the constraints files of the active constraints set.
+  This command writes any changes to the constraints files to the project
+  data on the hard drive; saving any work in progress and committing any
+  changes.
+
+Arguments:
+
+  -force - (Optional) Save the active constraints files regardless of whether
+  any changes have been made, overwriting the current target constraints
+  file.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+Examples:
+
+  The following example saves the constraints files for the active
+  constraints set regardless of any changes to the files:
+
+    save_constraints -force 
+    
+
+See Also:
+
+   *  save_constraints_as
+
+# puts [help save_project_as]
+save_project_as
+
+Description: 
+Save the current project under a new name
+
+Syntax: 
+save_project_as  [-scan_for_includes] [-exclude_run_results]
+                 [-include_local_ip_cache] [-force] [-quiet] [-verbose] <name>
+                 [<dir>]
+
+Returns: 
+saved project object
+
+Usage: 
+  Name                       Description
+  --------------------------------------
+  [-scan_for_includes]       Scan for include files and add them to the new 
+                             project
+  [-exclude_run_results]     Exclude run results in the new project
+  [-include_local_ip_cache]  Include IP cache results in the new project
+  [-force]                   Overwrite existing project directory
+  [-quiet]                   Ignore command errors
+  [-verbose]                 Suspend message limits during command execution
+  <name>                     New name for the project to save
+  [<dir>]                    Directory where the project file is saved
+                             Default: .
+
+Categories: 
+Project
+
+Description:
+
+  Saves a currently open project file under a new name in the specified
+  directory, or in the current working directory if no other directory is
+  specified.
+
+  This command save a Vivado Design Suite project file (.xpr), or a project
+  file for the Vivado Lab Edition (.lpr), in the specified directory.
+
+  The command returns the name of the saved project, or returns an error if
+  it fails.
+
+Arguments:
+
+  -scan_for_includes - (Optional) Scans all source files and adds any
+  referenced Verilog 'include files into the project structure.
+
+  -exclude_run_results - (Optional) Exclude run results in the new project.
+  This strips the project of its current run results to make a copy of the
+  project sources without the additional data.
+
+  -include_local_ip_cache - (Optional) Include IP cache results in the new
+  project. This allows you to retain the out-of-context synthesis cache with
+  the new project.
+
+  -force - (Optional) Overwrite the existing project. If the project name is
+  already define in the specified directory then you must also specify the
+  -force option for the tool to overwrite the existing project.
+
+  Note: If the existing project is currently open, the new project will
+  overwrite the existing project on the disk, but both projects will be
+  opened in the tool. In this case you should probably run the close_project
+  command prior to running create_project.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <name> - (Required) The name of the new project. This argument must appear
+  before the specified directory. Since these commands do not have
+  parameters, the tool interprets the first argument as <name> and uses the
+  second argument as <dir>. The project file is saved as <name>.xpr in the
+  Vivado Design Suite, or <name>.lpr in the Vivado Lab Edition, and is
+  written into the specified directory <dir>.
+
+  <dir> - (Optional) The directory name in which to write the new project
+  file. If the specified directory does not exist a new directory will be
+  created. If the directory is specified with the complete path, the tool
+  uses the specified path name. However, if <dir> is specified without a
+  path, the tool looks for or creates the directory in the current working
+  directory, or the directory from which the tool was launched.
+
+  Note: When creating a project in GUI-mode, the tool appends the filename
+  <name> to the directory name <dir> and creates a project directory with the
+  name <dir> /<name> and places the new project file and project data folder
+  into that project directory.
+
+Examples:
+
+  The following example saves the active project as a new project called
+  myProject in a directory called myProjectDir:
+
+    save_project_as myProject myProjectDir 
+    
+
+  Note: Because <dir> is specified as the folder name only, the tool will
+  create the project in the current working directory, or the directory from
+  which the tool was launched.
+
+  The following example saves the current project to a new project called
+  myProject in a directory called C:/Designs/myProjectDir. If you use the
+  -force argument, the tool will overwrite an existing project if one is
+  found in the specified location.
+
+    save_project_as myProject C:/Designs/myProjectDir -force  
+    
+
+See Also:
+
+   *  create_project
+   *  current_project
+   *  open_project
+
+# exit
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  9 13:35:55 2026...

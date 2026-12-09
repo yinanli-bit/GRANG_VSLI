@@ -1,0 +1,4 @@
+COMMAND: wsl -d Ubuntu --cd D:\G3S1\VLSI\Project --exec verilator --version
+EXIT_CODE: 0
+
+Verilator 5.047 devel rev v5.046-127-g9180eebdb

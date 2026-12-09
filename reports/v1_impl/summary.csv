@@ -1,0 +1,8 @@
+experiment,kind,period_ns,frequency_mhz,synthesis_clock_constrained,lut,ff,bram36_equivalent,dsp,wns_ns,tns_ns,whs_ns,ths_ns,timing_met,estimated_total_power_w,information_throughput_mbps
+ooc_10ns,OOC,10.0,100.0,False,2593,914,0.0,0,0.1,0.0,0.117,0.0,True,0.149,2.8703868782314137
+ooc_10ns_constrained,OOC,10.0,100.0,True,2599,914,0.0,0,0.072,0.0,0.156,0.0,True,0.149,2.8703868782314137
+ooc_20ns,OOC,20.0,50.0,True,2597,914,0.0,0,8.443,0.0,0.139,0.0,True,0.126,1.4351934391157068
+ooc_scan_8ns,OOC,8.0,125.0,True,2633,914,0.0,0,-0.731,-24.348,0.115,0.0,False,0.16,
+ooc_scan_9ns,OOC,9.0,111.11111111111111,True,2624,914,0.0,0,-0.321,-7.478,0.124,0.0,False,0.154,
+ooc_scan_9p5ns,OOC,9.5,105.26315789473684,True,2607,914,0.0,0,0.276,0.0,0.116,0.0,True,0.152,3.021459871822541
+ax7020_50mhz_ila,board_ila,20.0,50.0,True,4372,4330,10.5,0,8.568,0.0,0.042,0.0,True,0.124,1.4312807443845197

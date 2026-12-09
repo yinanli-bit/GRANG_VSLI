@@ -6,7 +6,7 @@ EXIT_CODE: 0
   **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
   **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
   **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-  **** Start of session at: Tue Dec  8 00:03:23 2026
+  **** Start of session at: Tue Dec  8 23:45:16 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -17,6 +17,7 @@ source D:/G3S1/VLSI/Project/scripts/baseline.tcl
 # set reports [file join $root reports v1 synthesis]
 # file mkdir $reports
 # create_project -force orbgrand_v1 $build -part $part
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 497.309 ; gain = 211.734
 # set_property target_language Verilog [current_project]
 # set stream [open [file join $root scripts rtl.f] r]
 # set sources {}
@@ -67,7 +68,7 @@ INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/tb/tb_or
 INFO: [VRFC 10-311] analyzing module tb_orbgrand
 INFO: [VRFC 10-2263] Analyzing Verilog file "D:/G3S1/VLSI/Project/build/vivado_v1/orbgrand_v1.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module glbl
-INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
 INFO: [USF-XSim-3] XSim::Elaborate design
 INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'D:/G3S1/VLSI/Project/build/vivado_v1/orbgrand_v1.sim/sim_1/behav/xsim'
 "xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_orbgrand_behav xil_defaultlib.tb_orbgrand xil_defaultlib.glbl -log elaborate.log"
@@ -93,7 +94,7 @@ Compiling module xil_defaultlib.orbgrand_top
 Compiling module xil_defaultlib.tb_orbgrand
 Compiling module xil_defaultlib.glbl
 Built simulation snapshot tb_orbgrand_behav
-INFO: [USF-XSim-69] 'elaborate' step finished in '3' seconds
+INFO: [USF-XSim-69] 'elaborate' step finished in '5' seconds
 INFO: [USF-XSim-4] XSim::Simulate design
 INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'D:/G3S1/VLSI/Project/build/vivado_v1/orbgrand_v1.sim/sim_1/behav/xsim'
 INFO: [USF-XSim-98] *** Running xsim
@@ -119,7 +120,7 @@ PASS tb_orbgrand
 $finish called at time : 2221410 ns : File "D:/G3S1/VLSI/Project/tb/tb_orbgrand.sv" Line 143
 INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_orbgrand_behav' loaded.
 INFO: [USF-XSim-97] XSim simulation ran for all
-launch_simulation: Time (s): cpu = 00:00:02 ; elapsed = 00:00:09 . Memory (MB): peak = 519.254 ; gain = 20.359
+launch_simulation: Time (s): cpu = 00:00:02 ; elapsed = 00:00:13 . Memory (MB): peak = 518.742 ; gain = 21.434
 # close_sim
 INFO: [Simtcl 6-16] Simulation closed
 # set simlog [open [file join $build orbgrand_v1.sim sim_1 behav xsim simulate.log] r]
@@ -139,9 +140,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020
 INFO: [Device 21-403] Loading part xc7z020clg400-2
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 26304
+INFO: [Synth 8-7075] Helper process launched with PID 7944
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1230.465 ; gain = 491.828
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 1230.590 ; gain = 492.789
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'orbgrand_top' [D:/G3S1/VLSI/Project/rtl/orbgrand_top.sv:2]
 INFO: [Synth 8-6157] synthesizing module 'hard_decision' [D:/G3S1/VLSI/Project/rtl/common/hard_decision.sv:2]
@@ -158,18 +159,18 @@ INFO: [Synth 8-6157] synthesizing module 'word_generator' [D:/G3S1/VLSI/Project/
 INFO: [Synth 8-6155] done synthesizing module 'word_generator' (0#1) [D:/G3S1/VLSI/Project/rtl/common/word_generator.sv:2]
 INFO: [Synth 8-6155] done synthesizing module 'orbgrand_top' (0#1) [D:/G3S1/VLSI/Project/rtl/orbgrand_top.sv:2]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1400.445 ; gain = 661.809
+Finished RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1400.113 ; gain = 662.312
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1400.445 ; gain = 661.809
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 1400.113 ; gain = 662.312
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1400.445 ; gain = 661.809
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 1400.113 ; gain = 662.312
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.042 . Memory (MB): peak = 1400.445 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.075 . Memory (MB): peak = 1400.113 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -178,26 +179,26 @@ Parsing XDC File [D:/G3S1/VLSI/Project/constraints/baseline.xdc]
 Finished Parsing XDC File [D:/G3S1/VLSI/Project/constraints/baseline.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1451.727 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1458.418 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.041 . Memory (MB): peak = 1451.727 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.082 . Memory (MB): peak = 1458.418 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1451.727 ; gain = 713.090
+Finished Constraint Validation : Time (s): cpu = 00:00:24 ; elapsed = 00:00:28 . Memory (MB): peak = 1458.418 ; gain = 720.617
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-2
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1451.727 ; gain = 713.090
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:24 ; elapsed = 00:00:28 . Memory (MB): peak = 1458.418 ; gain = 720.617
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1451.727 ; gain = 713.090
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:28 . Memory (MB): peak = 1458.418 ; gain = 720.617
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'partition_iterator'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'decoder_core_serial'
@@ -229,7 +230,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'orbgrand_top'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:21 ; elapsed = 00:00:25 . Memory (MB): peak = 1451.727 ; gain = 713.090
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:32 ; elapsed = 00:00:40 . Memory (MB): peak = 1458.418 ; gain = 720.617
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -284,25 +285,25 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1634.359 ; gain = 895.723
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:27 ; elapsed = 00:01:41 . Memory (MB): peak = 1637.336 ; gain = 899.535
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:00 ; elapsed = 00:01:07 . Memory (MB): peak = 1634.359 ; gain = 895.723
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:35 ; elapsed = 00:01:51 . Memory (MB): peak = 1637.336 ; gain = 899.535
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:01:10 ; elapsed = 00:01:18 . Memory (MB): peak = 1803.660 ; gain = 1065.023
+Finished Timing Optimization : Time (s): cpu = 00:01:52 ; elapsed = 00:02:09 . Memory (MB): peak = 1813.980 ; gain = 1076.180
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:13 ; elapsed = 00:01:21 . Memory (MB): peak = 1822.453 ; gain = 1083.816
+Finished Technology Mapping : Time (s): cpu = 00:01:56 ; elapsed = 00:02:13 . Memory (MB): peak = 1832.043 ; gain = 1094.242
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -320,37 +321,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:01:16 ; elapsed = 00:01:24 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Finished IO Insertion : Time (s): cpu = 00:02:01 ; elapsed = 00:02:18 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:01:17 ; elapsed = 00:01:24 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:01 ; elapsed = 00:02:18 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:17 ; elapsed = 00:01:25 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:02 ; elapsed = 00:02:19 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:01:17 ; elapsed = 00:01:25 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:02 ; elapsed = 00:02:19 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:17 ; elapsed = 00:01:25 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:02 ; elapsed = 00:02:19 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:01:17 ; elapsed = 00:01:25 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:02 ; elapsed = 00:02:19 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -379,21 +380,21 @@ Report Cell Usage:
 |11    |FDSE   |   210|
 +------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:01:17 ; elapsed = 00:01:25 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:02 ; elapsed = 00:02:19 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:07 ; elapsed = 00:01:22 . Memory (MB): peak = 1893.227 ; gain = 1103.309
-Synthesis Optimization Complete : Time (s): cpu = 00:01:17 ; elapsed = 00:01:25 . Memory (MB): peak = 1893.227 ; gain = 1154.590
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:46 ; elapsed = 00:02:14 . Memory (MB): peak = 1905.176 ; gain = 1109.070
+Synthesis Optimization Complete : Time (s): cpu = 00:02:02 ; elapsed = 00:02:19 . Memory (MB): peak = 1905.176 ; gain = 1167.375
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 1902.328 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.050 . Memory (MB): peak = 1914.270 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 285 Unisim elements for replacement
-INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
 WARNING: [Netlist 29-101] Netlist 'orbgrand_top' is not ideal for floorplanning, since the cellview 'reliability_sorter' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
 INFO: [Project 1-570] Preparing netlist for logic optimization
 Parsing XDC File [D:/G3S1/VLSI/Project/constraints/baseline.xdc]
 Finished Parsing XDC File [D:/G3S1/VLSI/Project/constraints/baseline.xdc]
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1906.066 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1917.992 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
@@ -401,7 +402,7 @@ Synth Design complete | Checksum: 994f3826
 INFO: [Common 17-83] Releasing license: Synthesis
 34 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:01:20 ; elapsed = 00:01:31 . Memory (MB): peak = 1906.066 ; gain = 1386.812
+synth_design: Time (s): cpu = 00:02:08 ; elapsed = 00:02:43 . Memory (MB): peak = 1917.992 ; gain = 1399.250
 # report_utilization -hierarchical -file [file join $reports utilization.rpt]
 # report_timing_summary -delay_type max -report_unconstrained -max_paths 10 -file [file join $reports timing_synth.rpt]
 INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
@@ -409,7 +410,7 @@ INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum o
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
 Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
-report_timing_summary: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2036.734 ; gain = 130.668
+report_timing_summary: Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 2043.953 ; gain = 125.961
 # check_timing -verbose -file [file join $reports check_timing.rpt]
 # report_drc -file [file join $reports drc_synth.rpt]
 Command: report_drc -file D:/G3S1/VLSI/Project/reports/v1/synthesis/drc_synth.rpt
@@ -422,9 +423,9 @@ INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/G3S1/VLSI/Project/rep
 report_drc completed successfully
 # write_checkpoint -force [file join $build orbgrand_v1_synth.dcp]
 INFO: [Timing 38-480] Writing timing data to binary archive.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.015 . Memory (MB): peak = 2102.516 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 2110.270 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'D:/G3S1/VLSI/Project/build/vivado_v1/orbgrand_v1_synth.dcp' has been generated.
 # puts "BASELINE_SYNTH_PASS part=$part clock_period_ns=10.000 (synthesis only)"
 BASELINE_SYNTH_PASS part=xc7z020clg400-2 clock_period_ns=10.000 (synthesis only)
 # close_project
-INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 00:05:24 2026...
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 23:48:48 2026...

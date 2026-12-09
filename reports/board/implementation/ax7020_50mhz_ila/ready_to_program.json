@@ -1,0 +1,12 @@
+{
+  "experiment": "ax7020_50mhz_ila",
+  "period_ns": 20.0,
+  "implementation_gates_passed": true,
+  "programmed": false,
+  "hardware_verified": false,
+  "artifact_sha256": {
+    "ax7020_bist.bit": "a5816dff8ce011fe0983bf69ec4db09e1eaedf1f3c5cff64e8946334707d18ad",
+    "ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "routed.dcp": "7958c7d64a1792beefafebd9806c1781fa70912d5ede6a3423271338ea09ec13"
+  }
+}

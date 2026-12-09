@@ -1,0 +1,817 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Wed Dec  9 13:11:50 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -sort_by slack -file D:/G3S1/VLSI/Project/reports/v1_impl/ooc_20ns/critical_setup.rpt
+| Design       : orbgrand_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             8.443ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[17]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.370ns  (logic 3.044ns (26.772%)  route 8.326ns (73.228%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.960    12.801    u_core/u_iterator_n_42
+    SLICE_X62Y56         FDRE                                         r  u_core/error_mask_reg[17]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X62Y56         FDRE                                         r  u_core/error_mask_reg[17]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X62Y56         FDRE (Setup_fdre_C_CE)      -0.136    21.245    u_core/error_mask_reg[17]
+  -------------------------------------------------------------------
+                         required time                         21.245    
+                         arrival time                         -12.801    
+  -------------------------------------------------------------------
+                         slack                                  8.443    
+
+Slack (MET) :             8.457ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[22]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.290ns  (logic 3.044ns (26.962%)  route 8.246ns (73.038%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.050ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.285ns = ( 21.285 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.096ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.880    12.721    u_core/u_iterator_n_42
+    SLICE_X59Y56         FDRE                                         r  u_core/error_mask_reg[22]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.285    21.285    u_core/clk
+    SLICE_X59Y56         FDRE                                         r  u_core/error_mask_reg[22]/C
+                         clock pessimism              0.096    21.381    
+                         clock uncertainty           -0.035    21.346    
+    SLICE_X59Y56         FDRE (Setup_fdre_C_CE)      -0.168    21.178    u_core/error_mask_reg[22]
+  -------------------------------------------------------------------
+                         required time                         21.178    
+                         arrival time                         -12.721    
+  -------------------------------------------------------------------
+                         slack                                  8.457    
+
+Slack (MET) :             8.457ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[27]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.290ns  (logic 3.044ns (26.962%)  route 8.246ns (73.038%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.050ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.285ns = ( 21.285 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.096ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.880    12.721    u_core/u_iterator_n_42
+    SLICE_X59Y56         FDRE                                         r  u_core/error_mask_reg[27]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.285    21.285    u_core/clk
+    SLICE_X59Y56         FDRE                                         r  u_core/error_mask_reg[27]/C
+                         clock pessimism              0.096    21.381    
+                         clock uncertainty           -0.035    21.346    
+    SLICE_X59Y56         FDRE (Setup_fdre_C_CE)      -0.168    21.178    u_core/error_mask_reg[27]
+  -------------------------------------------------------------------
+                         required time                         21.178    
+                         arrival time                         -12.721    
+  -------------------------------------------------------------------
+                         slack                                  8.457    
+
+Slack (MET) :             8.474ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[10]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.340ns  (logic 3.044ns (26.844%)  route 8.296ns (73.156%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.930    12.771    u_core/u_iterator_n_42
+    SLICE_X62Y57         FDRE                                         r  u_core/error_mask_reg[10]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X62Y57         FDRE                                         r  u_core/error_mask_reg[10]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X62Y57         FDRE (Setup_fdre_C_CE)      -0.136    21.245    u_core/error_mask_reg[10]
+  -------------------------------------------------------------------
+                         required time                         21.245    
+                         arrival time                         -12.771    
+  -------------------------------------------------------------------
+                         slack                                  8.474    
+
+Slack (MET) :             8.474ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[8]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.340ns  (logic 3.044ns (26.844%)  route 8.296ns (73.156%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.930    12.771    u_core/u_iterator_n_42
+    SLICE_X62Y57         FDRE                                         r  u_core/error_mask_reg[8]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X62Y57         FDRE                                         r  u_core/error_mask_reg[8]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X62Y57         FDRE (Setup_fdre_C_CE)      -0.136    21.245    u_core/error_mask_reg[8]
+  -------------------------------------------------------------------
+                         required time                         21.245    
+                         arrival time                         -12.771    
+  -------------------------------------------------------------------
+                         slack                                  8.474    
+
+Slack (MET) :             8.479ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[25]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.302ns  (logic 3.044ns (26.933%)  route 8.258ns (73.067%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.892    12.733    u_core/u_iterator_n_42
+    SLICE_X60Y55         FDRE                                         r  u_core/error_mask_reg[25]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X60Y55         FDRE                                         r  u_core/error_mask_reg[25]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X60Y55         FDRE (Setup_fdre_C_CE)      -0.168    21.213    u_core/error_mask_reg[25]
+  -------------------------------------------------------------------
+                         required time                         21.213    
+                         arrival time                         -12.733    
+  -------------------------------------------------------------------
+                         slack                                  8.479    
+
+Slack (MET) :             8.479ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[28]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.302ns  (logic 3.044ns (26.933%)  route 8.258ns (73.067%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.892    12.733    u_core/u_iterator_n_42
+    SLICE_X60Y55         FDRE                                         r  u_core/error_mask_reg[28]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X60Y55         FDRE                                         r  u_core/error_mask_reg[28]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X60Y55         FDRE (Setup_fdre_C_CE)      -0.168    21.213    u_core/error_mask_reg[28]
+  -------------------------------------------------------------------
+                         required time                         21.213    
+                         arrival time                         -12.733    
+  -------------------------------------------------------------------
+                         slack                                  8.479    
+
+Slack (MET) :             8.479ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[29]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.302ns  (logic 3.044ns (26.933%)  route 8.258ns (73.067%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.892    12.733    u_core/u_iterator_n_42
+    SLICE_X60Y55         FDRE                                         r  u_core/error_mask_reg[29]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X60Y55         FDRE                                         r  u_core/error_mask_reg[29]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X60Y55         FDRE (Setup_fdre_C_CE)      -0.168    21.213    u_core/error_mask_reg[29]
+  -------------------------------------------------------------------
+                         required time                         21.213    
+                         arrival time                         -12.733    
+  -------------------------------------------------------------------
+                         slack                                  8.479    
+
+Slack (MET) :             8.492ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[3]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.290ns  (logic 3.044ns (26.962%)  route 8.246ns (73.038%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.880    12.721    u_core/u_iterator_n_42
+    SLICE_X61Y55         FDRE                                         r  u_core/error_mask_reg[3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X61Y55         FDRE                                         r  u_core/error_mask_reg[3]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X61Y55         FDRE (Setup_fdre_C_CE)      -0.168    21.213    u_core/error_mask_reg[3]
+  -------------------------------------------------------------------
+                         required time                         21.213    
+                         arrival time                         -12.721    
+  -------------------------------------------------------------------
+                         slack                                  8.492    
+
+Slack (MET) :             8.498ns  (required time - arrival time)
+  Source:                 u_core/u_iterator/lambda4_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_core/error_mask_reg[21]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        11.283ns  (logic 3.044ns (26.978%)  route 8.239ns (73.022%))
+  Logic Levels:           16  (CARRY4=3 LUT3=2 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.286ns = ( 21.286 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.431ns
+    Clock Pessimism Removal (CPR):    0.130ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=913, unset)          1.431     1.431    u_core/u_iterator/clk
+    SLICE_X62Y69         FDRE                                         r  u_core/u_iterator/lambda4_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y69         FDRE (Prop_fdre_C_Q)         0.433     1.864 r  u_core/u_iterator/lambda4_reg[3]/Q
+                         net (fo=17, routed)          0.955     2.819    u_core/u_iterator/lambda4[3]
+    SLICE_X62Y65         LUT3 (Prop_lut3_I0_O)        0.118     2.937 r  u_core/u_iterator/i___2_carry_i_10/O
+                         net (fo=5, routed)           0.385     3.323    u_core/u_iterator/i___2_carry_i_10_n_0
+    SLICE_X62Y64         LUT6 (Prop_lut6_I5_O)        0.264     3.587 r  u_core/u_iterator/i___2_carry_i_1/O
+                         net (fo=2, routed)           0.554     4.141    u_core/u_iterator/i___2_carry_i_1_n_0
+    SLICE_X63Y64         LUT5 (Prop_lut5_I0_O)        0.105     4.246 r  u_core/u_iterator/i___2_carry_i_5/O
+                         net (fo=1, routed)           0.000     4.246    u_core/u_iterator/i___2_carry_i_5_n_0
+    SLICE_X63Y64         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     4.578 r  u_core/u_iterator/largest0_inferred__1/i___2_carry/CO[3]
+                         net (fo=1, routed)           0.000     4.578    u_core/u_iterator/largest0_inferred__1/i___2_carry_n_0
+    SLICE_X63Y65         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.843 f  u_core/u_iterator/largest0_inferred__1/i___2_carry__0/O[1]
+                         net (fo=1, routed)           0.354     5.197    u_core/u_iterator/data2[5]
+    SLICE_X62Y67         LUT5 (Prop_lut5_I1_O)        0.250     5.447 f  u_core/u_iterator/valid3_carry_i_10/O
+                         net (fo=3, routed)           0.566     6.012    u_core/u_iterator/valid3_carry_i_10_n_0
+    SLICE_X61Y65         LUT3 (Prop_lut3_I0_O)        0.105     6.117 r  u_core/u_iterator/valid3_carry_i_6/O
+                         net (fo=1, routed)           0.000     6.117    u_core/u_iterator/valid3_carry_i_6_n_0
+    SLICE_X61Y65         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.332     6.449 f  u_core/u_iterator/valid3_carry/CO[3]
+                         net (fo=11, routed)          0.638     7.087    u_core/u_iterator/valid3
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.192 r  u_core/u_iterator/FSM_onehot_state[2]_i_36/O
+                         net (fo=1, routed)           0.343     7.535    u_core/u_iterator/FSM_onehot_state[2]_i_36_n_0
+    SLICE_X61Y66         LUT6 (Prop_lut6_I0_O)        0.105     7.640 r  u_core/u_iterator/FSM_onehot_state[2]_i_12/O
+                         net (fo=1, routed)           0.266     7.906    u_core/u_iterator/FSM_onehot_state[2]_i_12_n_0
+    SLICE_X60Y66         LUT6 (Prop_lut6_I1_O)        0.105     8.011 r  u_core/u_iterator/FSM_onehot_state[2]_i_5/O
+                         net (fo=23, routed)          0.494     8.505    u_core/u_iterator/FSM_onehot_state[2]_i_5_n_0
+    SLICE_X56Y65         LUT5 (Prop_lut5_I0_O)        0.105     8.610 r  u_core/u_iterator/FSM_onehot_state[2]_i_2__1/O
+                         net (fo=34, routed)          0.889     9.498    u_core/u_iterator/FSM_onehot_state[2]_i_2__1_n_0
+    SLICE_X50Y58         LUT6 (Prop_lut6_I2_O)        0.105     9.603 f  u_core/u_iterator/FSM_onehot_state[2]_i_33/O
+                         net (fo=1, routed)           0.782    10.385    u_core/u_iterator/FSM_onehot_state[2]_i_33_n_0
+    SLICE_X49Y60         LUT4 (Prop_lut4_I0_O)        0.105    10.490 f  u_core/u_iterator/FSM_onehot_state[2]_i_10/O
+                         net (fo=2, routed)           0.650    11.140    u_core/u_iterator/FSM_onehot_state[2]_i_10_n_0
+    SLICE_X48Y64         LUT5 (Prop_lut5_I3_O)        0.105    11.245 r  u_core/u_iterator/done_i_3/O
+                         net (fo=3, routed)           0.491    11.736    u_core/u_iterator/done_i_3_n_0
+    SLICE_X50Y62         LUT5 (Prop_lut5_I3_O)        0.105    11.841 r  u_core/u_iterator/error_mask[30]_i_1/O
+                         net (fo=31, routed)          0.873    12.714    u_core/u_iterator_n_42
+    SLICE_X63Y55         FDRE                                         r  u_core/error_mask_reg[21]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=913, unset)          1.286    21.286    u_core/clk
+    SLICE_X63Y55         FDRE                                         r  u_core/error_mask_reg[21]/C
+                         clock pessimism              0.130    21.416    
+                         clock uncertainty           -0.035    21.381    
+    SLICE_X63Y55         FDRE (Setup_fdre_C_CE)      -0.168    21.213    u_core/error_mask_reg[21]
+  -------------------------------------------------------------------
+                         required time                         21.213    
+                         arrival time                         -12.714    
+  -------------------------------------------------------------------
+                         slack                                  8.498    
+
+
+
+

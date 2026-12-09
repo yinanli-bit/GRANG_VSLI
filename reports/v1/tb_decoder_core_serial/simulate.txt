@@ -6,7 +6,7 @@ EXIT_CODE: 0
   **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
   **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
   **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-  **** Start of session at: Tue Dec  8 00:03:08 2026
+  **** Start of session at: Tue Dec  8 23:15:07 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -25,4 +25,4 @@ PASS tb_decoder_core_serial
 $finish called at time : 5088800 ns : File "D:/G3S1/VLSI/Project/tb/tb_decoder_core_serial.sv" Line 59
 ## if {[llength [get_objects -quiet /tb_orbgrand/clk]]} {close_vcd}
 ## quit
-INFO: [Common 17-206] Exiting xsim at Tue Dec  8 00:03:13 2026...
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 23:15:12 2026...

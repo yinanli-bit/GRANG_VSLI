@@ -1,0 +1,102 @@
+{
+  "recorded_at": "2026-12-09T14:59:01+08:00",
+  "stage": "V1 OOC implementation and AX7020 PL-only platform; stopped for human review",
+  "tool": "Vivado/XSim 2025.1 Build 6140274",
+  "part": "xc7z020clg400-2",
+  "baseline_protection": {
+    "files_verified_unchanged": 47,
+    "decoder_sv_files_verified": 8,
+    "filelist_unchanged": true
+  },
+  "verification": {
+    "python_model_tests_passed": 10,
+    "independent_rom_frames": 299,
+    "expected_decode_failures": 138,
+    "original_xsim_suites_passed": [
+      "tb_partition_iterator",
+      "tb_frontend",
+      "tb_decoder_core_serial",
+      "tb_orbgrand"
+    ],
+    "board_xsim": "tb_ax7020_filelist",
+    "fault_injection_xsim": "tb_bist_faults",
+    "capture_parser_synthetic_tests_passed": 3,
+    "all_frame_latencies_match_original": true,
+    "total_decoder_cycles": 218452,
+    "max_decoder_cycles": 990,
+    "placed_pin_constraints_verified": {
+      "sys_clk": "U18",
+      "reset_n": "N15",
+      "led_n[0]": "M14",
+      "led_n[1]": "M15",
+      "led_n[2]": "K16",
+      "led_n[3]": "J16"
+    }
+  },
+  "board_xdc_content_check": {
+    "recorded_prebuild_sha256": "37fd2fb0aa128f8a5c2ef9077de6b0f8497a29cf174fa47beffdecbe13ef4268",
+    "current_sha256": "176db44b1a04babfd99cb95b00cf48f227e547ea04959ac54e71233a6f6e3b78",
+    "byte_identical": false,
+    "all_source_lines_identical_to_synthesis_and_routed_dcp": true,
+    "extracted_xdc": "reports\\board\\implementation\\ax7020_50mhz_ila\\constraints_from_dcp.xdc",
+    "original_provenance_preserved": true
+  },
+  "canonical_ooc_experiments": [
+    "ooc_10ns_constrained",
+    "ooc_20ns",
+    "ooc_scan_8ns",
+    "ooc_scan_9ns",
+    "ooc_scan_9p5ns"
+  ],
+  "highest_tested_passing_frequency_mhz": 105.26315789473684,
+  "board_implementation": {
+    "experiment": "ax7020_50mhz_ila",
+    "period_ns": 20.0,
+    "lut": 4372,
+    "ff": 4330,
+    "bram36_equivalent": 10.5,
+    "dsp": 0,
+    "wns_ns": 8.568,
+    "tns_ns": 0.0,
+    "whs_ns": 0.042,
+    "ths_ns": 0.0,
+    "routing_errors": 0,
+    "estimated_total_power_w": 0.124
+  },
+  "artifact_sha256": {
+    "ax7020_bist.bit": "a5816dff8ce011fe0983bf69ec4db09e1eaedf1f3c5cff64e8946334707d18ad",
+    "ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "routed.dcp": "7958c7d64a1792beefafebd9806c1781fa70912d5ede6a3423271338ea09ec13"
+  },
+  "programmed": false,
+  "hardware_verified": false,
+  "hardware_status": "Deferred by user; no Program Device or real ILA capture performed",
+  "current_delivery_source_sha256": {
+    "board/ax7020.xdc": "176db44b1a04babfd99cb95b00cf48f227e547ea04959ac54e71233a6f6e3b78",
+    "board/ax7020_top.sv": "d4e16606fb4be7b96b4cd9466202ac7353ba1afae44e65e6ff26e7b36ee61f37",
+    "board/board_config_pkg.sv": "b41128a44f47b647f0fd32f72870741a6b9d117726f39ec64cb84862a3f9ccf6",
+    "board/build.tcl": "7ca9a2623e1c3ae27e99e0b3b1cb3761ba9ea5591cde8b01b3a5b2aeb07808f2",
+    "board/generate_rom.py": "38409048d20dce671f1f1a8fdae818fecd2c2a6deacc55283265b4d972da679a",
+    "board/orbgrand_bist.sv": "8345d2bc969a0377af8a9c812dd7d2c2b4b5a1f131735fb608c2fc18f9a7af19",
+    "board/program.tcl": "11de93489c8a6e87bbe4076365b0f2407a21d50ae1af0f85505f0035c3ed8b20",
+    "board/README.md": "165d6d6ae1d78f9e90b3cccee645d8427c4b4dbb24535bde8e700dd44357a43b",
+    "board/rtl.f": "c9edb9e52e35837c4eccdea5a770480407b2021e779882b68d0742c218ea439b",
+    "board/sim.tcl": "ded6091b0c87d6630ba02a575c038215f066e86c3d63011c77fce02917854eea",
+    "board/tb_ax7020.sv": "fb0fc0d64301e1a174cc8b41ac50a190b9e5dceefe84b9aa47617ab1c318847e",
+    "board/tb_bist_faults.sv": "d36a54fd019f46282a1cc412413ab02058eb8f3a382c78aae749dab276ad40c5",
+    "board/test_capture_checker.py": "3b4578fa6aaf7ba5979d536f74b0f875443c34f17a3fe37747c66db6da1c783e",
+    "board/vector_rom.sv": "0966b84db5f0651ca13c99014c15cefd8411f269e862a7c4fbb0084f1da1bc07",
+    "board/verify_rom.py": "b92132b21209e6f7d98c5e711e022557942040e230a60aab7319eabde2fcf000",
+    "DEVELOPMENT.md": "6b2a75f2853e8ef2340b123d77b7f95175b5487549d1fae9d4ff924f83252606",
+    "README.md": "81811bf38e41c6b913d199c8c96cc0c43951b2e2256937b5c602ec03d77c7f3e",
+    "scripts/check_hardware_capture.py": "c2ef3e4637967d790c61ef7774bc8aaa6e0c3ec3c742276c1479490be7ba92e6",
+    "scripts/implementation.tcl": "7de797f220b1eaa86714af3427a7ceaacc82cee49170848a8aba138892104d7e",
+    "scripts/implementation_reports.tcl": "46f09376f7b41eec62404f682679981d434febed1b57b79e924dd2594ffacba0",
+    "scripts/plot_impl.py": "6ce8c87be659f21fa8279434edde163d1a3f226ca1bd15e09336963d439cfef6",
+    "scripts/program_board.py": "34c43cd07ca78745dd19a539c254bcfa483095ad12e1d64adce9eec0b6aea826",
+    "scripts/run_board.py": "c6d695c84e868fd8444a994477d91bdf890efb7a79797e0cdfcf50f25cb39ff2",
+    "scripts/run_board_sim.py": "d4fe4bef5519cb9c590e9d46538aa9edb9f6e883c87fb696c3ffada1d3e2a9f0",
+    "scripts/run_impl.py": "a0a78e46cac38a9070837f0d5dd239fb209f0596c8b3779b202fa7aeec0cb8a6",
+    "scripts/summarize_impl.py": "698d7687e5e1e3dd9981966205cfcb654cedc1e0178af11934dc7b7ecc3383c6"
+  }
+}

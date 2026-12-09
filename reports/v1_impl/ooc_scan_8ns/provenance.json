@@ -1,0 +1,15 @@
+{
+  "period_ns": 8.0,
+  "part": "xc7z020clg400-2",
+  "mode": "OOC",
+  "source_sha256": {
+    "rtl/common/bch_config_pkg.sv": "d7bfd896a8380c5e1f5cf5264b7007c4cbc4b4910f56a1fbbf277d443aeda45d",
+    "rtl/common/hard_decision.sv": "5da0a72e6c3e63b5d83ec07e114a604adda097a6aa3d091e8b21644ddfcd82f8",
+    "rtl/common/syndrome_calc.sv": "e791b9ded3206664174257568fd3cddc5f10437cdb3e59b1ec1a23cff0a5e2fc",
+    "rtl/common/reliability_sorter.sv": "82aed19a87ad0d72eede817cccd6548f1220529f955fc0b40274a0f191236861",
+    "rtl/common/word_generator.sv": "5c161be0a58bf047a6dcaf8c49929637b9a5485e5ad539438b9e1d45e2a9f22b",
+    "rtl/serial/partition_iterator.sv": "97f0cdadf19922c2ac517caad522626203f93afdcb56c0decbcfc06634476a25",
+    "rtl/serial/decoder_core_serial.sv": "e7f839d460f7607f2586530ab8409af343b6b2ccd65a26ba57873133460fdd4d",
+    "rtl/orbgrand_top.sv": "5e391e2722ae16c0f7f09ef178a4fa2484435d7c3d8a1c6910985e145fea6138"
+  }
+}

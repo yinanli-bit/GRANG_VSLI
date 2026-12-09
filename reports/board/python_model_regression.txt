@@ -1,0 +1,15 @@
+test_columns_and_rank (test_model.BCHTests.test_columns_and_rank) ... ok
+test_encoding_and_syndrome (test_model.BCHTests.test_encoding_and_syndrome) ... ok
+test_generator_and_field (test_model.BCHTests.test_generator_and_field) ... ok
+test_minimum_distance_bound (test_model.BCHTests.test_minimum_distance_bound) ... ok
+test_counts_and_order (test_model.ORBGRANDTests.test_counts_and_order) ... ok
+test_directed_search_boundaries (test_model.ORBGRANDTests.test_directed_search_boundaries) ... ok
+test_full_small_codebook_reference (test_model.ORBGRANDTests.test_full_small_codebook_reference) ... ok
+test_no_error_and_single_errors (test_model.ORBGRANDTests.test_no_error_and_single_errors) ... ok
+test_policies_are_distinct (test_model.ORBGRANDTests.test_policies_are_distinct) ... ok
+test_quantization_and_ties (test_model.ORBGRANDTests.test_quantization_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.253s
+
+OK

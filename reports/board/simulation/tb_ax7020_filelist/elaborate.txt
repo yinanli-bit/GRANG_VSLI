@@ -1,0 +1,28 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xelab.bat --debug typical --mt off work.tb_ax7020 -s tb_ax7020
+EXIT_CODE: 0
+
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe --debug typical --mt off work.tb_ax7020 -s tb_ax7020 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.bch_config_pkg
+Compiling package work.board_config_pkg
+Compiling module work.hard_decision
+Compiling module work.syndrome_calc
+Compiling module work.reliability_sorter
+Compiling module work.partition_iterator
+Compiling module work.decoder_core_serial
+Compiling module work.word_generator
+Compiling module work.orbgrand_top
+Compiling module work.vector_rom
+Compiling module work.orbgrand_bist
+Compiling module work.ax7020_top
+Compiling module work.tb_ax7020
+Built simulation snapshot tb_ax7020

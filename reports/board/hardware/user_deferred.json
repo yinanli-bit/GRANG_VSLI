@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-12-09T14:59:01+08:00",
+  "user_instruction": "Deliver files and download procedure in this round; defer device programming",
+  "programmed": false,
+  "hardware_verified": false,
+  "previous_probe": "probe_checked/status.json",
+  "previous_probe_target_count": 0
+}

@@ -1,0 +1,7 @@
+period_ns=8.0
+setup_slack_ns=-0.731
+hold_slack_ns=0.115
+setup_start=u_core/u_iterator/lambda4_reg[3]/C
+setup_end=u_core/error_mask_reg[19]/CE
+hold_start=llr_buffer_reg[154]/C
+hold_end=u_sorter/magnitude_reg[30][4]/D

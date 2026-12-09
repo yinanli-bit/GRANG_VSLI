@@ -1,0 +1,38 @@
+{
+  "source": "build/tb_orbgrand/protocol.vcd",
+  "timescale": "1ps",
+  "completed": 303,
+  "reset_aborts": [
+    {
+      "accepted_ps": 2196515000,
+      "reset_ps": 2196625000
+    },
+    {
+      "accepted_ps": 2206545000,
+      "reset_ps": 2211455000
+    }
+  ],
+  "busy_start_edges": 498,
+  "fast_path": {
+    "frame": 0,
+    "accepted_ps": 35000,
+    "done_ps": 45000,
+    "cycles": 1,
+    "failed": 0
+  },
+  "last_candidate": {
+    "frame": 39,
+    "accepted_ps": 163265000,
+    "done_ps": 173125000,
+    "cycles": 986,
+    "failed": 0
+  },
+  "exhausted": {
+    "frame": 40,
+    "accepted_ps": 173165000,
+    "done_ps": 183065000,
+    "cycles": 990,
+    "failed": 1
+  },
+  "result": "PASS"
+}

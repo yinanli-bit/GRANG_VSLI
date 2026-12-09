@@ -1,0 +1,60 @@
+COMMAND: wsl -d Ubuntu --cd D:\G3S1\VLSI\Project --exec verilator --lint-only --sv -Wall -Wno-fatal --top-module ax7020_top -f scripts/rtl.f -f board/rtl.f
+EXIT_CODE: 0
+
+%Warning-PINCONNECTEMPTY: rtl/serial/decoder_core_serial.sv:35:10: Instance pin connected by name with empty reference: 'busy'
+   35 |         .busy(), .done(iter_done), .valid(iter_valid), .lw(iter_lw),
+      |          ^~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.047
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl/orbgrand_top.sv:32:10: Instance pin connected by name with empty reference: 'busy'
+   32 |         .busy(), .done(sort_done), .sorted_ind(sorted_ind), .sorted_h(sorted_h)
+      |          ^~~~
+%Warning-PINCONNECTEMPTY: rtl/orbgrand_top.sv:38:10: Instance pin connected by name with empty reference: 'busy'
+   38 |         .busy(), .done(core_done), .decode_fail(core_fail), .error_mask(error_mask)
+      |          ^~~~
+%Warning-PROCASSINIT: board/ax7020_top.sv:10:55: Procedural assignment to declaration with initial value: 'reset_pipe'
+                                               : ... note: In instance 'ax7020_top'
+                                               : ... Location of variable initialization
+   10 |     (* ASYNC_REG = "TRUE" *) logic [1:0] reset_pipe = 2'b00;
+      |                                                       ^~~~~
+                      board/ax7020_top.sv:11:34: ... Location of variable process write
+                                               : ... Perhaps should initialize instead using a reset in this process
+   11 |     always_ff @(posedge sys_clk) reset_pipe <= {reset_pipe[0], reset_n};
+      |                                  ^~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/PROCASSINIT?v=5.047
+                      ... Use "/* verilator lint_off PROCASSINIT */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: board/ax7020_top.sv:43:43: Signal is not used: 'debug_control'
+                                                : ... note: In instance 'ax7020_top'
+   43 |     (* MARK_DEBUG = "TRUE" *) wire [11:0] debug_control =
+      |                                           ^~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.047
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: board/ax7020_top.sv:46:43: Signal is not used: 'debug_counts'
+                                                : ... note: In instance 'ax7020_top'
+   46 |     (* MARK_DEBUG = "TRUE" *) wire [53:0] debug_counts =
+      |                                           ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: board/ax7020_top.sv:48:43: Signal is not used: 'debug_cycles'
+                                                : ... note: In instance 'ax7020_top'
+   48 |     (* MARK_DEBUG = "TRUE" *) wire [79:0] debug_cycles =
+      |                                           ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: board/ax7020_top.sv:50:43: Signal is not used: 'debug_actual'
+                                                : ... note: In instance 'ax7020_top'
+   50 |     (* MARK_DEBUG = "TRUE" *) wire [52:0] debug_actual = last_result;
+      |                                           ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: board/ax7020_top.sv:51:43: Signal is not used: 'debug_expected'
+                                                : ... note: In instance 'ax7020_top'
+   51 |     (* MARK_DEBUG = "TRUE" *) wire [52:0] debug_expected = expected_result;
+      |                                           ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/serial/decoder_core_serial.sv:22:21: Signal is not used: 'iter_lw'
+                                                              : ... note: In instance 'ax7020_top.u_decoder.u_core'
+   22 |     wire [LW_W-1:0] iter_lw;
+      |                     ^~~~~~~
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:8:20: Parameter is not used: 'FRAC_BITS'
+                                                       : ... note: In instance 'ax7020_top.u_decoder.u_core.u_iterator'
+    8 |     localparam int FRAC_BITS = 3;
+      |                    ^~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.047
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.047 devel rev v5.046-127-g9180eebdb
+- Verilator: Built from 0.297 MB sources in 13 modules, into 0.290 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.302 s (elab=0.019, cvt=0.081, bld=0.000); cpu 0.145 s on 1 threads; allocated 35.707 MB

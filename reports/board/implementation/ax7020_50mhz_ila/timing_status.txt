@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=8.568
+hold_slack_ns=0.042
+setup_start=u_decoder/u_core/u_iterator/lambda4_reg[3]/C
+setup_end=u_decoder/u_core/error_mask_reg[16]/CE
+hold_start=u_bist/total_cycles_reg[13]/C
+hold_end=u_bist/total_cycles_reg[16]/D

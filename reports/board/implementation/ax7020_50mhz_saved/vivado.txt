@@ -1,0 +1,116 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\vivado.bat -mode batch -nojournal -source D:/G3S1/VLSI/Project/board/build.tcl -tclargs ax7020_50mhz_saved D:/G3S1/VLSI/Project/build/board/ax7020_50mhz_final/synthesized_no_ila.dcp
+EXIT_CODE: 1
+
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  9 13:26:08 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source D:/G3S1/VLSI/Project/board/build.tcl
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# lassign $argv experiment synthesis_checkpoint
+# set build [file join $root build board $experiment]
+# set reports [file join $root reports board implementation $experiment]
+# set period 20.000
+# create_project ax7020_bist $build -part xc7z020clg400-2
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 496.965 ; gain = 211.078
+# set_param general.maxThreads 2
+# set sources {}
+# foreach listing {scripts/rtl.f board/rtl.f} {
+#     set input [open [file join $root $listing] r]
+#     foreach line [split [read $input] \n] {
+#         if {[string trim $line] ne ""} {lappend sources [file join $root [string trim $line]]}
+#     }
+#     close $input
+# }
+# add_files -norecurse $sources
+# add_files -norecurse [file join $root board vectors frames.mem]
+# file copy [file join $root board vectors frames.mem] [file join $build frames.mem]
+# add_files -fileset constrs_1 [file join $root board ax7020.xdc]
+# set_property top ax7020_top [get_filesets sources_1]
+# add_files -fileset sim_1 [file join $root board tb_ax7020.sv]
+# set_property top tb_ax7020 [get_filesets sim_1]
+# set_property xsim.simulate.runtime all [get_filesets sim_1]
+# update_compile_order -fileset sources_1
+# if {$synthesis_checkpoint eq ""} {
+#     synth_design -top ax7020_top -part xc7z020clg400-2
+# } else {
+#     open_checkpoint $synthesis_checkpoint
+# }
+Command: open_checkpoint D:/G3S1/VLSI/Project/build/board/ax7020_50mhz_final/synthesized_no_ila.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.063 . Memory (MB): peak = 508.273 ; gain = 5.996
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.036 . Memory (MB): peak = 746.555 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 263 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 846.785 ; gain = 0.605
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.063 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Restored from archive | CPU: 0.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.141 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1361.094 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.1 (64-bit) build 6140274
+open_checkpoint: Time (s): cpu = 00:00:13 ; elapsed = 00:00:18 . Memory (MB): peak = 1361.094 ; gain = 864.129
+# report_utilization -file [file join $reports utilization_before_ila.rpt]
+# write_checkpoint [file join $build synthesized_no_ila.dcp]
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.036 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1361.094 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.063 . Memory (MB): peak = 1361.094 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/G3S1/VLSI/Project/build/board/ax7020_50mhz_saved/synthesized_no_ila.dcp' has been generated.
+# create_debug_core u_ila ila
+# set_property C_DATA_DEPTH 1024 [get_debug_cores u_ila]
+# set_property C_INPUT_PIPE_STAGES 1 [get_debug_cores u_ila]
+# set clocks [get_nets -of_objects [get_pins -of_objects [get_cells -hier -filter {REF_NAME == BUFG}] -filter {REF_PIN_NAME == O}]]
+# if {[llength $clocks] != 1} {error "Expected one free-running PL clock"}
+# connect_debug_port u_ila/clk $clocks
+# set probe 0
+# foreach {bus width} {debug_control 12 debug_counts 54 debug_cycles 80 debug_actual 53 debug_expected 53} {
+#     if {$probe > 0} {create_debug_port u_ila probe}
+#     set_property port_width $width [get_debug_ports u_ila/probe$probe]
+#     set nets {}
+#     for {set bit 0} {$bit < $width} {incr bit} {
+#         set net [get_nets -quiet [format {%s[%d]} $bus $bit]]
+#         if {[llength $net] != 1} {error "Missing debug net $bus bit $bit"}
+#         lappend nets $net
+#     }
+#     connect_debug_port u_ila/probe$probe $nets
+#     incr probe
+# }
+# set_property C_CLK_INPUT_FREQ_HZ 50000000 [get_debug_cores dbg_hub]
+# connect_debug_port dbg_hub/clk $clocks
+# save_constraints_as [file join $build debug_constraints.xdc]
+ERROR: [Common 17-53] User Exception: The current project is in-memory. Please use Save Project As to save your work and re-do this operation.
+
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  9 13:26:41 2026...
