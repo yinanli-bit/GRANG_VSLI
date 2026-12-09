@@ -1,0 +1,6 @@
+{
+  "programmed": false,
+  "hardware_verified": false,
+  "build": "D:\\G3S1\\VLSI\\Project",
+  "blocked_reason": "HARDWARE_BLOCKED expected one unambiguous JTAG target, found 0"
+}

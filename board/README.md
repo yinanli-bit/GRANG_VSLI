@@ -4,6 +4,9 @@
 译码器、算法、LLR 量化和 STRICT_LW 搜索策略保持不变；没有 PS、AXI、Vitis 或嵌入式程序。
 ILA 在板级综合网表中插入，RTL 行为仿真不需要厂商仿真模型。
 
+V1 已完成仿真、综合、布局布线、bitstream 生成、Program Device 和 50 MHz 实板验证。
+统一性能基准见 [V1_BASELINE.md](../docs/V1_BASELINE.md)；冻结整理仅更新资料，不修改已验证设计。
+
 ## 官方依据与引脚
 
 依据工程内 [ALINX AX7020 官方教程 V1.01](<../docs/cource_s1_ALINX_ZYNQ(AX7020)2023开发平台FPGA教程V1.01.pdf>)。
@@ -20,7 +23,7 @@ ILA 在板级综合网表中插入，RTL 行为仿真不需要厂商仿真模型
 | LED4 | J16，0 点亮 | 同上 |
 | I/O 标准 | LVCMOS33 | 第 34 页 PL bank 供电；第 103–104 页标准说明 |
 | JTAG | 板载 FT232HL USB-JTAG 接口 | 第 33–34 页 |
-| 启动跳帽 | J13 的 JTAG 位置为教程所示右侧两针 | 第 35 页；按实物与教程方向核对 |
+| 启动跳帽 | 实际 J13 保持 SD Card 模式，USB-JTAG 下载与 ILA 已验证可用 | 教程第 35 页说明启动选择；本项目现场验证，未要求切换跳帽 |
 | 下载 | Hardware Manager / Auto Connect / Program Device | 第 114–115 页 |
 | ILA / LTX | 下载后观察探针；可用 MARK_DEBUG 插入 | 第 115–122 页 |
 
@@ -77,6 +80,9 @@ flowchart LR
 
 在仓库根目录执行：
 
+冻结版本保留已有 `frames.mem`；前两条是历史打包/验证命令，会写入原目录，不应在冻结副本原地重跑。
+需要重新生成向量时使用独立工作副本，其余实验命令选择新的实验名。
+
 ```powershell
 python -m board.generate_rom
 python -m board.verify_rom
@@ -112,8 +118,8 @@ python scripts/run_board.py --name review_ax7020_50mhz
 
 本次可直接使用的构建为 `build/board/ax7020_50mhz_ila/`，`.bit/.ltx/routed.dcp` 已生成；
 20 ns 下 WNS=8.568 ns、WHS=0.042 ns，routing errors=0、bitstream DRC 无 Error。
-用户选择本轮仅交付文件和下载流程，因此 **未下载，未实板验证**。
-以后连接开发板时可直接执行：
+2026-12-09 22:56 已成功下载并取得真实 ILA CSV/VCD，结果见下节；早期“仅交付文件”的记录保留为历史状态。
+重现下载和采集可执行：
 
 ```powershell
 python scripts/program_board.py --build build/board/ax7020_50mhz_ila
@@ -127,7 +133,8 @@ python scripts/program_board.py --build build/board/ax7020_50mhz_ila
 
 ## 下载与实板验证
 
-先按教程连接供电及板上的 **USB-JTAG**，避免误接 USB-UART；参考第 35 页设置启动跳帽。
+打开 SW1 并确认正常供电，连接板上的 **USB-JTAG**，避免误接 USB-UART。
+本次实际 J13 保持 **SD Card** 模式，已验证不影响 USB-JTAG 下载 PL bitstream 和 ILA 调试，无需切换或制作 SD 卡镜像。
 先检测，再对已完成的构建下载：
 
 ```powershell
@@ -157,6 +164,45 @@ probe 输入有一拍流水延迟，所有探针同属自由运行的 50 MHz 时
 JTAG 调试器时钟需满足 AMD Debug Hub 的频率关系，若无法发现 ILA，应检查自由运行时钟和下载器 TCK 设置，
 不要改用依赖 PS 软件启动的 FCLK。
 本阶段只做 JTAG 易失性配置，不烧写 QSPI/SD 启动镜像；教程第 115 页说明 PL-only 工程不能直接完成其 Flash 固化流程。
+
+## 已完成的真实硬件验证
+
+证据位于 [jtag_20261209_225608](../reports/board/hardware/jtag_20261209_225608)：
+[vivado.txt](../reports/board/hardware/jtag_20261209_225608/vivado.txt) 记录 `PROGRAM_DEVICE_SUCCEEDED device=xc7z020_1`，
+以及 2026-Dec-09 22:56:29 的 ILA 触发和采集；[status.json](../reports/board/hardware/jtag_20261209_225608/status.json)
+记录 `programmed=true`、`hardware_verified=true`。
+原始 [CSV](../reports/board/hardware/jtag_20261209_225608/hardware_capture.csv) 与
+[VCD](../reports/board/hardware/jtag_20261209_225608/hardware_capture.vcd) 均已存在，验证结论有实际文件依据，不以截图代替。
+
+| ILA 计数 | 实际值 |
+|---|---:|
+| 最后帧索引 / 完成帧数 | 298 / 299 |
+| 通过 / 硬件测试失败 | 299 / 0 |
+| 预期译码失败 / 超时 | 138 / 0 |
+| 最后帧 / 最大译码周期 | 990 / 990 |
+| 累计译码周期 | 218452 |
+
+1024 个采样均为保持的完成状态，`debug_control=0x670`，最后实际结果与期望结果一致。
+VCD 只记录变化，终态总线没有变化，文件较小；其五条调试总线与 CSV 对应。
+整轮功能由 BIST 逐帧比较和累计计数确认，采集并未保存全部 299 帧的动态轨迹。
+冻结整理时实际执行的只读复核命令：
+
+```powershell
+python scripts/check_hardware_capture.py reports/board/hardware/jtag_20261209_225608/hardware_capture.csv
+```
+
+下载前 `ready_to_program.json` 和早期延期/失败日志保持原样，不能用其中的 false 字段覆盖本次真实成功记录。
+本轮仅复核现有文件，没有再次 Program Device、改变驱动或操作板卡。
+
+## 连接故障与现场修复记录
+
+- J13 因亚克力保护板限制保持 SD Card 模式。实际成功下载及 ILA 调试确认本实验不需要更改该启动选择。
+- 初次无 JTAG Target 的现场原因是 SW1 未打开，以及 Windows 将 FT232H 下载器绑定到 Efinix libusbK 驱动。
+- 打开 SW1、安装 Vivado Cable Drivers，并在设备管理器改为 **FTDI USB Serial Converter 2.12.36.20** 后解决。
+- 21:13–21:46 的失败日志保留在 `reports/board/hardware/jtag_20261209_21*/`；22:01 的
+  [探测日志](../reports/board/hardware/jtag_20261209_220107/vivado.txt) 已识别 `arm_dap_0 xc7z020_1`，22:56 成功下载及采集。
+
+供电、驱动版本与跳帽状态来自用户现场调试记录；成功识别、Program Device 和 ILA 结果另有原始日志/采集支持。
 
 ## ILA 探针格式
 

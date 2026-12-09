@@ -2,8 +2,9 @@
 
 当前实现为 BCH(31,21) 的 Basic ORBGRAND 软件参考和串行 RTL Baseline。
 已按 [DEVELOPMENT.md](DEVELOPMENT.md) 阅读 Abbas 2022 全文，V1 使用 **STRICT_LW**；
-Python 同时提供 **ABBAS_SCHEDULE**。2026-12-09 新增 V1 OOC 布局布线评估和可复用的 AX7020 PL 独立测试平台。
-译码器 RTL、算法和参数保持原样；本阶段结束后等待人工审查，尚未进入 V2。
+Python 同时提供 **ABBAS_SCHEDULE**。V1 已完成仿真、综合、布局布线、bitstream 生成、Program Device 和
+AX7020 **50 MHz 真实硬件验证**，原始 ILA CSV/VCD 采集于 2026-12-09 22:56:29（UTC+8）。
+最终对比基准见 [docs/V1_BASELINE.md](docs/V1_BASELINE.md)。本轮仅整理冻结资料，未修改 RTL、算法、测试向量或硬件架构；等待人工审查和提交，尚未进入 V2。
 
 ## 配置与接口
 
@@ -70,6 +71,10 @@ ABBAS_SCHEDULE 软件参考按论文 IV-D 提前检查全部 31 个单比特，�
 ## 运行方法
 
 在项目根目录执行，V0 仅需要 Python 标准库。已在 Python 3.11 上运行。
+
+以下为初始开发命令，其中向量生成和原 V1 仿真/综合脚本会写入固定目录。
+冻结后保留现有向量和报告；需要复跑这些历史命令时使用独立工作副本。新增实现和板级仿真流程使用新的实验名。
+只读核对真实硬件采集可执行 `python scripts/check_hardware_capture.py reports/board/hardware/jtag_20261209_225608/hardware_capture.csv`。
 
 ```powershell
 python -m unittest discover -s model -p "test_*.py" -v
@@ -189,7 +194,8 @@ Vivado 还报告 OOC 时钟位置缺失、排序器 primitives 较多不适于�
 
 ## V1 布局布线评估（2026-12-09）
 
-本次新增流程没有修改 `rtl/` 的任何文件。现有 V1 仿真/综合报告及其本地修改均保留，
+原实现评估保留了 V1 译码器功能。此次冻结整理未改动任何 `rtl/` 文件；开始整理时已有的注释/格式和学习笔记改动完整保留。
+现有 V1 仿真/综合报告均保留，
 起始快照和 SHA-256 清单在 [baseline_snapshot](reports/v1_impl/baseline_snapshot)。
 正式比较使用综合前已经加入周期约束的独立实验；Vivado 2025.1、`xc7z020clg400-2`、默认 opt/place/route 指令、最多两线程。
 
@@ -274,9 +280,11 @@ python scripts/program_board.py --build build/board/review_ax7020_50mhz
 
 下载脚本只接受已通过 20 ns Setup/Hold、无 routing error、无阻挡 bitstream DRC 的构建，并校验文件哈希。
 会分别记录 `programmed` 与 `hardware_verified`，采不到实际硬件结果时不会报告板上通过。
-当前 JTAG 检测没有发现下载目标，记录见 `reports/board/hardware/probe_checked/status.json`；
-可能需要检查供电、USB-JTAG 接口、线缆或驱动，现有证据无法进一步区分原因。
-用户随后选择本轮仅交付文件和下载流程，因此本轮未执行 Program Device、未进行实际板上验证。
+早期发现不到 JTAG 的日志及当时的延期记录保留在 `reports/board/hardware/`，反映当时状态。
+后续已修复供电和驱动问题，22:01 的探测成功识别 `xc7z020_1`，22:56 完成 Program Device 和真实 ILA 采集。
+实际 J13 保持 **SD Card 启动模式**，不影响本次 USB-JTAG 下载及 ILA 调试，无需制作 SD 启动镜像。
+现场调试确认初次失败由 SW1 未打开及 Efinix libusbK 驱动绑定冲突导致；打开 SW1、安装 Vivado Cable Drivers，
+并切换为 **FTDI USB Serial Converter 2.12.36.20** 后解决。详细过程见 [board/README.md](board/README.md)。
 
 最终板级构建为 **`ax7020_50mhz_ila`**，报告位于
 [reports/board/implementation/ax7020_50mhz_ila](reports/board/implementation/ax7020_50mhz_ila)。
@@ -292,7 +300,20 @@ python scripts/program_board.py --build build/board/review_ax7020_50mhz
 | bitstream DRC | 0 Error，5 条 Warning 保留 |
 | 总片上 / 动态 / 静态功耗估计 | 0.124 / 0.018 / 0.107 W（显示值有独立舍入） |
 | behavioral simulation | 299 帧通过，预期 decode_fail=138，测试 fail=0，timeout=0 |
-| bitstream generated / device programmed / hardware verified | 是 / 否 / 否 |
+| 真实 ILA 验证 | 299 帧全部通过，预期 decode_fail=138，硬件测试 fail=0，timeout=0 |
+| 真实 ILA 周期计数 | 最大 990，累计 218452；平均 730.608696 拍 |
+| bitstream generated / device programmed / hardware verified | 是 / 是 / 是 |
+
+真实证据目录为 [jtag_20261209_225608](reports/board/hardware/jtag_20261209_225608)，包含
+[Vivado 下载日志](reports/board/hardware/jtag_20261209_225608/vivado.txt)、[硬件状态](reports/board/hardware/jtag_20261209_225608/status.json)、
+[原始 CSV](reports/board/hardware/jtag_20261209_225608/hardware_capture.csv) 和 [原始 VCD](reports/board/hardware/jtag_20261209_225608/hardware_capture.vcd)。
+冻结时实际重跑 CSV 检查器，1024 个终态采样全部一致；VCD 中五条调试总线与 CSV 一致。
+这是完整 BIST 运行后的累计结果，未捕获整轮逐帧波形；138 帧预期搜索失败仍计为测试通过，不代表 BER/FER 为零。
+
+板级最差 Setup 路径为 `u_decoder/u_core/u_iterator/lambda4_reg[3]/C` → `u_decoder/u_core/error_mask_reg[16]/CE`，
+数据路径延时 10.922 ns、16 级逻辑；Hold 为 `u_bist/total_cycles_reg[13]/C` → `u_bist/total_cycles_reg[16]/D`。
+最高已通过的 **OOC 实现频率为 105.263 MHz**，真实上板只验证 **50 MHz**；未进行板上超频或电源功耗测量。
+约 1.4313 Mbit/s 的板级信息吞吐率由实际累计译码周期与仿真已核对的 3 拍帧间开销换算，并非独立外部流量测量。
 
 最终下载文件：
 
@@ -301,13 +322,14 @@ python scripts/program_board.py --build build/board/review_ax7020_50mhz
 - [routed.dcp](build/board/ax7020_50mhz_ila/routed.dcp)
 - [ax7020_bist.xpr](build/board/ax7020_50mhz_ila/ax7020_bist.xpr)
 
-后续连接开发板后可直接执行（本轮未执行此下载命令）：
+重现已经通过的板级下载及采集流程可执行（本轮冻结整理未重新下载）：
 
 ```powershell
 python scripts/program_board.py --build build/board/ax7020_50mhz_ila
 ```
 
-`ready_to_program.json` 保存 bit/LTX/DCP 哈希和已通过的实现门限。
+`ready_to_program.json` 保存 bit/LTX/DCP 哈希和已通过的实现门限，其 `programmed=false` 是下载前快照，不作最终硬件状态。
+最终硬件状态以 `jtag_20261209_225608/status.json` 及原始采集为准；旧报告没有被改写。
 本次完整板级实现复用了 `ax7020_50mhz_release` 的匹配综合工程，再在新目录保存 ILA 约束并完成 opt/place/route/bitgen；
 使用 `--from-project` 时脚本核对 RTL/XDC/ROM 源哈希，不允许将修改后的 RTL 与旧综合结果混用。
 默认不指定该选项时会自动从源码执行完整综合。
@@ -326,8 +348,10 @@ methodology 保留 Debug Hub 的 4 条异步复位 LUT 提示和 2 条 XDC 对�
 后续核心版本提供同名 `orbgrand_top` 和相同端口契约，通过独立 RTL 文件列表选择；无需修改 ROM、自检 FSM、计数器或板级引脚。
 文件列表中的相对源码路径按仓库根目录解析。这里只提供版本选择入口，未创建 V2 实现。
 已报告实验的执行脚本快照在 `reports/v1_impl/flow_snapshot/` 和板级报告的 `build_script_used.tcl`，便于追溯。
-完整实验分类和早期诊断说明见 [EXPERIMENTS.md](reports/v1_impl/EXPERIMENTS.md)。
-最终文件保护、仿真、产物哈希、引脚/约束与硬件状态核对见 [validation_platform.json](reports/v1_impl/validation_platform.json)。
+早期实现分类和诊断索引见 [EXPERIMENTS.md](reports/v1_impl/EXPERIMENTS.md)。
+[validation_platform.json](reports/v1_impl/validation_platform.json) 是 14:59 上板前的历史核对记录；
+当前冻结核对及真实证据哈希见 [reports/v1_freeze/validation.json](reports/v1_freeze/validation.json)。
+源码、约束、向量、脚本、性能报告和真实采集保留在 Git 范围内；`.gitignore` 显式保留硬件 VCD，忽略 build/、DCP/bit/LTX 和根目录临时运行摘要。
 
 原始 V1 基线、OOC、带 ROM/ILA 的完整板级系统属于不同资源和功耗口径。
-本次未做 FER/BER 大样本统计、板级电源测量或 PS+PL 联合开发；完成后停止等待人工审查。
+本次未做 FER/BER 大样本统计、板级电源测量或 PS+PL 联合开发。V1 冻结资料已整理，等待人工审查并由用户提交。

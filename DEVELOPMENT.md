@@ -3,7 +3,8 @@
 > 研究目标：基于 Abbas 2022 的 ORBGRAND VLSI 架构，完成可复现、可综合、可逐步优化的 SystemVerilog 译码器，并在 Zynq AX7020 上开展架构对比。
 >
 > 本文是开发规范与路线图。V0/V1 的已运行结果见 README 和 reports/v1。
-> 2026-12-09 新增 V1 布局布线评估与 AX7020 PL 独立测试阶段（第 13 节），完成后等待人工审查；尚不进入 V2。
+> V1 已完成布局布线、bitstream、Program Device 与 AX7020 50 MHz 真实硬件验证（第 13 节）。
+> 冻结性能基准为 [docs/V1_BASELINE.md](docs/V1_BASELINE.md)，资料整理完成后等待人工审查和提交；尚不进入 V2。
 > 后续优化必须保留可比较的基准版本。
 
 ## 1. 文献与项目边界
@@ -349,6 +350,10 @@ verilator --lint-only --sv -Wall --top-module orbgrand_top -f scripts/rtl.f
 - [x] V1b：串行 syndrome 校验与控制器。
 - [x] V1c：前端排序、顶层及自检 TB。
 - [x] 运行可用工具，记录实际命令、通过/失败与未验证项。
+- [x] 完成 100/50 MHz 独立 OOC 实现与独立频率扫描。
+- [x] 完成 PL ROM 自检、故障注入及带 ILA 的 50 MHz 板级实现和 bitstream。
+- [x] 完成 Program Device 和真实 ILA CSV/VCD 验证，299 帧全部通过。
+- [x] 整理 V1 冻结基线、真实证据、Git 忽略规则及最终变更清单。
 - [ ] 审查 V0/V1，之后才进入 V2。
 
 **开发原则：先保证正确性，再验证论文核心，最后基于真实瓶颈优化。**
@@ -403,10 +408,47 @@ flowchart LR
 - 必须分别记录 simulation passed、bitstream generated、device programmed、hardware verified 四种状态。
   没有 JTAG 目标或缺少硬件采样时保留阻塞原因，不能宣称实际板上通过。
 - 原报告快照与受保护文件哈希在 `reports/v1_impl/baseline_snapshot/`；新增核心报告在 `reports/v1_impl/`，板级报告在 `reports/board/`。
-- 最终实测汇总见 README 和 `reports/v1_impl/summary.json`。完成后停止等待人工审查。
+- 实现结果见 `reports/v1_impl/summary.json`，真实上板结果见 `reports/board/hardware/jtag_20261209_225608/`。
+  统一冻结口径见 [docs/V1_BASELINE.md](docs/V1_BASELINE.md)，完成后停止等待人工审查。
 
 本次结果：100 MHz OOC WNS/WHS=0.072/0.156 ns，50 MHz OOC=8.443/0.139 ns；
 独立扫描最高已测通过为 105.263 MHz（9.5 ns），111.111 MHz（9 ns）失败。
 50 MHz 完整板级系统含 ROM/BIST/ILA，WNS/WHS=8.568/0.042 ns，全部可布线网络完成、bitstream DRC 无 Error，
 `.bit/.ltx/routed.dcp` 已生成。原四组 V1 自检及板级自检/故障注入通过。
-用户选择本轮仅交付文件和下载流程，未下载、未实际板上验证；后续手工上板步骤见 board/README.md。
+早期仅交付文件的延期记录保持不变；随后已完成 Program Device 和实际板上验证，当前状态以 22:56 的真实采集为准。
+
+### 13.4 AX7020 上板环境及 JTAG 调试记录
+
+- 开发环境：Windows、Vivado 2025.1、ALINX AX7020（XC7Z020）。
+- 实际开发板 J13 跳帽保持 SD Card 启动模式，由于亚克力保护板限制，未切换至 JTAG 启动模式。
+- 实验确认：SD Card 启动模式不影响本项目通过 USB-JTAG 对 PL 进行 bitstream 下载及 ILA 调试，无需修改 RTL、XDC 或实现脚本，也无需制作 SD 卡启动镜像。
+- 初次连接失败的原因：
+  1. SW1 电源开关未打开，开发板未正常供电。
+  2. Windows 将板载 FT232H 下载器绑定至 Efinix libusbK 驱动，导致 Vivado 无法识别 JTAG Target。
+- 解决方法：打开 SW1 电源开关，安装 Vivado Cable Drivers，并通过设备管理器将对应下载器驱动切换至 FTDI USB Serial Converter 2.12.36.20。
+- 修复后成功完成 JTAG 硬件识别、Program Device 和 ILA 数据采集。
+- V1 在板载 50 MHz 时钟下完成 299 帧硬件自检，全部与独立 Python Golden 的期望结果一致；
+  138 帧预期译码失败、0 帧硬件测试失败、0 次超时，最大 990 周期、累计 218452 周期。
+- 真实 [CSV](reports/board/hardware/jtag_20261209_225608/hardware_capture.csv)、
+  [VCD](reports/board/hardware/jtag_20261209_225608/hardware_capture.vcd)、下载日志和成功状态均存在。
+  CSV 的 1024 个终态采样通过只读检查；并非仅凭截图确认，也未将仿真文件作为硬件采集。
+
+### 13.5 V1 冻结口径与后续比较边界
+
+| 项目 | 冻结结论 |
+|---|---|
+| 原 100 MHz 综合 | LUT/FF=2635/914；WNS=-0.303 ns，仅为未布局的 Setup 估计 |
+| 100 MHz OOC 实现 | LUT/FF=2599/914；WNS/WHS=0.072/0.156 ns |
+| 50 MHz OOC 实现 | LUT/FF=2597/914；WNS/WHS=8.443/0.139 ns |
+| 最高已通过 OOC 扫描点 | 105.263 MHz / 9.5 ns；111.111 MHz / 9 ns 失败，未作板上超频验证 |
+| 50 MHz 完整板级实现 | LUT/FF=4372/4330，BRAM36 等效=10.5，DSP=0；WNS/WHS=8.568/0.042 ns |
+| 实板验证 | 50 MHz，299 帧全部通过；Program Device、CSV/VCD 采集和解析成功 |
+| 平均/最大译码周期 | 730.608696 / 990；平均/最大时间 14.612174 / 19.8 us（50 MHz） |
+| 信息吞吐率 | 50 MHz 核心最小帧间隔换算 1.435193 Mbit/s；BIST 3 拍开销换算 1.431281 Mbit/s |
+| 功耗 | 50 MHz OOC/板级 vectorless 估计 0.126/0.124 W，非板卡电源实测 |
+
+关键路径、测试条件、证据链接、下载产物哈希及后续公平比较规则详见 [V1_BASELINE.md](docs/V1_BASELINE.md)。
+本轮不重跑构建或下载，不修改 RTL、模型、测试向量、约束、脚本或已验证架构，不覆盖历史报告；
+只更新文档、归档规则并新增冻结核对记录。开始整理时已有的 RTL 注释/格式、笔记和学习实验保留，单列供人工审查。
+真实硬件 VCD 加入 Git 忽略例外；大型 build/、DCP、bit、LTX 等仍为可重建的本地产物。
+未开发 V2 或 PS+PL，未自动提交或推送；下一步为用户审查、确认冻结并提交。

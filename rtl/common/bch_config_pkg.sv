@@ -13,6 +13,9 @@ package bch_config_pkg;
     localparam int LW_W = 5;
     localparam int HW_W = 3;
 
+/*index 是原始码字中的位置，采用 0-based 索引，范围为 0～30。
+  rank 是可靠性排序后的排名，采用 1-based 索引，范围为 1～31。*/
+
     // H[:,i] = x^i mod g(x), g=0x769; bit t is the coefficient of x^t.
     function automatic logic [R-1:0] h_column(input logic [INDEX_W-1:0] index);
         logic [R:0] value;

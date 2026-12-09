@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+//冒泡，升序
 module reliability_sorter (
     input  logic clk,
     input  logic rst,

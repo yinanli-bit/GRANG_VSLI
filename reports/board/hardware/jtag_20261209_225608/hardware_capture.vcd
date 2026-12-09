@@ -1,0 +1,33 @@
+$date
+        2026-Dec-09 22:56:29
+$end
+$version
+        Vivado v2025.1 (64-bit)
+$end
+$timescale
+        1ps
+$end
+$scope module dut $end
+$var reg 12 " debug_control [11:0] $end
+$var reg 54 . debug_counts [53:0] $end
+$var reg 80 d debug_cycles [79:0] $end
+$var reg 53 V" debug_actual [52:0] $end
+$var reg 53 -# debug_expected [52:0] $end
+$var reg 1 b# _TRIGGER $end
+$var reg 1 c# _WINDOW $end
+$var reg 1 d# _GAP $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b11001110000 "
+b10001010000000000100101011100101011100101010 .
+b110101010101010100000000111101111000000011110111100000001111011110 d
+b10101111110000111101100101111110000111101100110010101 V"
+b10101111110000111101100101111110000111101100110010101 -#
+0b#
+1c#
+0d#
+$end
+#512
+1b#

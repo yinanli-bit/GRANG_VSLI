@@ -28,6 +28,13 @@ out/
 *.fst
 *.vvp
 
+# Keep actual Hardware Manager captures as V1 verification evidence.
+!/reports/board/hardware/**/hardware_capture.vcd
+
+# Vivado runtime summaries emitted in the repository root.
+/dfx_runtime.txt
+/clockInfo.txt
+
 # Python
 __pycache__/
 *.py[cod]

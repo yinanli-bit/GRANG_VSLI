@@ -1,0 +1,17 @@
+{
+  "programmed": true,
+  "hardware_verified": true,
+  "build": "D:\\G3S1\\VLSI\\Project\\build\\board\\ax7020_50mhz_ila",
+  "terminal_samples": 1024,
+  "result": {
+    "frame_index": 298,
+    "frames": 299,
+    "passed": 299,
+    "failed": 0,
+    "decode_failures": 138,
+    "timeouts": 0,
+    "last_cycles": 990,
+    "max_cycles": 990,
+    "total_cycles": 218452
+  }
+}

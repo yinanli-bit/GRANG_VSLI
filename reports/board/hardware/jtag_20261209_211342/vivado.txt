@@ -1,0 +1,53 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\vivado.bat -mode batch -nojournal -source D:/G3S1/VLSI/Project/board/program.tcl -tclargs probe D:/G3S1/VLSI/Project D:/G3S1/VLSI/Project/reports/board/hardware/jtag_20261209_211342
+EXIT_CODE: 2
+
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  9 21:13:43 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source D:/G3S1/VLSI/Project/board/program.tcl
+# lassign $argv mode build reports
+# open_hw_manager
+open_hw_manager: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 503.875 ; gain = 217.145
+# if {[catch {connect_hw_server -allow_non_jtag} connection]} {
+#     puts "HARDWARE_BLOCKED connect_hw_server: $connection"
+#     exit 2
+# }
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2025.1
+  **** Build date : May  6 2025 at 09:15:36
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2025.1.0
+  ****** Build date   : May 14 2025-03:15:27
+    **** Build number : 2025.1.1747163727
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+connect_hw_server: Time (s): cpu = 00:00:00 ; elapsed = 00:00:08 . Memory (MB): peak = 510.062 ; gain = 6.188
+# set targets [get_hw_targets -quiet]
+# puts "HARDWARE_TARGETS=$targets"
+HARDWARE_TARGETS=
+# if {[llength $targets] != 1} {
+#     puts "HARDWARE_BLOCKED expected one unambiguous JTAG target, found [llength $targets]"
+#     close_hw_manager
+#     exit 2
+# }
+HARDWARE_BLOCKED expected one unambiguous JTAG target, found 0
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  9 21:14:06 2026...
