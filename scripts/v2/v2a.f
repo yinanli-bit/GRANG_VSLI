@@ -1,0 +1,12 @@
+rtl/common/bch_config_pkg.sv
+rtl/common/hard_decision.sv
+rtl/common/syndrome_calc.sv
+rtl/common/reliability_sorter.sv
+rtl/common/word_generator.sv
+rtl/abbas/abbas_config_pkg.sv
+rtl/abbas/syndrome_windows.sv
+rtl/abbas/xor_bus_array.sv
+rtl/abbas/abbas_priority_encoder.sv
+rtl/abbas/partition_scheduler.sv
+rtl/abbas/decoder_core_abbas.sv
+rtl/abbas/orbgrand_top.sv

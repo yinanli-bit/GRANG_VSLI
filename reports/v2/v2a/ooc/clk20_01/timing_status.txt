@@ -1,0 +1,7 @@
+period_ns=20.0
+setup_slack_ns=7.686
+hold_slack_ns=0.066
+setup_start=u_core/windows/g_pair[0].sr1_reg[8]/C
+setup_end=u_core/error_mask_reg[3]/D
+hold_start=u_core/single_shift_reg[167]/C
+hold_end=u_core/single_shift_reg[157]/D

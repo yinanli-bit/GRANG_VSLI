@@ -1,0 +1,25 @@
+{
+  "stage": "v2a",
+  "policy": "STRICT_LW",
+  "purpose": "Expected counters, NOT a hardware capture",
+  "hardware_verified": false,
+  "expected_terminal": {
+    "frame_index": 298,
+    "frames": 299,
+    "passed": 299,
+    "failed": 0,
+    "decode_failures": 138,
+    "timeouts": 0,
+    "last_cycles": 569,
+    "max_cycles": 569,
+    "total_cycles": 144884
+  },
+  "simulated_cycles_csv": "reports/v2/v2a/simulation/board_01/board_cycles.csv",
+  "simulated_cycles_sha256": "f5d380987f3bacee4840e62c4d991d80037377af644eda73bd2a5ef91b02d937",
+  "rom_sha256": "330d2c47ca1800e8b6d801f574b58ba9f0c8650b033d6959f1415c29844ac4ab",
+  "artifact_sha256": {
+    "ax7020_bist.bit": "64aa2248929da73a3ac2dd6dbcea6af2a5628b09af45b2e6901466112459f2df",
+    "ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "routed.dcp": "cec5475d8dc79a8e42e82184b68ac525b49dcafc430a4282c04d274f77c80c17"
+  }
+}

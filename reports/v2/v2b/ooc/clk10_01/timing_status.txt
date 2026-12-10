@@ -1,0 +1,7 @@
+period_ns=10.0
+setup_slack_ns=0.357
+hold_slack_ns=0.152
+setup_start=u_core/windows/g_pair[8].sr1_reg[83]/C
+setup_end=u_core/error_mask_reg[23]/D
+hold_start=FSM_onehot_state_reg[4]/C
+hold_end=codeword_out_reg[27]/D

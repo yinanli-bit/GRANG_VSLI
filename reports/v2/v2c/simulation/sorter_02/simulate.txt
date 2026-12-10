@@ -1,0 +1,22 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_bitonic_sorter -testplusarg VECTORS=D:/G3S1/VLSI/Project/tb/v2/vectors/v2c -testplusarg ALL_SINGLES -tclbatch D:/G3S1/VLSI/Project/build/v2/v2c/simulation/sorter_02/simulate.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec 10 01:37:11 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_bitonic_sorter/xsim_script.tcl
+# xsim {tb_bitonic_sorter} -testplusarg VECTORS=D:/G3S1/VLSI/Project/tb/v2/vectors/v2c -testplusarg ALL_SINGLES -autoloadwcfg -tclbatch {D:/G3S1/VLSI/Project/build/v2/v2c/simulation/sorter_02/simulate.tcl}
+Time resolution is 1 ps
+source D:/G3S1/VLSI/Project/build/v2/v2c/simulation/sorter_02/simulate.tcl
+## log_wave -r /tb_bitonic_sorter/dut/*
+## run all
+PASS tb_bitonic_sorter frames=299 stages=5
+$finish called at time : 18520 ns : File "D:/G3S1/VLSI/Project/tb/v2/tb_bitonic_sorter.sv" Line 62
+## quit
+INFO: [Common 17-206] Exiting xsim at Thu Dec 10 01:37:14 2026...

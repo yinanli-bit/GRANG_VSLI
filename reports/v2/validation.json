@@ -1,0 +1,220 @@
+{
+  "recorded_at": "2026-12-10T09:43:35+08:00",
+  "base_commit": "81a9a5f9d25c296834e1e2e2a0f4209dd026c9fc",
+  "branch": "dev/v2-abbas",
+  "main_unchanged": true,
+  "initial_worktree_clean": true,
+  "v1_protection": {
+    "files_verified_unchanged": 333,
+    "manifest": "reports/v2/v1_protected_sha256.json",
+    "manifest_sha256": "6fe0818ee8c96b491c34ae2e3bfda2fc0223e61e653741ceb98b2dc520ad33c8"
+  },
+  "python_tests_passed": 17,
+  "python_syntax_files_checked": 10,
+  "array_cases": 624,
+  "fig5_6_bus_counts": [
+    9,
+    8,
+    6,
+    5,
+    3,
+    2
+  ],
+  "fig9_step_counts": [
+    14,
+    7,
+    2
+  ],
+  "versions": {
+    "v2a": {
+      "frames": 299,
+      "core_cases": 1155,
+      "total_cycles": 144884,
+      "max_cycles": 569,
+      "expected_decode_failures": 138,
+      "candidate_count": 352,
+      "core_max_cycles": 100,
+      "last_candidate_hit_reference_query": 352,
+      "simulation_runs": {
+        "array_01": "tb_abbas_array",
+        "scheduler_02": "tb_abbas_scheduler",
+        "core_01": "tb_abbas_core",
+        "top_02": "tb_orbgrand_v2",
+        "board_01": "tb_board_v2"
+      }
+    },
+    "v2b": {
+      "frames": 299,
+      "core_cases": 1155,
+      "total_cycles": 140731,
+      "max_cycles": 550,
+      "expected_decode_failures": 134,
+      "candidate_count": 363,
+      "core_max_cycles": 81,
+      "last_candidate_hit_reference_query": 363,
+      "simulation_runs": {
+        "scheduler_01": "tb_abbas_scheduler",
+        "core_01": "tb_abbas_core",
+        "top_01": "tb_orbgrand_v2",
+        "board_01": "tb_board_v2"
+      }
+    },
+    "v2c": {
+      "frames": 299,
+      "core_cases": 1155,
+      "total_cycles": 16991,
+      "max_cycles": 90,
+      "expected_decode_failures": 134,
+      "candidate_count": 363,
+      "core_max_cycles": 81,
+      "last_candidate_hit_reference_query": 363,
+      "simulation_runs": {
+        "sorter_02": "tb_bitonic_sorter",
+        "core_01": "tb_abbas_core",
+        "top_02": "tb_orbgrand_v2",
+        "board_02": "tb_board_v2"
+      }
+    }
+  },
+  "lint": {
+    "v2a": {
+      "errors": 0,
+      "retained_warning_count": 10,
+      "report": "reports/v2/v2a/lint_verified.txt"
+    },
+    "v2b": {
+      "errors": 0,
+      "retained_warning_count": 11,
+      "report": "reports/v2/v2b/lint_verified.txt"
+    },
+    "v2c": {
+      "errors": 0,
+      "retained_warning_count": 11,
+      "report": "reports/v2/v2c/lint_final_02.txt"
+    }
+  },
+  "ooc_experiments_completed": 6,
+  "board_implementations_completed": 3,
+  "retained_timing_failures": [
+    [
+      "v2c",
+      10.0
+    ]
+  ],
+  "performance_summary": "reports/v2/summary.json",
+  "board_artifact_sha256": {
+    "build/v2/v2a/board/ax7020_50mhz_01/ax7020_bist.bit": "64aa2248929da73a3ac2dd6dbcea6af2a5628b09af45b2e6901466112459f2df",
+    "build/v2/v2a/board/ax7020_50mhz_01/ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "build/v2/v2a/board/ax7020_50mhz_01/routed.dcp": "cec5475d8dc79a8e42e82184b68ac525b49dcafc430a4282c04d274f77c80c17",
+    "build/v2/v2b/board/ax7020_50mhz_01/ax7020_bist.bit": "10e198ba03679ece95287e2a7364e030de618ef4fd084e2d989f5b30c84f7bd1",
+    "build/v2/v2b/board/ax7020_50mhz_01/ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "build/v2/v2b/board/ax7020_50mhz_01/routed.dcp": "9ba7cdde8abbc2c844a59d87f50598de24f16e35552597941109569575205689",
+    "build/v2/v2c/board/ax7020_50mhz_01/ax7020_bist.bit": "90c8c5a5bbbff30f40c0262664b0f32f03835d1d30675423d2dd20ec6afa3600",
+    "build/v2/v2c/board/ax7020_50mhz_01/ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "build/v2/v2c/board/ax7020_50mhz_01/routed.dcp": "b254c9bd669b75efb6777318b042dcd60606a5985041e5d4bdaf6ecc77acce8b"
+  },
+  "capture_configurations": {
+    "v2a": {
+      "expected_terminal": {
+        "frame_index": 298,
+        "frames": 299,
+        "passed": 299,
+        "failed": 0,
+        "decode_failures": 138,
+        "timeouts": 0,
+        "last_cycles": 569,
+        "max_cycles": 569,
+        "total_cycles": 144884
+      },
+      "v1_capture_rejected": true,
+      "hardware_verified": false
+    },
+    "v2b": {
+      "expected_terminal": {
+        "frame_index": 298,
+        "frames": 299,
+        "passed": 299,
+        "failed": 0,
+        "decode_failures": 134,
+        "timeouts": 0,
+        "last_cycles": 550,
+        "max_cycles": 550,
+        "total_cycles": 140731
+      },
+      "v1_capture_rejected": true,
+      "hardware_verified": false
+    },
+    "v2c": {
+      "expected_terminal": {
+        "frame_index": 298,
+        "frames": 299,
+        "passed": 299,
+        "failed": 0,
+        "decode_failures": 134,
+        "timeouts": 0,
+        "last_cycles": 90,
+        "max_cycles": 90,
+        "total_cycles": 16991
+      },
+      "v1_capture_rejected": true,
+      "hardware_verified": false
+    }
+  },
+  "program_device_executed": false,
+  "hardware_verified": false,
+  "device_configuration_changed": false,
+  "hardware_evidence_note": "V2 has no actual hardware capture. Synthetic parser tests are not device evidence.",
+  "engineering_conventions": [
+    "LOAD and CHECK are separate cycles",
+    "HW4 logical slot translation follows DEVELOPMENT 7.2",
+    "deterministic priority is the project convention",
+    "five registered Bitonic merge stages; no core pipeline"
+  ],
+  "document_links_checked": 85,
+  "document_encoding_verified": true,
+  "git_diff_check_exit_code": 0,
+  "current_delivery_source_sha256": {
+    "DEVELOPMENT.md": "5635b0999c0f5b6146e1d9b72916d2e1247e9a3d7cbd5a0158d7c6d61f6f91a9",
+    "docs/V2_REPRODUCTION.md": "e5c87100a2850a6e10abd851d68d82afd00faf1070b3e9a2d22644cab392e86a",
+    "model/generate_v2_vectors.py": "31f6eb1f9a42bb6f5aa49226f8bb89ecdbcd529ff0d7162a66bf88c54b536324",
+    "model/test_v2_abbas.py": "615f2de62d347c4dfc543e06246a988ea68aa3194e669cd8c6a867716b39db4d",
+    "model/test_v2_capture.py": "6bc7f8c82f787f89464fe717e369065168d03556cce72279840638e5ab624707",
+    "model/v2_abbas.py": "07b7b7718ae109faafd4f3623a36cdd979ed5f4f5a6080259c2a04b01bff605e",
+    "README.md": "bd8e6bfb05bcab0432099a0eeaff1a3c459e266deab705b52a5c1d22d60c1327",
+    "reports/v2/EXPERIMENTS.md": "3009fcf7c29562fd9cb08db6bc70598f747ef50429532b8454d2dac643800abb",
+    "rtl/abbas/abbas_config_pkg.sv": "f512d1b5dc86599e8a2475fe069d8b2af611ff60b9be8d186eb0db329b75695f",
+    "rtl/abbas/abbas_priority_encoder.sv": "d5272f048a364006e9eff8fab4ee35d3249be063b066b7b5457398b2d858a602",
+    "rtl/abbas/decoder_core_abbas.sv": "e835976101ced65318760ab07bbd8ce3790289e414210011a1d955815073635d",
+    "rtl/abbas/orbgrand_top.sv": "01ce4e9d107d47eaee0ba42eaf45937fac930df60531c5091084dda174567eea",
+    "rtl/abbas/partition_scheduler.sv": "ca5ccc7576611311d52e44342498a743e4b966e834781d86536568c8a4004fb7",
+    "rtl/abbas/reliability_sorter_bitonic.sv": "11da965ae023be148f860bc5f27f7c2420b1c4a1e82db7c2af4e614a5d6fd214",
+    "rtl/abbas/syndrome_windows.sv": "8b1cb338d6971851782658c1c7b4652d19167bfdcd893c2c9634109c7cb8a10e",
+    "rtl/abbas/v2b/decoder_core_abbas.sv": "403c06c04f430b28f59c63abf6fe8106a1ade6c6738bc0682c32acdbe487ef49",
+    "rtl/abbas/v2b/partition_scheduler.sv": "b1a43b09004cc8220cbe5d339cf85d0299603efa4c8b1dd38977d7443eb21194",
+    "rtl/abbas/v2c/orbgrand_top.sv": "c6682a1083ae87684b2b508e9acd0374ffa46612613b1da7c0660cb979b7b034",
+    "rtl/abbas/xor_bus_array.sv": "d6665f034d15d81f5d0b8b71d150b422a1954a96c1d57cd94996f0fde2615306",
+    "scripts/v2/array.f": "c56be49c208caa3cf6213abe93b756054077e5767e4861117b629541491ed46c",
+    "scripts/v2/board_build.tcl": "0846d4d3bd347b48e5500c386a576ec81c9de083489404345578319231c4bdad",
+    "scripts/v2/check_capture.py": "fd954bc8ba663a12b892726d9d69f5ddd0178ad4592e803939bf91a0be50ada5",
+    "scripts/v2/make_capture_config.py": "e862927698ca593d8cb79dc9cb6a7769d6c9802b20e5c461835162b5b0308ac7",
+    "scripts/v2/ooc.tcl": "36f7611aeb756b45a5fd552ae810886b8353d00e95aba2eda93b15b424670536",
+    "scripts/v2/plot_waveforms.py": "7ec78d1de47be5d9c9caf08be1bb3c1f8362ccbe6cf68d1e825101844e5e08a8",
+    "scripts/v2/run_flow.py": "a676c4987b75eb458d43b5c2dc7c78111c489ca32238ccddcb575a5b0dde613e",
+    "scripts/v2/run_sim.py": "dbd77813b352bd4b9bff1227f28c32f188393204784f905d93a4b08fd9806d94",
+    "scripts/v2/scheduler.f": "80ab100f7fcf89044ffc0f58200694d4a950ca06adffc308c5e5fe3ed1903c3d",
+    "scripts/v2/summarize.py": "3db07f81c21f6e178fce927930d1029e44c0847b00cf30cd6d0e5898406be5e4",
+    "scripts/v2/v2a.f": "b78ecb8cd10d6c2314214a7649fab5758fbde9aa7cecd925de4db9d09f7d5a91",
+    "scripts/v2/v2b.f": "9f329d6c49d6697b39455048ef5913df9dc1ce4a6858469039caa702031bab80",
+    "scripts/v2/v2c.f": "0ecb1b6d70266f166bd71f5b59072677d0bfbe21b9a305948b03d6fc4d06ee5c",
+    "tb/v2/tb_abbas_array.sv": "cd8badeee590507b7b68b0ef138f1b482980bdca4800a999b09445f84714abaf",
+    "tb/v2/tb_abbas_core.sv": "83ea7f84c6b13dec9ed89cbe152991109d0c8edaf5bceadd35d502ee51ffb6b5",
+    "tb/v2/tb_abbas_scheduler.sv": "5afc1b72098ca635c46ea69b1deaf0705558fffa8cb78fbb5db8e61b2e4ff1a8",
+    "tb/v2/tb_bitonic_sorter.sv": "e0f2c861fefb39e13f7025be2ea013c5910ecb4656f5d4ea4d31c602be4ebbec",
+    "tb/v2/tb_board_v2.sv": "097d02e800ffb635032aa04dc0b0f8e62f4aa9362c7bbe2d49567e4056e037d1",
+    "tb/v2/tb_orbgrand_v2.sv": "7fc729ffcde0f39c48aa3794c55845416a960506ddd93ca9f46c285f33d5dade"
+  },
+  "committed_or_pushed_or_merged": false,
+  "status": "V2 code, simulations, OOC implementation and 50 MHz board bitstreams ready; stopped for human review before hardware testing",
+  "waveform_clock_axis": "Core CSV cycle 0 is displayed as clock 1 after acceptance; sorter cycle 0 is the accepted input edge.",
+  "v2a_vector_generator_reproduction": "Refreshed current generator metadata; all previously tested MEM files unchanged; added schedule.mem identical to the tested controller sequence."
+}

@@ -1,0 +1,13 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xvlog.bat -sv -i D:\G3S1\VLSI\Project D:\G3S1\VLSI\Project\rtl\common\bch_config_pkg.sv D:\G3S1\VLSI\Project\rtl\abbas\abbas_config_pkg.sv D:\G3S1\VLSI\Project\rtl\abbas\syndrome_windows.sv D:\G3S1\VLSI\Project\rtl\abbas\xor_bus_array.sv D:\G3S1\VLSI\Project\rtl\abbas\abbas_priority_encoder.sv D:\G3S1\VLSI\Project\tb\v2\tb_abbas_array.sv
+EXIT_CODE: 0
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/common/bch_config_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/abbas/abbas_config_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/abbas/syndrome_windows.sv" into library work
+INFO: [VRFC 10-311] analyzing module syndrome_windows
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/abbas/xor_bus_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module xor_bus_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/abbas/abbas_priority_encoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module abbas_priority_encoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/tb/v2/tb_abbas_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_abbas_array

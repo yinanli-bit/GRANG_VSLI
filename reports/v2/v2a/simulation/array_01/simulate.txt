@@ -1,0 +1,26 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_abbas_array -testplusarg VECTORS=D:/G3S1/VLSI/Project/tb/v2/vectors/array -tclbatch D:/G3S1/VLSI/Project/build/v2/v2a/simulation/array_01/simulate.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec 10 01:12:08 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_abbas_array/xsim_script.tcl
+# xsim {tb_abbas_array} -testplusarg VECTORS=D:/G3S1/VLSI/Project/tb/v2/vectors/array -autoloadwcfg -tclbatch {D:/G3S1/VLSI/Project/build/v2/v2a/simulation/array_01/simulate.tcl}
+Time resolution is 1 ps
+source D:/G3S1/VLSI/Project/build/v2/v2a/simulation/array_01/simulate.tcl
+## log_wave -r /tb_abbas_array/windows/* /tb_abbas_array/array/* /tb_abbas_array/encoder/*
+## run all
+FIG m=20 a=0 buses= 9 8 6 5 3 2
+FIG m=20 a=1 buses= 0 6 4 3 1 0
+FIG m=20 a=2 buses= 0 4 2 1 0 0
+FIG m=20 a=3 buses= 0 2 0 0 0 0
+PASS tb_abbas_array cases=624
+$finish called at time : 6270 ns : File "D:/G3S1/VLSI/Project/tb/v2/tb_abbas_array.sv" Line 53
+## quit
+INFO: [Common 17-206] Exiting xsim at Thu Dec 10 01:12:11 2026...

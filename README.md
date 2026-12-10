@@ -1,10 +1,12 @@
-# ORBGRAND V0 / V1 与 AX7020 PL 测试平台
+# ORBGRAND V1 基线与 V2 Abbas 架构复现
 
 当前实现为 BCH(31,21) 的 Basic ORBGRAND 软件参考和串行 RTL Baseline。
 已按 [DEVELOPMENT.md](DEVELOPMENT.md) 阅读 Abbas 2022 全文，V1 使用 **STRICT_LW**；
 Python 同时提供 **ABBAS_SCHEDULE**。V1 已完成仿真、综合、布局布线、bitstream 生成、Program Device 和
 AX7020 **50 MHz 真实硬件验证**，原始 ILA CSV/VCD 采集于 2026-12-09 22:56:29（UTC+8）。
-最终对比基准见 [docs/V1_BASELINE.md](docs/V1_BASELINE.md)。本轮仅整理冻结资料，未修改 RTL、算法、测试向量或硬件架构；等待人工审查和提交，尚未进入 V2。
+V1 已冻结于 `81a9a5f9d25c296834e1e2e2a0f4209dd026c9fc`，统一基准见 [docs/V1_BASELINE.md](docs/V1_BASELINE.md)。
+2026-12-10 在独立分支 `dev/v2-abbas` 完成 V2a/V2b/V2c 仿真、50/100 MHz OOC 实验及 50 MHz 板级 bitstream 准备。
+V2 原理、复现差异和结果见 [docs/V2_REPRODUCTION.md](docs/V2_REPRODUCTION.md)；**V2 尚未 Program Device 或真实上板验证**，等待人工审查。
 
 ## 配置与接口
 
@@ -354,4 +356,55 @@ methodology 保留 Debug Hub 的 4 条异步复位 LUT 提示和 2 条 XDC 对�
 源码、约束、向量、脚本、性能报告和真实采集保留在 Git 范围内；`.gitignore` 显式保留硬件 VCD，忽略 build/、DCP/bit/LTX 和根目录临时运行摘要。
 
 原始 V1 基线、OOC、带 ROM/ILA 的完整板级系统属于不同资源和功耗口径。
-本次未做 FER/BER 大样本统计、板级电源测量或 PS+PL 联合开发。V1 冻结资料已整理，等待人工审查并由用户提交。
+本次未做 FER/BER 大样本统计、板级电源测量或 PS+PL 联合开发。上述 V1 数据已由用户审查冻结；V2 结果独立列于下节。
+
+## V2 Abbas 架构复现（2026-12-10）
+
+工作分支 `dev/v2-abbas`，从冻结的 `81a9a5f` 建立。V1 的 333 个受保护文件保持原样；只新增 V2 RTL/向量/脚本/报告，并更新本 README 与 DEVELOPMENT。
+详细模块职责、Fig.5–11 对应、窗口映射、工程约定及运行命令见 [V2_REPRODUCTION.md](docs/V2_REPRODUCTION.md)。
+
+| 版本 | 核心/排序 | 策略 | 平均 / 最大拍数 | 预期 decode_fail |
+|---|---|---|---:|---:|
+| V2a | 六 Bus 固定阵列，V1 冒泡 | STRICT_LW | 484.561873 / 569 | 138 |
+| V2b | 六 Bus 固定阵列，V1 冒泡 | ABBAS_SCHEDULE | 470.672241 / 550 | 134 |
+| V2c | 六 Bus 固定阵列，五级精确 Bitonic | ABBAS_SCHEDULE | 56.826087 / 90 | 134 |
+
+三阶段逐步验证：17 项 Python 测试通过；窗口/阵列 624 组、独立控制器、各版本 1155 个核心用例和 299 帧整机/板级 BIST 仿真均通过。
+LW=20 六条 Bus 的有效候选数为 9/8/6/5/3/2，HW4 三时间步为 14/7/2；完整集合为 352/363 个候选。
+新的板级 TB 和采集配置按 Golden 统计预期失败数，V2b/c 使用 134，不沿用 V1 的 138。
+论文未公开的装填与时序细节明确记录为工程约定：LOAD 与 CHECK 分拍，核心 XOR/NOR/二维编码路径无流水。
+
+| 版本 | OOC 条件 | LUT / FF | WNS / WHS ns | 结果 |
+|---|---|---:|---:|---|
+| V2a | 100 MHz / 10 ns | 5051 / 1421 | 0.087 / 0.131 | 通过 |
+| V2a | 50 MHz / 20 ns | 4991 / 1421 | 7.686 / 0.066 | 通过 |
+| V2b | 100 MHz / 10 ns | 4924 / 1106 | 0.357 / 0.152 | 通过 |
+| V2b | 50 MHz / 20 ns | 4890 / 1106 | 6.843 / 0.140 | 通过 |
+| V2c | 100 MHz / 10 ns | 10016 / 2765 | -3.397 / 0.108 | Setup 失败 |
+| V2c | 50 MHz / 20 ns | 8746 / 2765 | 3.071 / 0.074 | 通过 |
+
+OOC BRAM/DSP 均为 0；综合与 routed 结果分别保存在 [summary.json](reports/v2/summary.json) 和 [summary.csv](reports/v2/summary.csv)。
+V2c 100 MHz WNS=-3.397 ns、TNS=-1908.148 ns，失败报告保留，未引入 V3 流水优化。
+
+| 版本 | 完整板级 50 MHz LUT / FF | BRAM36 等效 | WNS / WHS ns | 换算吞吐率 Mbit/s | 功耗估计 W |
+|---|---:|---:|---:|---:|---:|
+| V2a | 6770 / 4837 | 10.5 | 7.025 / 0.038 | 2.153573 | 0.127 |
+| V2b | 6666 / 4522 | 10.5 | 7.484 / 0.053 | 2.216723 | 0.127 |
+| V2c | 10521 / 6181 | 10.5 | 3.013 / 0.050 | 17.550872 | 0.119 |
+
+三个板级实现的 DSP=0、routing errors=0、bitstream DRC 无 Error，已生成各自 bit/LTX/DCP。
+功耗为 vectorless 工具估计；吞吐率按 K=21、平均译码周期+3 换算，不是实板功耗或流量测量。
+下载文件位于 `build/v2/<stage>/board/ax7020_50mhz_01/`，对应报告和 capture_expectations.json 位于 `reports/v2/<stage>/board/ax7020_50mhz_01/`。
+**V2 尚未下载或真实硬件验证。** 人工审查后再开展上板，不能把 V1 的真实采集作为 V2 的证据。
+
+复跑示例（使用新实验名）：
+
+```powershell
+python scripts/v2/run_sim.py --stage v2c --tb tb_orbgrand_v2 --filelist scripts/v2/v2c.f --vectors tb/v2/vectors/v2c --name review_top
+python scripts/v2/run_flow.py --stage v2c --mode ooc --period 20 --name review_ooc20
+python scripts/v2/run_flow.py --stage v2c --mode board --name review_board
+```
+
+关键 XSim 波形：[核心调度](reports/v2/waveforms/core_schedule.png)、[Bitonic 流水](reports/v2/waveforms/bitonic_pipeline.png)。
+最终实验索引与保护/验证记录见 [reports/v2/EXPERIMENTS.md](reports/v2/EXPERIMENTS.md) 和 [validation.json](reports/v2/validation.json)。
+本轮停止等待代码审查，未提交、推送或合并，未操作设备，未进入 V3/V4 或 PS+PL。

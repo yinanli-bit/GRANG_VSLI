@@ -1,0 +1,25 @@
+{
+  "stage": "v2b",
+  "policy": "ABBAS_SCHEDULE",
+  "purpose": "Expected counters, NOT a hardware capture",
+  "hardware_verified": false,
+  "expected_terminal": {
+    "frame_index": 298,
+    "frames": 299,
+    "passed": 299,
+    "failed": 0,
+    "decode_failures": 134,
+    "timeouts": 0,
+    "last_cycles": 550,
+    "max_cycles": 550,
+    "total_cycles": 140731
+  },
+  "simulated_cycles_csv": "reports/v2/v2b/simulation/board_01/board_cycles.csv",
+  "simulated_cycles_sha256": "c0063664a84fba345aabc6d689c04ab71f7ca14661e560d3b6675b5aa3036726",
+  "rom_sha256": "8694ce4c8b19122256387c7a681da7c97d74b6b94d3eafa2409b817725fb18d5",
+  "artifact_sha256": {
+    "ax7020_bist.bit": "10e198ba03679ece95287e2a7364e030de618ef4fd084e2d989f5b30c84f7bd1",
+    "ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "routed.dcp": "9ba7cdde8abbc2c844a59d87f50598de24f16e35552597941109569575205689"
+  }
+}

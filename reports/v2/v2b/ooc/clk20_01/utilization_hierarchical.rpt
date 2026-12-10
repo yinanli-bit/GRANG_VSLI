@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Thu Dec 10 01:33:37 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/G3S1/VLSI/Project/reports/v2/v2b/ooc/clk20_01/utilization_hierarchical.rpt
+| Design       : orbgrand_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance     |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+| orbgrand_top     |               (top) |       4890 |       4890 |       0 |    0 | 1106 |      0 |      0 |          0 |
+|   (orbgrand_top) |               (top) |          2 |          2 |       0 |    0 |  193 |      0 |      0 |          0 |
+|   u_core         |  decoder_core_abbas |       1568 |       1568 |       0 |    0 |  273 |      0 |      0 |          0 |
+|     windows      |    syndrome_windows |         85 |         85 |       0 |    0 |  220 |      0 |      0 |          0 |
+|     array        |       xor_bus_array |        237 |        237 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     scheduler    | partition_scheduler |       1186 |       1186 |       0 |    0 |   10 |      0 |      0 |          0 |
+|   u_sorter       |  reliability_sorter |       3290 |       3290 |       0 |    0 |  640 |      0 |      0 |          0 |
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,23 @@
+{
+  "base_commit": "81a9a5f9d25c296834e1e2e2a0f4209dd026c9fc",
+  "stage": "v2a",
+  "mode": "ooc",
+  "period_ns": 20.0,
+  "part": "xc7z020clg400-2",
+  "source_sha256": {
+    "rtl/common/bch_config_pkg.sv": "a21096cb9410f2e268d4a3a42fe072242648304d172038e170614dfaecd00dda",
+    "rtl/common/hard_decision.sv": "c768825d80ff3101fe8ee4914a5c6da422e2ace36dbbaecab8edd7054a70d5de",
+    "rtl/common/syndrome_calc.sv": "e791b9ded3206664174257568fd3cddc5f10437cdb3e59b1ec1a23cff0a5e2fc",
+    "rtl/common/reliability_sorter.sv": "e1ad7d32ae00e3008f1e94825017716f8484967065be7308c3ed8841a94f7ead",
+    "rtl/common/word_generator.sv": "5c161be0a58bf047a6dcaf8c49929637b9a5485e5ad539438b9e1d45e2a9f22b",
+    "rtl/abbas/abbas_config_pkg.sv": "f512d1b5dc86599e8a2475fe069d8b2af611ff60b9be8d186eb0db329b75695f",
+    "rtl/abbas/syndrome_windows.sv": "8b1cb338d6971851782658c1c7b4652d19167bfdcd893c2c9634109c7cb8a10e",
+    "rtl/abbas/xor_bus_array.sv": "d6665f034d15d81f5d0b8b71d150b422a1954a96c1d57cd94996f0fde2615306",
+    "rtl/abbas/abbas_priority_encoder.sv": "d5272f048a364006e9eff8fab4ee35d3249be063b066b7b5457398b2d858a602",
+    "rtl/abbas/partition_scheduler.sv": "ca5ccc7576611311d52e44342498a743e4b966e834781d86536568c8a4004fb7",
+    "rtl/abbas/decoder_core_abbas.sv": "e835976101ced65318760ab07bbd8ce3790289e414210011a1d955815073635d",
+    "rtl/abbas/orbgrand_top.sv": "01ce4e9d107d47eaee0ba42eaf45937fac930df60531c5091084dda174567eea",
+    "scripts/v2/ooc.tcl": "36f7611aeb756b45a5fd552ae810886b8353d00e95aba2eda93b15b424670536",
+    "scripts/implementation_reports.tcl": "46f09376f7b41eec62404f682679981d434febed1b57b79e924dd2594ffacba0"
+  }
+}

@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=3.013
+hold_slack_ns=0.050
+setup_start=u_decoder/u_sorter/g_stage[4].g_register[9].stage_data_reg[4][9][15]/C
+setup_end=u_decoder/u_sorter/g_stage[5].g_register[14].stage_data_reg[5][14][1]/D
+hold_start=u_ila/inst/PROBE_PIPE.shift_probes_reg[0][207]/C
+hold_end=u_ila/inst/ila_core_inst/shifted_data_in_reg[7][207]_srl8/D

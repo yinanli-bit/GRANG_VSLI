@@ -1,0 +1,22 @@
+COMMAND: C:\Users\11568\AppData\Local\Programs\Python\Python311\python.exe -m unittest discover -s model -p test_*.py -v
+EXIT_CODE: 0
+
+test_columns_and_rank (test_model.BCHTests.test_columns_and_rank) ... ok
+test_encoding_and_syndrome (test_model.BCHTests.test_encoding_and_syndrome) ... ok
+test_generator_and_field (test_model.BCHTests.test_generator_and_field) ... ok
+test_minimum_distance_bound (test_model.BCHTests.test_minimum_distance_bound) ... ok
+test_counts_and_order (test_model.ORBGRANDTests.test_counts_and_order) ... ok
+test_directed_search_boundaries (test_model.ORBGRANDTests.test_directed_search_boundaries) ... ok
+test_full_small_codebook_reference (test_model.ORBGRANDTests.test_full_small_codebook_reference) ... ok
+test_no_error_and_single_errors (test_model.ORBGRANDTests.test_no_error_and_single_errors) ... ok
+test_policies_are_distinct (test_model.ORBGRANDTests.test_policies_are_distinct) ... ok
+test_quantization_and_ties (test_model.ORBGRANDTests.test_quantization_and_ties) ... ok
+test_all_batches_against_combinations (test_v2_abbas.AbbasLayoutTests.test_all_batches_against_combinations) ... ok
+test_figure_9 (test_v2_abbas.AbbasLayoutTests.test_figure_9) ... ok
+test_figures_5_6 (test_v2_abbas.AbbasLayoutTests.test_figures_5_6) ... ok
+test_search_counts (test_v2_abbas.AbbasLayoutTests.test_search_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.134s
+
+OK

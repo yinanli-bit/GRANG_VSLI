@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=7.484
+hold_slack_ns=0.053
+setup_start=u_decoder/u_core/scheduler/fold_reg[1]/C
+setup_end=u_decoder/u_core/error_mask_reg[7]/D
+hold_start=u_ila/inst/PROBE_PIPE.shift_probes_reg[0][231]/C
+hold_end=u_ila/inst/ila_core_inst/shifted_data_in_reg[7][231]_srl8/D

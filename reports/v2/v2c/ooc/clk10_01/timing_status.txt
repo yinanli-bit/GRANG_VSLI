@@ -1,0 +1,7 @@
+period_ns=10.0
+setup_slack_ns=-3.397
+hold_slack_ns=0.108
+setup_start=u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+setup_end=u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][9]/D
+hold_start=u_sorter/g_stage[1].g_register[28].stage_data_reg[1][28][16]/C
+hold_end=u_sorter/g_stage[2].g_register[31].stage_data_reg[2][31][16]/D

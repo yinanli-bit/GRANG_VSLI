@@ -1,0 +1,937 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Thu Dec 10 01:47:34 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -sort_by slack -file D:/G3S1/VLSI/Project/reports/v2/v2c/ooc/clk10_01/critical_setup.rpt
+| Design       : orbgrand_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -3.397ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][9]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.329ns  (logic 5.284ns (39.642%)  route 8.045ns (60.358%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.065ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.314ns = ( 11.314 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.606    14.411    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X25Y34         LUT5 (Prop_lut5_I3_O)        0.309    14.720 r  u_sorter/g_stage[5].g_register[5].stage_data[5][5][9]_i_1/O
+                         net (fo=1, routed)           0.000    14.720    u_sorter/g_stage[5].g_layer[5].item[5]_64[9]
+    SLICE_X25Y34         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.314    11.314    u_sorter/clk
+    SLICE_X25Y34         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][9]/C
+                         clock pessimism              0.012    11.326    
+                         clock uncertainty           -0.035    11.291    
+    SLICE_X25Y34         FDRE (Setup_fdre_C_D)        0.033    11.324    u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][9]
+  -------------------------------------------------------------------
+                         required time                         11.324    
+                         arrival time                         -14.720    
+  -------------------------------------------------------------------
+                         slack                                 -3.397    
+
+Slack (VIOLATED) :        -3.332ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.262ns  (logic 5.284ns (39.844%)  route 7.978ns (60.156%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=4 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.312ns = ( 11.312 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.538    14.344    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X25Y31         LUT3 (Prop_lut3_I1_O)        0.309    14.653 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_1/O
+                         net (fo=1, routed)           0.000    14.653    u_sorter/g_stage[5].g_layer[5].item[4]_65[14]
+    SLICE_X25Y31         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.312    11.312    u_sorter/clk
+    SLICE_X25Y31         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]/C
+                         clock pessimism              0.012    11.324    
+                         clock uncertainty           -0.035    11.289    
+    SLICE_X25Y31         FDRE (Setup_fdre_C_D)        0.032    11.321    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]
+  -------------------------------------------------------------------
+                         required time                         11.321    
+                         arrival time                         -14.653    
+  -------------------------------------------------------------------
+                         slack                                 -3.332    
+
+Slack (VIOLATED) :        -3.295ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.227ns  (logic 5.284ns (39.949%)  route 7.943ns (60.051%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.063ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.316ns = ( 11.316 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.503    14.309    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X25Y36         LUT5 (Prop_lut5_I4_O)        0.309    14.618 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][7]_i_1/O
+                         net (fo=1, routed)           0.000    14.618    u_sorter/g_stage[5].g_layer[5].item[4]_65[7]
+    SLICE_X25Y36         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.316    11.316    u_sorter/clk
+    SLICE_X25Y36         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][7]/C
+                         clock pessimism              0.012    11.328    
+                         clock uncertainty           -0.035    11.293    
+    SLICE_X25Y36         FDRE (Setup_fdre_C_D)        0.030    11.323    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][7]
+  -------------------------------------------------------------------
+                         required time                         11.323    
+                         arrival time                         -14.618    
+  -------------------------------------------------------------------
+                         slack                                 -3.295    
+
+Slack (VIOLATED) :        -3.290ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][2]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.224ns  (logic 5.284ns (39.958%)  route 7.940ns (60.042%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.063ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.316ns = ( 11.316 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.500    14.306    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X25Y36         LUT5 (Prop_lut5_I3_O)        0.309    14.615 r  u_sorter/g_stage[5].g_register[5].stage_data[5][5][2]_i_1/O
+                         net (fo=1, routed)           0.000    14.615    u_sorter/g_stage[5].g_layer[5].item[5]_64[2]
+    SLICE_X25Y36         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.316    11.316    u_sorter/clk
+    SLICE_X25Y36         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][2]/C
+                         clock pessimism              0.012    11.328    
+                         clock uncertainty           -0.035    11.293    
+    SLICE_X25Y36         FDRE (Setup_fdre_C_D)        0.032    11.325    u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][2]
+  -------------------------------------------------------------------
+                         required time                         11.325    
+                         arrival time                         -14.615    
+  -------------------------------------------------------------------
+                         slack                                 -3.290    
+
+Slack (VIOLATED) :        -3.266ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.197ns  (logic 5.284ns (40.040%)  route 7.913ns (59.960%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.315ns = ( 11.315 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.473    14.279    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X24Y35         LUT5 (Prop_lut5_I4_O)        0.309    14.588 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][4]_i_1/O
+                         net (fo=1, routed)           0.000    14.588    u_sorter/g_stage[5].g_layer[5].item[4]_65[4]
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.315    11.315    u_sorter/clk
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][4]/C
+                         clock pessimism              0.012    11.327    
+                         clock uncertainty           -0.035    11.292    
+    SLICE_X24Y35         FDRE (Setup_fdre_C_D)        0.030    11.322    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][4]
+  -------------------------------------------------------------------
+                         required time                         11.322    
+                         arrival time                         -14.588    
+  -------------------------------------------------------------------
+                         slack                                 -3.266    
+
+Slack (VIOLATED) :        -3.266ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.199ns  (logic 5.284ns (40.032%)  route 7.915ns (59.968%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.315ns = ( 11.315 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.476    14.281    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X24Y35         LUT5 (Prop_lut5_I3_O)        0.309    14.590 r  u_sorter/g_stage[5].g_register[5].stage_data[5][5][5]_i_1/O
+                         net (fo=1, routed)           0.000    14.590    u_sorter/g_stage[5].g_layer[5].item[5]_64[5]
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.315    11.315    u_sorter/clk
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][5]/C
+                         clock pessimism              0.012    11.327    
+                         clock uncertainty           -0.035    11.292    
+    SLICE_X24Y35         FDRE (Setup_fdre_C_D)        0.033    11.325    u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][5]
+  -------------------------------------------------------------------
+                         required time                         11.325    
+                         arrival time                         -14.590    
+  -------------------------------------------------------------------
+                         slack                                 -3.266    
+
+Slack (VIOLATED) :        -3.262ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.195ns  (logic 5.284ns (40.045%)  route 7.911ns (59.955%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.315ns = ( 11.315 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.471    14.277    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X24Y35         LUT5 (Prop_lut5_I4_O)        0.309    14.586 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][5]_i_1/O
+                         net (fo=1, routed)           0.000    14.586    u_sorter/g_stage[5].g_layer[5].item[4]_65[5]
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.315    11.315    u_sorter/clk
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][5]/C
+                         clock pessimism              0.012    11.327    
+                         clock uncertainty           -0.035    11.292    
+    SLICE_X24Y35         FDRE (Setup_fdre_C_D)        0.032    11.324    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][5]
+  -------------------------------------------------------------------
+                         required time                         11.324    
+                         arrival time                         -14.586    
+  -------------------------------------------------------------------
+                         slack                                 -3.262    
+
+Slack (VIOLATED) :        -3.262ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.195ns  (logic 5.284ns (40.046%)  route 7.911ns (59.954%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.315ns = ( 11.315 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.471    14.277    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X24Y35         LUT5 (Prop_lut5_I3_O)        0.309    14.586 r  u_sorter/g_stage[5].g_register[5].stage_data[5][5][4]_i_1/O
+                         net (fo=1, routed)           0.000    14.586    u_sorter/g_stage[5].g_layer[5].item[5]_64[4]
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.315    11.315    u_sorter/clk
+    SLICE_X24Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][4]/C
+                         clock pessimism              0.012    11.327    
+                         clock uncertainty           -0.035    11.292    
+    SLICE_X24Y35         FDRE (Setup_fdre_C_D)        0.032    11.324    u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][4]
+  -------------------------------------------------------------------
+                         required time                         11.324    
+                         arrival time                         -14.586    
+  -------------------------------------------------------------------
+                         slack                                 -3.262    
+
+Slack (VIOLATED) :        -3.260ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][1]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.191ns  (logic 5.284ns (40.058%)  route 7.907ns (59.942%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.315ns = ( 11.315 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.467    14.273    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X25Y35         LUT5 (Prop_lut5_I4_O)        0.309    14.582 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][1]_i_1/O
+                         net (fo=1, routed)           0.000    14.582    u_sorter/g_stage[5].g_layer[5].item[4]_65[1]
+    SLICE_X25Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.315    11.315    u_sorter/clk
+    SLICE_X25Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][1]/C
+                         clock pessimism              0.012    11.327    
+                         clock uncertainty           -0.035    11.292    
+    SLICE_X25Y35         FDRE (Setup_fdre_C_D)        0.030    11.322    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][1]
+  -------------------------------------------------------------------
+                         required time                         11.322    
+                         arrival time                         -14.582    
+  -------------------------------------------------------------------
+                         slack                                 -3.260    
+
+Slack (VIOLATED) :        -3.257ns  (required time - arrival time)
+  Source:                 u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.230ns  (logic 5.284ns (39.941%)  route 7.946ns (60.059%))
+  Logic Levels:           19  (CARRY4=9 LUT2=1 LUT3=3 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.315ns = ( 11.315 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.391ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2764, unset)         1.391     1.391    u_sorter/clk
+    SLICE_X53Y12         FDRE                                         r  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y12         FDRE (Prop_fdre_C_Q)         0.348     1.739 f  u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31][15]/Q
+                         net (fo=9, routed)           0.379     2.118    u_sorter/g_stage[4].g_register[31].stage_data_reg[4][31]_135[15]
+    SLICE_X52Y14         LUT2 (Prop_lut2_I1_O)        0.239     2.357 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37/O
+                         net (fo=1, routed)           0.366     2.722    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_37_n_0
+    SLICE_X51Y16         CARRY4 (Prop_carry4_CYINIT_CO[1])
+                                                      0.408     3.130 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_12/CO[1]
+                         net (fo=98, routed)          0.755     3.886    u_sorter/g_stage[5].g_layer[1].g_compare_layer.g_compare[15].g_pair.swap
+    SLICE_X43Y18         LUT3 (Prop_lut3_I1_O)        0.275     4.161 f  u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9/O
+                         net (fo=3, routed)           0.654     4.815    u_sorter/g_stage[5].g_register[8].stage_data[5][8][12]_i_9_n_0
+    SLICE_X41Y18         LUT6 (Prop_lut6_I5_O)        0.105     4.920 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83/O
+                         net (fo=1, routed)           0.397     5.316    u_sorter/g_stage[5].g_register[0].stage_data[5][0][14]_i_83_n_0
+    SLICE_X41Y19         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418     5.734 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42/CO[3]
+                         net (fo=1, routed)           0.000     5.734    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_42_n_0
+    SLICE_X41Y20         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     5.950 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][14]_i_13/CO[0]
+                         net (fo=42, routed)          0.624     6.574    u_sorter/g_stage[5].g_layer[2].g_compare_layer.g_compare[7].g_pair.swap
+    SLICE_X36Y22         LUT5 (Prop_lut5_I3_O)        0.309     6.883 f  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106/O
+                         net (fo=4, routed)           0.469     7.352    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_106_n_0
+    SLICE_X35Y22         LUT6 (Prop_lut6_I1_O)        0.105     7.457 r  u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53/O
+                         net (fo=1, routed)           0.490     7.947    u_sorter/g_stage[5].g_register[0].stage_data[5][0][13]_i_53_n_0
+    SLICE_X33Y23         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329     8.276 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     8.276    u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_20_n_0
+    SLICE_X33Y24         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216     8.492 r  u_sorter/g_stage[5].g_register[0].stage_data_reg[5][0][13]_i_7/CO[0]
+                         net (fo=64, routed)          0.803     9.295    u_sorter/g_stage[5].g_layer[3].g_compare_layer.g_compare[3].g_pair.swap
+    SLICE_X31Y26         LUT3 (Prop_lut3_I1_O)        0.309     9.604 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2/O
+                         net (fo=10, routed)          0.370     9.974    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_2_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.105    10.079 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12/O
+                         net (fo=1, routed)           0.362    10.441    u_sorter/g_stage[5].g_register[4].stage_data[5][4][13]_i_12_n_0
+    SLICE_X29Y28         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.418    10.859 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    10.859    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_6_n_0
+    SLICE_X29Y29         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    11.075 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][13]_i_3/CO[0]
+                         net (fo=58, routed)          0.637    11.712    u_sorter/g_stage[5].g_layer[4].g_compare_layer.g_compare[5].g_pair.swap
+    SLICE_X24Y30         LUT3 (Prop_lut3_I1_O)        0.309    12.021 f  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2/O
+                         net (fo=4, routed)           0.472    12.494    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_2_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I5_O)        0.105    12.599 r  u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15/O
+                         net (fo=1, routed)           0.662    13.261    u_sorter/g_stage[5].g_register[4].stage_data[5][4][14]_i_15_n_0
+    SLICE_X24Y31         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.329    13.590 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7/CO[3]
+                         net (fo=1, routed)           0.000    13.590    u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_7_n_0
+    SLICE_X24Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    13.806 r  u_sorter/g_stage[5].g_register[4].stage_data_reg[5][4][14]_i_3/CO[0]
+                         net (fo=30, routed)          0.506    14.312    u_sorter/g_stage[5].g_layer[5].g_compare_layer.g_compare[4].g_pair.swap
+    SLICE_X26Y35         LUT5 (Prop_lut5_I3_O)        0.309    14.621 r  u_sorter/g_stage[5].g_register[5].stage_data[5][5][0]_i_1/O
+                         net (fo=1, routed)           0.000    14.621    u_sorter/g_stage[5].g_layer[5].item[5]_64[0]
+    SLICE_X26Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2764, unset)         1.315    11.315    u_sorter/clk
+    SLICE_X26Y35         FDRE                                         r  u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][0]/C
+                         clock pessimism              0.012    11.327    
+                         clock uncertainty           -0.035    11.292    
+    SLICE_X26Y35         FDRE (Setup_fdre_C_D)        0.072    11.364    u_sorter/g_stage[5].g_register[5].stage_data_reg[5][5][0]
+  -------------------------------------------------------------------
+                         required time                         11.364    
+                         arrival time                         -14.621    
+  -------------------------------------------------------------------
+                         slack                                 -3.257    
+
+
+
+

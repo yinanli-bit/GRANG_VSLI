@@ -1,0 +1,7 @@
+period_ns=20.0
+setup_slack_ns=6.843
+hold_slack_ns=0.140
+setup_start=u_core/scheduler/fold_reg[1]/C
+setup_end=u_core/error_mask_reg[17]/D
+hold_start=llr_buffer_reg[59]/C
+hold_end=u_sorter/magnitude_reg[11][4]/D

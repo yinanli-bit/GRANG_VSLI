@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Thu Dec 10 01:29:24 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/G3S1/VLSI/Project/reports/v2/v2a/ooc/clk20_01/utilization_hierarchical.rpt
+| Design       : orbgrand_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance     |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+| orbgrand_top     |               (top) |       4991 |       4991 |       0 |    0 | 1421 |      0 |      0 |          0 |
+|   (orbgrand_top) |               (top) |          2 |          2 |       0 |    0 |  193 |      0 |      0 |          0 |
+|   u_core         |  decoder_core_abbas |       1769 |       1769 |       0 |    0 |  583 |      0 |      0 |          0 |
+|     (u_core)     |  decoder_core_abbas |         38 |         38 |       0 |    0 |  353 |      0 |      0 |          0 |
+|     scheduler    | partition_scheduler |       1353 |       1353 |       0 |    0 |   10 |      0 |      0 |          0 |
+|     windows      |    syndrome_windows |        374 |        374 |       0 |    0 |  220 |      0 |      0 |          0 |
+|   u_sorter       |  reliability_sorter |       3190 |       3190 |       0 |    0 |  645 |      0 |      0 |          0 |
++------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

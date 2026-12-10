@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=7.025
+hold_slack_ns=0.038
+setup_start=u_decoder/u_core/windows/g_pair[6].sr1_reg[60]/C
+setup_end=u_decoder/u_core/error_mask_reg[1]/D
+hold_start=u_bist/max_cycles_reg[3]/C
+hold_end=u_ila/inst/PROBE_PIPE.shift_probes_reg[0][101]/D

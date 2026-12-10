@@ -1,0 +1,16 @@
+{
+  "stage": "v2b",
+  "policy": "ABBAS_SCHEDULE",
+  "frames": 299,
+  "decode_failures": 134,
+  "failed": 0,
+  "timeouts": 0,
+  "programmed": false,
+  "hardware_verified": false,
+  "period_ns": 20.0,
+  "artifact_sha256": {
+    "ax7020_bist.bit": "10e198ba03679ece95287e2a7364e030de618ef4fd084e2d989f5b30c84f7bd1",
+    "ax7020_bist.ltx": "f697a6a3efb0891f36e42f41a40169aeaa3dfb6b78a8b7344fe395ed269a615a",
+    "routed.dcp": "9ba7cdde8abbc2c844a59d87f50598de24f16e35552597941109569575205689"
+  }
+}

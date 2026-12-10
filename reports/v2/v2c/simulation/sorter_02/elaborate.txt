@@ -1,0 +1,19 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xelab.bat --debug typical --mt off work.tb_bitonic_sorter -s tb_bitonic_sorter
+EXIT_CODE: 0
+
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe --debug typical --mt off work.tb_bitonic_sorter -s tb_bitonic_sorter 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.bch_config_pkg
+Compiling module work.hard_decision
+Compiling module work.reliability_sorter_bitonic_defau...
+Compiling module work.tb_bitonic_sorter
+Built simulation snapshot tb_bitonic_sorter

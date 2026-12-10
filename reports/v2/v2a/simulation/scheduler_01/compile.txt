@@ -1,0 +1,9 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xvlog.bat -sv -i D:\G3S1\VLSI\Project D:\G3S1\VLSI\Project\rtl\common\bch_config_pkg.sv D:\G3S1\VLSI\Project\rtl\abbas\abbas_config_pkg.sv D:\G3S1\VLSI\Project\rtl\abbas\partition_scheduler.sv D:\G3S1\VLSI\Project\tb\v2\tb_abbas_scheduler.sv
+EXIT_CODE: 0
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/common/bch_config_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/abbas/abbas_config_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/abbas/partition_scheduler.sv" into library work
+INFO: [VRFC 10-311] analyzing module partition_scheduler
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/tb/v2/tb_abbas_scheduler.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_abbas_scheduler
