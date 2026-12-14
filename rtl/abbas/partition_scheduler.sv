@@ -21,6 +21,9 @@ module partition_scheduler (
     // STRICT_LW: single(m), parallel HW2/3(m), then HW4 with a=1,2,...
     // Fig.9 needs 4*a+6<=m. LOAD is explicit engineering preparation latency;
     // the combinational XOR/NOR/priority path itself has no pipeline registers.
+
+    //SIGLE->LOAD->CHECK->SIGLE：不同LW之间循环
+    //LOAD->CHECK->LOAD：同一LW不同FOLD之间循环
     always_comb begin
         next_state=state; next_lw=lw; next_fold=fold; advance_lw=1'b0;
         if (stop) next_state=IDLE;
