@@ -1,0 +1,7 @@
+period_ns=10.0
+setup_slack_ns=2.393
+hold_slack_ns=0.126
+setup_start=sorted_h_reg[78]/C
+setup_end=u_core/g_group[8].g_lane[8].hits_reg[136]/D
+hold_start=u_sorter/pass_reg[0]/C
+hold_end=u_sorter/busy_reg/D

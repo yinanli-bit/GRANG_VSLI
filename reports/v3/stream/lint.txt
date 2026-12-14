@@ -1,0 +1,45 @@
+COMMAND: wsl -e verilator --lint-only --sv -Wall -Wno-fatal --top-module orbgrand_top -f scripts/v3/stream.f
+EXIT_CODE: 0
+
+%Warning-PINCONNECTEMPTY: rtl/v3/stream/multi_search.sv:33:43: Instance pin connected by name with empty reference: 'winning_bus'
+   33 |                                    .hit, .winning_bus(), .winning_slot(), .error_mask(mask));
+      |                                           ^~~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.047
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl/v3/stream/multi_search.sv:33:59: Instance pin connected by name with empty reference: 'winning_slot'
+   33 |                                    .hit, .winning_bus(), .winning_slot(), .error_mask(mask));
+      |                                                           ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/v3/orbgrand_top.sv:35:32: Instance pin connected by name with empty reference: 'busy'
+   35 |                               .busy(), .done(sort_done), .sorted_ind, .sorted_h(columns));
+      |                                ^~~~
+%Warning-UNUSEDSIGNAL: rtl/v3/stream/multi_search.sv:20:32: Signal is not used: 'lane_valid'
+                                                          : ... note: In instance 'orbgrand_top.u_core'
+   20 |     wire [LANES-1:0] lane_hit, lane_valid;
+      |                                ^~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.047
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/abbas/xor_bus_array.sv:5:75: Bits of signal are not used: 'sr2'[119:90]
+                                                      : ... note: In instance 'orbgrand_top.u_core.array'
+    5 |     input logic [abbas_config_pkg::PAIR_SLOTS*bch_config_pkg::R-1:0] sr1, sr2,
+      |                                                                           ^~~
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:8:20: Parameter is not used: 'FRAC_BITS'
+                                                       : ... note: In instance 'orbgrand_top.u_core.encoder'
+    8 |     localparam int FRAC_BITS = 3;
+      |                    ^~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.047
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:10:20: Parameter is not used: 'HW_MAX'
+                                                        : ... note: In instance 'orbgrand_top.u_core.encoder'
+   10 |     localparam int HW_MAX = 4;
+      |                    ^~~~~~
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:12:20: Parameter is not used: 'RANK_W'
+                                                        : ... note: In instance 'orbgrand_top.u_core.encoder'
+   12 |     localparam int RANK_W = 5;
+      |                    ^~~~~~
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:14:20: Parameter is not used: 'HW_W'
+                                                        : ... note: In instance 'orbgrand_top.u_core.encoder'
+   14 |     localparam int HW_W = 3;
+      |                    ^~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.047 devel rev v5.046-127-g9180eebdb
+- Verilator: Built from 0.225 MB sources in 12 modules, into 0.651 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.486 s (elab=0.023, cvt=0.139, bld=0.000); cpu 0.281 s on 1 threads; allocated 44.703 MB

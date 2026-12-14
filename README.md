@@ -1,6 +1,23 @@
-# ORBGRAND V1 基线与 V2 Abbas 架构复现
+# ORBGRAND · V1 基线、V2 Abbas 复现与 V3 架构优化
 
-当前实现为 BCH(31,21) 的 Basic ORBGRAND 软件参考和串行 RTL Baseline。
+**V3 最新结果（2026-12-14）** · [优化报告与复现命令](docs/V3_OPTIMIZATION.md) · [同条件比较](reports/v3/comparison.csv) · [板级产物哈希](reports/v3/parallel/board/ax7020_50mhz/ready_to_program.json)
+
+V3 在 `dev/v3-optimization` 保持 V2c 的完整 ABBAS_SCHEDULE 与顶层接口。共享精确奇偶排序和单错旁路，分别构建逐拍发射、全并行两版多错核心。每份 filelist 只选择一个核心。
+
+| 50 MHz OOC | LUT / FF | WNS / WHS ns | 平均 / 最大周期 | 信息吞吐率 Mbit/s |
+|---|---:|---:|---:|---:|
+| V2c | 8746 / 2765 | 3.071 / 0.074 | 56.826 / 90 | 18.158 |
+| [V3 逐拍](scripts/v3/stream.f) | 4605 / 1137 | 8.657 / 0.086 | 39.980 / 62 | 25.622 |
+| [V3 全并行](scripts/v3/parallel.f) | 3938 / 1357 | 11.144 / 0.096 | 16.789 / 23 | 59.024 |
+
+两版通过 299 帧 RTL、100 MHz OOC 布线后功能网表及板级 BIST 仿真。吞吐率按 299 帧与帧间隔换算。全并行版最高已测通过 153.846 MHz OOC，AX7020 实际构建固定 50 MHz。
+本地 [BIT](build/v3/parallel/board/ax7020_50mhz/ax7020_bist.bit) 和 [LTX](build/v3/parallel/board/ax7020_50mhz/ax7020_bist.ltx) 已就绪。**V3 未执行 Program Device，未进行实板验证。**
+
+## V1 与 V2 历史基线
+
+历史版本的 `build/` 产物仅存在于各自的本地构建目录，新工作树不会携带这些被 Git 忽略的文件。原始性能报告与 V1 采集证据保留在 `reports/`。
+
+V1 实现了 BCH(31,21) 的 Basic ORBGRAND 软件参考和串行 RTL Baseline。
 已按 [DEVELOPMENT.md](DEVELOPMENT.md) 阅读 Abbas 2022 全文，V1 使用 **STRICT_LW**；
 Python 同时提供 **ABBAS_SCHEDULE**。V1 已完成仿真、综合、布局布线、bitstream 生成、Program Device 和
 AX7020 **50 MHz 真实硬件验证**，原始 ILA CSV/VCD 采集于 2026-12-09 22:56:29（UTC+8）。
@@ -192,7 +209,7 @@ Vivado 还报告 OOC 时钟位置缺失、排序器 primitives 较多不适于�
 - 项目模式波形窗口无法显示整个 151,294-bit TB 参考数组，XSim 会提示显示/日志大小限制；RTL 信号仍记录在 WDB，功能检查通过。
 - 原综合 OOC 缺少实际时钟缓冲位置及 I/O 时序预算，DRC 提示 Zynq PS7 缺失。
   原报告的 10 ns 综合 WNS 为负；新增布局布线结果单独报告，保留该历史数据。
-- V2 Abbas 并行阵列、Bitonic 排序以及 V3/V4 优化均未实现。
+- V1 冻结时仅有串行实现。V2、V3 后续结果分别见各版本报告。
 
 ## V1 布局布线评估（2026-12-09）
 
@@ -407,4 +424,4 @@ python scripts/v2/run_flow.py --stage v2c --mode board --name review_board
 
 关键 XSim 波形：[核心调度](reports/v2/waveforms/core_schedule.png)、[Bitonic 流水](reports/v2/waveforms/bitonic_pipeline.png)。
 最终实验索引与保护/验证记录见 [reports/v2/EXPERIMENTS.md](reports/v2/EXPERIMENTS.md) 和 [validation.json](reports/v2/validation.json)。
-本轮停止等待代码审查，未提交、推送或合并，未操作设备，未进入 V3/V4 或 PS+PL。
+V2 阶段结束时未操作设备。后续 V3 独立实验见本文开头。

@@ -1,0 +1,21 @@
+{
+  "base_commit": "2180d015321a4ca1553d378541e195b7a2ae8d44",
+  "design": "parallel",
+  "task": "ooc",
+  "period_ns": 10.0,
+  "part": "xc7z020clg400-2",
+  "source_sha256": {
+    "scripts/v3/parallel.f": "2f0da1c1610fb2940ce61eb8b6477f9ef2e88d518610a180cee722d4b21c852c",
+    "scripts/v3/run.py": "2add1e600020e2afeaa48960408bb7b58731c6c7e330136fe53595ae15bf9928",
+    "scripts/run_sim.py": "852ccb59933e53533cf24b7c0ca99c29d26213fe4351684b9c4ab15158eab65b",
+    "scripts/v3/ooc.tcl": "efd0ffda0134db463f70a3d04789b2233b4e5bb293bfc8d1e7be2f86de220e18",
+    "scripts/implementation_reports.tcl": "cd461cd2609993c63f7202993e2944b977b4b20391ab9da2f69e11cb8f4ab68d",
+    "rtl/common/bch_config_pkg.sv": "a73c9e05abd7163767c615eb5499243469865381ca71bfe6e30c728da523a97f",
+    "rtl/common/hard_decision.sv": "c13d7fbbafee588fe1142557019012aa628bd9ddc7cddfe61ab016000e72dcb2",
+    "rtl/common/syndrome_calc.sv": "c4217a66252c35ebb0c1b6fbd1e8c3c0b213959520a69a906207a81b6375c4d7",
+    "rtl/common/word_generator.sv": "8d966b2b6ea4771d5b4c11d99842fa15ccdc86777dfd304e4d5cd9a5537feadb",
+    "rtl/v3/odd_even_sorter.sv": "556bc73142370cb1efed9a1a7d5351d3fd29353135778b34bcf6fb1176fac7ef",
+    "rtl/v3/parallel/multi_search.sv": "b0eff9c306446808b56544ad5ac45dd43946d76e901abfee8c0ed682519b3daf",
+    "rtl/v3/orbgrand_top.sv": "dde836bb2a8066b38e15163e0b367a01758dd3ac623ba2f20dbed3fc9022a40b"
+  }
+}

@@ -1,0 +1,752 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Mon Dec 14 10:16:03 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -sort_by slack -file D:/G3S1/VLSI/Project-V3/reports/v3/stream/ooc/clk10/critical_setup.rpt
+| Design       : orbgrand_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.588ns  (required time - arrival time)
+  Source:                 u_core/hits_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/error_mask_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.348ns  (logic 3.006ns (32.156%)  route 6.342ns (67.844%))
+  Logic Levels:           14  (CARRY4=2 LUT4=3 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.059ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.389ns = ( 11.389 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.112ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X37Y100        FDRE                                         r  u_core/hits_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y100        FDRE (Prop_fdre_C_Q)         0.379     1.939 f  u_core/hits_reg[0]/Q
+                         net (fo=7, routed)           0.820     2.759    u_core/encoder/error_mask[23]_i_11_0[0]
+    SLICE_X38Y100        LUT5 (Prop_lut5_I2_O)        0.105     2.864 f  u_core/encoder/error_mask3__1_carry_i_59/O
+                         net (fo=8, routed)           0.391     3.255    u_core/encoder/hits_reg[3]
+    SLICE_X38Y100        LUT5 (Prop_lut5_I3_O)        0.105     3.360 f  u_core/encoder/error_mask3__1_carry_i_36/O
+                         net (fo=10, routed)          0.624     3.984    u_core/encoder/hits_reg[7]
+    SLICE_X44Y100        LUT5 (Prop_lut5_I4_O)        0.108     4.092 r  u_core/encoder/error_mask3__1_carry_i_23/O
+                         net (fo=8, routed)           0.536     4.628    u_core/encoder/hit1212_out
+    SLICE_X43Y99         LUT6 (Prop_lut6_I2_O)        0.267     4.895 r  u_core/encoder/error_mask[23]_i_7/O
+                         net (fo=1, routed)           0.485     5.380    u_core/encoder/error_mask[23]_i_7_n_0
+    SLICE_X42Y101        LUT6 (Prop_lut6_I0_O)        0.105     5.485 r  u_core/encoder/error_mask[23]_i_5/O
+                         net (fo=13, routed)          0.476     5.960    u_core/encoder/hits_reg[17]
+    SLICE_X38Y102        LUT4 (Prop_lut4_I0_O)        0.105     6.065 r  u_core/encoder/error_mask3__1_carry_i_9/O
+                         net (fo=2, routed)           0.625     6.691    u_core/encoder/error_mask3__1_carry_i_9_n_0
+    SLICE_X36Y102        LUT5 (Prop_lut5_I3_O)        0.125     6.816 r  u_core/encoder/error_mask3__1_carry_i_1/O
+                         net (fo=2, routed)           0.560     7.375    u_core/encoder/error_mask3__1_carry_i_1_n_0
+    SLICE_X37Y102        LUT6 (Prop_lut6_I3_O)        0.264     7.639 r  u_core/encoder/error_mask3__1_carry_i_4/O
+                         net (fo=1, routed)           0.000     7.639    u_core/encoder/error_mask3__1_carry_i_4_n_0
+    SLICE_X37Y102        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     7.971 r  u_core/encoder/error_mask3__1_carry/CO[3]
+                         net (fo=1, routed)           0.000     7.971    u_core/encoder/error_mask3__1_carry_n_0
+    SLICE_X37Y103        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     8.151 f  u_core/encoder/error_mask3__1_carry__0/O[0]
+                         net (fo=4, routed)           0.675     8.826    u_core/encoder/error_mask3[4]
+    SLICE_X38Y103        LUT4 (Prop_lut4_I2_O)        0.272     9.098 f  u_core/encoder/error_mask[7]_i_7/O
+                         net (fo=8, routed)           0.436     9.534    u_core/encoder/error_mask[7]_i_7_n_0
+    SLICE_X39Y103        LUT4 (Prop_lut4_I0_O)        0.287     9.821 r  u_core/encoder/error_mask[1]_i_3/O
+                         net (fo=1, routed)           0.344    10.166    u_core/encoder/error_mask[1]_i_3_n_0
+    SLICE_X39Y103        LUT6 (Prop_lut6_I5_O)        0.267    10.433 r  u_core/encoder/error_mask[1]_i_2/O
+                         net (fo=1, routed)           0.370    10.803    u_core/encoder/error_mask[1]_i_2_n_0
+    SLICE_X40Y103        LUT6 (Prop_lut6_I2_O)        0.105    10.908 r  u_core/encoder/error_mask[1]_i_1/O
+                         net (fo=1, routed)           0.000    10.908    u_core/encoder_n_39
+    SLICE_X40Y103        FDRE                                         r  u_core/error_mask_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.389    11.389    u_core/clk
+    SLICE_X40Y103        FDRE                                         r  u_core/error_mask_reg[1]/C
+                         clock pessimism              0.112    11.501    
+                         clock uncertainty           -0.035    11.466    
+    SLICE_X40Y103        FDRE (Setup_fdre_C_D)        0.030    11.496    u_core/error_mask_reg[1]
+  -------------------------------------------------------------------
+                         required time                         11.496    
+                         arrival time                         -10.908    
+  -------------------------------------------------------------------
+                         slack                                  0.588    
+
+Slack (MET) :             0.661ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[5].sr1_reg[55]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.066ns  (logic 3.100ns (34.195%)  route 5.966ns (65.805%))
+  Logic Levels:           11  (CARRY4=3 LUT2=1 LUT3=1 LUT4=2 LUT5=2 LUT6=2)
+  Clock Path Skew:        -0.270ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.278ns = ( 11.278 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.530     3.240 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/O[3]
+                         net (fo=98, routed)          1.514     4.754    u_core/windows/g_pair[0].rank100_out[3]
+    SLICE_X52Y81         LUT5 (Prop_lut5_I4_O)        0.267     5.021 r  u_core/windows/g_pair[5].sr1[59]_i_14/O
+                         net (fo=3, routed)           0.448     5.469    u_core/windows/g_pair[5].sr1[59]_i_14_n_0
+    SLICE_X51Y80         LUT4 (Prop_lut4_I3_O)        0.267     5.736 r  u_core/windows/g_pair[5].sr1[59]_i_34/O
+                         net (fo=1, routed)           0.000     5.736    u_core/windows/g_pair[5].sr1[59]_i_34_n_0
+    SLICE_X51Y80         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     6.068 r  u_core/windows/g_pair[5].sr1_reg[59]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     6.068    u_core/windows/g_pair[5].sr1_reg[59]_i_9_n_0
+    SLICE_X51Y81         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     6.333 r  u_core/windows/g_pair[5].sr1_reg[59]_i_4/O[1]
+                         net (fo=112, routed)         1.229     7.562    u_core/windows/g_pair[5].sr1_reg[59]_i_4_n_6
+    SLICE_X63Y91         LUT6 (Prop_lut6_I4_O)        0.250     7.812 r  u_core/windows/g_pair[5].sr1[59]_i_69/O
+                         net (fo=1, routed)           0.511     8.323    u_core/windows/g_pair[5].sr1[59]_i_69_n_0
+    SLICE_X63Y91         LUT3 (Prop_lut3_I0_O)        0.124     8.447 r  u_core/windows/g_pair[5].sr1[59]_i_40/O
+                         net (fo=1, routed)           0.597     9.045    u_core/windows/g_pair[5].sr1[59]_i_40_n_0
+    SLICE_X63Y90         LUT5 (Prop_lut5_I0_O)        0.267     9.312 r  u_core/windows/g_pair[5].sr1[59]_i_11/O
+                         net (fo=2, routed)           0.337     9.649    u_core/windows/g_pair[5].sr1[59]_i_11_n_0
+    SLICE_X62Y90         LUT4 (Prop_lut4_I3_O)        0.105     9.754 r  u_core/windows/g_pair[5].sr1[57]_i_2/O
+                         net (fo=2, routed)           0.767    10.521    u_core/windows/g_pair[5].sr1[57]_i_2_n_0
+    SLICE_X61Y81         LUT6 (Prop_lut6_I2_O)        0.105    10.626 r  u_core/windows/g_pair[5].sr1[55]_i_1/O
+                         net (fo=1, routed)           0.000    10.626    u_core/windows/g_pair[5].sr1[55]_i_1_n_0
+    SLICE_X61Y81         FDRE                                         r  u_core/windows/g_pair[5].sr1_reg[55]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.278    11.278    u_core/windows/clk
+    SLICE_X61Y81         FDRE                                         r  u_core/windows/g_pair[5].sr1_reg[55]/C
+                         clock pessimism              0.012    11.290    
+                         clock uncertainty           -0.035    11.255    
+    SLICE_X61Y81         FDRE (Setup_fdre_C_D)        0.032    11.287    u_core/windows/g_pair[5].sr1_reg[55]
+  -------------------------------------------------------------------
+                         required time                         11.287    
+                         arrival time                         -10.626    
+  -------------------------------------------------------------------
+                         slack                                  0.661    
+
+Slack (MET) :             0.682ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[1].sr1_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.035ns  (logic 3.474ns (38.452%)  route 5.561ns (61.548%))
+  Logic Levels:           13  (CARRY4=4 LUT2=1 LUT4=2 LUT5=2 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.322ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.226ns = ( 11.226 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.167 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.167    u_core/windows/g_pair[0].sr1_reg[9]_i_3_n_0
+    SLICE_X45Y96         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     3.347 r  u_core/windows/g_pair[6].sr1_reg[69]_i_3/O[0]
+                         net (fo=75, routed)          1.145     4.491    u_core/windows/g_pair[0].rank100_out[4]
+    SLICE_X44Y82         LUT5 (Prop_lut5_I0_O)        0.269     4.760 r  u_core/windows/g_pair[1].sr1[19]_i_14/O
+                         net (fo=3, routed)           0.347     5.108    u_core/windows/g_pair[1].sr1[19]_i_14_n_0
+    SLICE_X45Y80         LUT4 (Prop_lut4_I3_O)        0.275     5.383 r  u_core/windows/g_pair[1].sr1[19]_i_34/O
+                         net (fo=1, routed)           0.000     5.383    u_core/windows/g_pair[1].sr1[19]_i_34_n_0
+    SLICE_X45Y80         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     5.715 r  u_core/windows/g_pair[1].sr1_reg[19]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     5.715    u_core/windows/g_pair[1].sr1_reg[19]_i_9_n_0
+    SLICE_X45Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     5.895 r  u_core/windows/g_pair[1].sr1_reg[19]_i_4/O[0]
+                         net (fo=112, routed)         1.368     7.263    u_core/windows/g_pair[1].sr1_reg[19]_i_4_n_7
+    SLICE_X56Y95         LUT6 (Prop_lut6_I2_O)        0.249     7.512 r  u_core/windows/g_pair[1].sr1[18]_i_56/O
+                         net (fo=1, routed)           0.000     7.512    u_core/windows/g_pair[1].sr1[18]_i_56_n_0
+    SLICE_X56Y95         MUXF7 (Prop_muxf7_I1_O)      0.206     7.718 r  u_core/windows/g_pair[1].sr1_reg[18]_i_27/O
+                         net (fo=1, routed)           0.000     7.718    u_core/windows/g_pair[1].sr1_reg[18]_i_27_n_0
+    SLICE_X56Y95         MUXF8 (Prop_muxf8_I0_O)      0.085     7.803 r  u_core/windows/g_pair[1].sr1_reg[18]_i_10/O
+                         net (fo=2, routed)           0.576     8.379    u_core/windows/g_pair[1].sr1_reg[18]_i_10_n_0
+    SLICE_X56Y87         LUT5 (Prop_lut5_I0_O)        0.264     8.643 r  u_core/windows/g_pair[1].sr1[16]_i_4/O
+                         net (fo=2, routed)           0.868     9.512    u_core/windows/g_pair[1].sr1[16]_i_4_n_0
+    SLICE_X54Y82         LUT4 (Prop_lut4_I0_O)        0.125     9.637 r  u_core/windows/g_pair[1].sr1[16]_i_2/O
+                         net (fo=2, routed)           0.694    10.331    u_core/windows/g_pair[1].sr1[16]_i_2_n_0
+    SLICE_X46Y81         LUT6 (Prop_lut6_I2_O)        0.264    10.595 r  u_core/windows/g_pair[1].sr1[14]_i_1/O
+                         net (fo=1, routed)           0.000    10.595    u_core/windows/g_pair[1].sr1[14]_i_1_n_0
+    SLICE_X46Y81         FDRE                                         r  u_core/windows/g_pair[1].sr1_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.226    11.226    u_core/windows/clk
+    SLICE_X46Y81         FDRE                                         r  u_core/windows/g_pair[1].sr1_reg[14]/C
+                         clock pessimism              0.012    11.238    
+                         clock uncertainty           -0.035    11.203    
+    SLICE_X46Y81         FDRE (Setup_fdre_C_D)        0.074    11.277    u_core/windows/g_pair[1].sr1_reg[14]
+  -------------------------------------------------------------------
+                         required time                         11.277    
+                         arrival time                         -10.595    
+  -------------------------------------------------------------------
+                         slack                                  0.682    
+
+Slack (MET) :             0.701ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[3].sr1_reg[36]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.023ns  (logic 3.255ns (36.073%)  route 5.768ns (63.927%))
+  Logic Levels:           11  (CARRY4=4 LUT2=1 LUT3=2 LUT5=2 LUT6=2)
+  Clock Path Skew:        -0.272ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.276ns = ( 11.276 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.167 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.167    u_core/windows/g_pair[0].sr1_reg[9]_i_3_n_0
+    SLICE_X45Y96         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     3.347 r  u_core/windows/g_pair[6].sr1_reg[69]_i_3/O[0]
+                         net (fo=75, routed)          1.401     4.747    u_core/windows/g_pair[0].rank100_out[4]
+    SLICE_X48Y82         LUT5 (Prop_lut5_I0_O)        0.265     5.012 r  u_core/windows/g_pair[3].sr1[39]_i_14/O
+                         net (fo=3, routed)           0.428     5.441    u_core/windows/g_pair[3].sr1[39]_i_14_n_0
+    SLICE_X49Y81         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.481     5.922 r  u_core/windows/g_pair[3].sr1_reg[39]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     5.922    u_core/windows/g_pair[3].sr1_reg[39]_i_8_n_0
+    SLICE_X49Y82         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     6.187 r  u_core/windows/g_pair[3].sr1_reg[39]_i_4/O[1]
+                         net (fo=112, routed)         0.954     7.140    u_core/windows/g_pair[3].sr1_reg[39]_i_4_n_6
+    SLICE_X59Y88         LUT6 (Prop_lut6_I4_O)        0.250     7.390 r  u_core/windows/g_pair[3].sr1[32]_i_9/O
+                         net (fo=2, routed)           0.674     8.064    u_core/windows/g_pair[3].sr1[32]_i_9_n_0
+    SLICE_X60Y88         LUT3 (Prop_lut3_I2_O)        0.115     8.179 r  u_core/windows/g_pair[3].sr1[38]_i_20/O
+                         net (fo=1, routed)           0.352     8.531    u_core/windows/g_pair[3].sr1[38]_i_20_n_0
+    SLICE_X60Y88         LUT5 (Prop_lut5_I0_O)        0.267     8.798 r  u_core/windows/g_pair[3].sr1[38]_i_7/O
+                         net (fo=2, routed)           0.930     9.728    u_core/windows/g_pair[3].sr1[38]_i_7_n_0
+    SLICE_X58Y83         LUT3 (Prop_lut3_I0_O)        0.119     9.847 r  u_core/windows/g_pair[3].sr1[36]_i_2/O
+                         net (fo=2, routed)           0.468    10.315    u_core/windows/g_pair[3].sr1[36]_i_2_n_0
+    SLICE_X55Y82         LUT6 (Prop_lut6_I0_O)        0.268    10.583 r  u_core/windows/g_pair[3].sr1[36]_i_1/O
+                         net (fo=1, routed)           0.000    10.583    u_core/windows/g_pair[3].sr1[36]_i_1_n_0
+    SLICE_X55Y82         FDRE                                         r  u_core/windows/g_pair[3].sr1_reg[36]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.276    11.276    u_core/windows/clk
+    SLICE_X55Y82         FDRE                                         r  u_core/windows/g_pair[3].sr1_reg[36]/C
+                         clock pessimism              0.012    11.288    
+                         clock uncertainty           -0.035    11.253    
+    SLICE_X55Y82         FDRE (Setup_fdre_C_D)        0.032    11.285    u_core/windows/g_pair[3].sr1_reg[36]
+  -------------------------------------------------------------------
+                         required time                         11.285    
+                         arrival time                         -10.583    
+  -------------------------------------------------------------------
+                         slack                                  0.701    
+
+Slack (MET) :             0.721ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[9].sr1_reg[96]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        8.956ns  (logic 3.465ns (38.689%)  route 5.491ns (61.311%))
+  Logic Levels:           13  (CARRY4=4 LUT2=1 LUT3=1 LUT4=1 LUT5=2 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.320ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.228ns = ( 11.228 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.167 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.167    u_core/windows/g_pair[0].sr1_reg[9]_i_3_n_0
+    SLICE_X45Y96         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     3.347 r  u_core/windows/g_pair[6].sr1_reg[69]_i_3/O[0]
+                         net (fo=75, routed)          1.265     4.611    u_core/windows/g_pair[0].rank100_out[4]
+    SLICE_X44Y81         LUT5 (Prop_lut5_I0_O)        0.263     4.874 r  u_core/windows/g_pair[9].sr1[99]_i_14/O
+                         net (fo=3, routed)           0.483     5.358    u_core/windows/g_pair[9].sr1[99]_i_14_n_0
+    SLICE_X41Y80         LUT4 (Prop_lut4_I3_O)        0.275     5.633 r  u_core/windows/g_pair[9].sr1[99]_i_32/O
+                         net (fo=1, routed)           0.000     5.633    u_core/windows/g_pair[9].sr1[99]_i_32_n_0
+    SLICE_X41Y80         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     5.965 r  u_core/windows/g_pair[9].sr1_reg[99]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     5.965    u_core/windows/g_pair[9].sr1_reg[99]_i_8_n_0
+    SLICE_X41Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     6.145 r  u_core/windows/g_pair[9].sr1_reg[99]_i_4/O[0]
+                         net (fo=112, routed)         1.210     7.355    u_core/windows/g_pair[9].sr1_reg[99]_i_4_n_7
+    SLICE_X53Y96         LUT6 (Prop_lut6_I2_O)        0.249     7.604 r  u_core/windows/g_pair[9].sr1[98]_i_53/O
+                         net (fo=1, routed)           0.000     7.604    u_core/windows/g_pair[9].sr1[98]_i_53_n_0
+    SLICE_X53Y96         MUXF7 (Prop_muxf7_I1_O)      0.206     7.810 r  u_core/windows/g_pair[9].sr1_reg[98]_i_25/O
+                         net (fo=1, routed)           0.000     7.810    u_core/windows/g_pair[9].sr1_reg[98]_i_25_n_0
+    SLICE_X53Y96         MUXF8 (Prop_muxf8_I0_O)      0.085     7.895 r  u_core/windows/g_pair[9].sr1_reg[98]_i_9/O
+                         net (fo=2, routed)           0.696     8.590    u_core/windows/g_pair[9].sr1_reg[98]_i_9_n_0
+    SLICE_X51Y86         LUT5 (Prop_lut5_I0_O)        0.264     8.854 r  u_core/windows/g_pair[9].sr1[96]_i_4/O
+                         net (fo=2, routed)           0.677     9.531    u_core/windows/g_pair[9].sr1[96]_i_4_n_0
+    SLICE_X51Y84         LUT3 (Prop_lut3_I2_O)        0.119     9.650 r  u_core/windows/g_pair[9].sr1[96]_i_2/O
+                         net (fo=2, routed)           0.599    10.249    u_core/windows/g_pair[9].sr1[96]_i_2_n_0
+    SLICE_X44Y83         LUT6 (Prop_lut6_I0_O)        0.267    10.516 r  u_core/windows/g_pair[9].sr1[96]_i_1/O
+                         net (fo=1, routed)           0.000    10.516    u_core/windows/g_pair[9].sr1[96]_i_1_n_0
+    SLICE_X44Y83         FDRE                                         r  u_core/windows/g_pair[9].sr1_reg[96]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.228    11.228    u_core/windows/clk
+    SLICE_X44Y83         FDRE                                         r  u_core/windows/g_pair[9].sr1_reg[96]/C
+                         clock pessimism              0.012    11.240    
+                         clock uncertainty           -0.035    11.205    
+    SLICE_X44Y83         FDRE (Setup_fdre_C_D)        0.032    11.237    u_core/windows/g_pair[9].sr1_reg[96]
+  -------------------------------------------------------------------
+                         required time                         11.237    
+                         arrival time                         -10.516    
+  -------------------------------------------------------------------
+                         slack                                  0.721    
+
+Slack (MET) :             0.764ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[1].sr1_reg[16]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        8.953ns  (logic 3.474ns (38.803%)  route 5.479ns (61.197%))
+  Logic Levels:           13  (CARRY4=4 LUT2=1 LUT4=2 LUT5=2 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.322ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.226ns = ( 11.226 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.167 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.167    u_core/windows/g_pair[0].sr1_reg[9]_i_3_n_0
+    SLICE_X45Y96         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     3.347 r  u_core/windows/g_pair[6].sr1_reg[69]_i_3/O[0]
+                         net (fo=75, routed)          1.145     4.491    u_core/windows/g_pair[0].rank100_out[4]
+    SLICE_X44Y82         LUT5 (Prop_lut5_I0_O)        0.269     4.760 r  u_core/windows/g_pair[1].sr1[19]_i_14/O
+                         net (fo=3, routed)           0.347     5.108    u_core/windows/g_pair[1].sr1[19]_i_14_n_0
+    SLICE_X45Y80         LUT4 (Prop_lut4_I3_O)        0.275     5.383 r  u_core/windows/g_pair[1].sr1[19]_i_34/O
+                         net (fo=1, routed)           0.000     5.383    u_core/windows/g_pair[1].sr1[19]_i_34_n_0
+    SLICE_X45Y80         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     5.715 r  u_core/windows/g_pair[1].sr1_reg[19]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     5.715    u_core/windows/g_pair[1].sr1_reg[19]_i_9_n_0
+    SLICE_X45Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     5.895 r  u_core/windows/g_pair[1].sr1_reg[19]_i_4/O[0]
+                         net (fo=112, routed)         1.368     7.263    u_core/windows/g_pair[1].sr1_reg[19]_i_4_n_7
+    SLICE_X56Y95         LUT6 (Prop_lut6_I2_O)        0.249     7.512 r  u_core/windows/g_pair[1].sr1[18]_i_56/O
+                         net (fo=1, routed)           0.000     7.512    u_core/windows/g_pair[1].sr1[18]_i_56_n_0
+    SLICE_X56Y95         MUXF7 (Prop_muxf7_I1_O)      0.206     7.718 r  u_core/windows/g_pair[1].sr1_reg[18]_i_27/O
+                         net (fo=1, routed)           0.000     7.718    u_core/windows/g_pair[1].sr1_reg[18]_i_27_n_0
+    SLICE_X56Y95         MUXF8 (Prop_muxf8_I0_O)      0.085     7.803 r  u_core/windows/g_pair[1].sr1_reg[18]_i_10/O
+                         net (fo=2, routed)           0.576     8.379    u_core/windows/g_pair[1].sr1_reg[18]_i_10_n_0
+    SLICE_X56Y87         LUT5 (Prop_lut5_I0_O)        0.264     8.643 r  u_core/windows/g_pair[1].sr1[16]_i_4/O
+                         net (fo=2, routed)           0.868     9.512    u_core/windows/g_pair[1].sr1[16]_i_4_n_0
+    SLICE_X54Y82         LUT4 (Prop_lut4_I0_O)        0.125     9.637 r  u_core/windows/g_pair[1].sr1[16]_i_2/O
+                         net (fo=2, routed)           0.612    10.249    u_core/windows/g_pair[1].sr1[16]_i_2_n_0
+    SLICE_X46Y81         LUT6 (Prop_lut6_I2_O)        0.264    10.513 r  u_core/windows/g_pair[1].sr1[16]_i_1/O
+                         net (fo=1, routed)           0.000    10.513    u_core/windows/g_pair[1].sr1[16]_i_1_n_0
+    SLICE_X46Y81         FDRE                                         r  u_core/windows/g_pair[1].sr1_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.226    11.226    u_core/windows/clk
+    SLICE_X46Y81         FDRE                                         r  u_core/windows/g_pair[1].sr1_reg[16]/C
+                         clock pessimism              0.012    11.238    
+                         clock uncertainty           -0.035    11.203    
+    SLICE_X46Y81         FDRE (Setup_fdre_C_D)        0.074    11.277    u_core/windows/g_pair[1].sr1_reg[16]
+  -------------------------------------------------------------------
+                         required time                         11.277    
+                         arrival time                         -10.513    
+  -------------------------------------------------------------------
+                         slack                                  0.764    
+
+Slack (MET) :             0.804ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[11].sr1_reg[116]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        8.913ns  (logic 2.936ns (32.940%)  route 5.977ns (67.060%))
+  Logic Levels:           12  (CARRY4=4 LUT2=2 LUT3=1 LUT4=1 LUT5=2 LUT6=2)
+  Clock Path Skew:        -0.322ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.226ns = ( 11.226 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.167 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.167    u_core/windows/g_pair[0].sr1_reg[9]_i_3_n_0
+    SLICE_X45Y96         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     3.347 r  u_core/windows/g_pair[6].sr1_reg[69]_i_3/O[0]
+                         net (fo=75, routed)          1.292     4.639    u_core/windows/g_pair[0].rank100_out[4]
+    SLICE_X47Y81         LUT5 (Prop_lut5_I0_O)        0.249     4.888 r  u_core/windows/g_pair[11].sr1[119]_i_14/O
+                         net (fo=3, routed)           0.470     5.357    u_core/windows/g_pair[11].sr1[119]_i_14_n_0
+    SLICE_X43Y80         LUT2 (Prop_lut2_I1_O)        0.105     5.462 r  u_core/windows/g_pair[11].sr1[119]_i_31/O
+                         net (fo=1, routed)           0.000     5.462    u_core/windows/g_pair[11].sr1[119]_i_31_n_0
+    SLICE_X43Y80         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     5.794 r  u_core/windows/g_pair[11].sr1_reg[119]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     5.794    u_core/windows/g_pair[11].sr1_reg[119]_i_8_n_0
+    SLICE_X43Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     5.974 r  u_core/windows/g_pair[11].sr1_reg[119]_i_4/O[0]
+                         net (fo=112, routed)         1.223     7.197    u_core/windows/g_pair[11].sr1_reg[119]_i_4_n_7
+    SLICE_X56Y87         LUT6 (Prop_lut6_I2_O)        0.249     7.446 r  u_core/windows/g_pair[11].sr1[112]_i_9/O
+                         net (fo=2, routed)           0.829     8.275    u_core/windows/g_pair[11].sr1[112]_i_9_n_0
+    SLICE_X55Y86         LUT3 (Prop_lut3_I2_O)        0.119     8.394 r  u_core/windows/g_pair[11].sr1[118]_i_22/O
+                         net (fo=1, routed)           0.223     8.617    u_core/windows/g_pair[11].sr1[118]_i_22_n_0
+    SLICE_X55Y87         LUT5 (Prop_lut5_I0_O)        0.267     8.884 r  u_core/windows/g_pair[11].sr1[118]_i_8/O
+                         net (fo=2, routed)           0.346     9.229    u_core/windows/g_pair[11].sr1[118]_i_8_n_0
+    SLICE_X55Y87         LUT4 (Prop_lut4_I0_O)        0.105     9.334 r  u_core/windows/g_pair[11].sr1[116]_i_2/O
+                         net (fo=2, routed)           1.034    10.368    u_core/windows/g_pair[11].sr1[116]_i_2_n_0
+    SLICE_X42Y80         LUT6 (Prop_lut6_I0_O)        0.105    10.473 r  u_core/windows/g_pair[11].sr1[116]_i_1/O
+                         net (fo=1, routed)           0.000    10.473    u_core/windows/g_pair[11].sr1[116]_i_1_n_0
+    SLICE_X42Y80         FDRE                                         r  u_core/windows/g_pair[11].sr1_reg[116]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.226    11.226    u_core/windows/clk
+    SLICE_X42Y80         FDRE                                         r  u_core/windows/g_pair[11].sr1_reg[116]/C
+                         clock pessimism              0.012    11.238    
+                         clock uncertainty           -0.035    11.203    
+    SLICE_X42Y80         FDRE (Setup_fdre_C_D)        0.074    11.277    u_core/windows/g_pair[11].sr1_reg[116]
+  -------------------------------------------------------------------
+                         required time                         11.277    
+                         arrival time                         -10.473    
+  -------------------------------------------------------------------
+                         slack                                  0.804    
+
+Slack (MET) :             0.817ns  (required time - arrival time)
+  Source:                 u_core/hits_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/error_mask_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.151ns  (logic 2.825ns (30.870%)  route 6.326ns (69.130%))
+  Logic Levels:           14  (CARRY4=2 LUT4=3 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.028ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.390ns = ( 11.390 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.142ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X37Y100        FDRE                                         r  u_core/hits_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y100        FDRE (Prop_fdre_C_Q)         0.379     1.939 f  u_core/hits_reg[0]/Q
+                         net (fo=7, routed)           0.820     2.759    u_core/encoder/error_mask[23]_i_11_0[0]
+    SLICE_X38Y100        LUT5 (Prop_lut5_I2_O)        0.105     2.864 f  u_core/encoder/error_mask3__1_carry_i_59/O
+                         net (fo=8, routed)           0.391     3.255    u_core/encoder/hits_reg[3]
+    SLICE_X38Y100        LUT5 (Prop_lut5_I3_O)        0.105     3.360 f  u_core/encoder/error_mask3__1_carry_i_36/O
+                         net (fo=10, routed)          0.624     3.984    u_core/encoder/hits_reg[7]
+    SLICE_X44Y100        LUT5 (Prop_lut5_I4_O)        0.108     4.092 r  u_core/encoder/error_mask3__1_carry_i_23/O
+                         net (fo=8, routed)           0.536     4.628    u_core/encoder/hit1212_out
+    SLICE_X43Y99         LUT6 (Prop_lut6_I2_O)        0.267     4.895 r  u_core/encoder/error_mask[23]_i_7/O
+                         net (fo=1, routed)           0.485     5.380    u_core/encoder/error_mask[23]_i_7_n_0
+    SLICE_X42Y101        LUT6 (Prop_lut6_I0_O)        0.105     5.485 r  u_core/encoder/error_mask[23]_i_5/O
+                         net (fo=13, routed)          0.476     5.960    u_core/encoder/hits_reg[17]
+    SLICE_X38Y102        LUT4 (Prop_lut4_I0_O)        0.105     6.065 r  u_core/encoder/error_mask3__1_carry_i_9/O
+                         net (fo=2, routed)           0.625     6.691    u_core/encoder/error_mask3__1_carry_i_9_n_0
+    SLICE_X36Y102        LUT5 (Prop_lut5_I3_O)        0.125     6.816 r  u_core/encoder/error_mask3__1_carry_i_1/O
+                         net (fo=2, routed)           0.560     7.375    u_core/encoder/error_mask3__1_carry_i_1_n_0
+    SLICE_X37Y102        LUT6 (Prop_lut6_I3_O)        0.264     7.639 r  u_core/encoder/error_mask3__1_carry_i_4/O
+                         net (fo=1, routed)           0.000     7.639    u_core/encoder/error_mask3__1_carry_i_4_n_0
+    SLICE_X37Y102        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     7.971 r  u_core/encoder/error_mask3__1_carry/CO[3]
+                         net (fo=1, routed)           0.000     7.971    u_core/encoder/error_mask3__1_carry_n_0
+    SLICE_X37Y103        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     8.151 f  u_core/encoder/error_mask3__1_carry__0/O[0]
+                         net (fo=4, routed)           0.675     8.826    u_core/encoder/error_mask3[4]
+    SLICE_X38Y103        LUT4 (Prop_lut4_I2_O)        0.272     9.098 f  u_core/encoder/error_mask[7]_i_7/O
+                         net (fo=8, routed)           0.436     9.534    u_core/encoder/error_mask[7]_i_7_n_0
+    SLICE_X39Y103        LUT4 (Prop_lut4_I0_O)        0.268     9.802 r  u_core/encoder/error_mask[0]_i_3/O
+                         net (fo=1, routed)           0.382    10.184    u_core/encoder/error_mask[0]_i_3_n_0
+    SLICE_X39Y104        LUT6 (Prop_lut6_I5_O)        0.105    10.289 r  u_core/encoder/error_mask[0]_i_2/O
+                         net (fo=1, routed)           0.317    10.606    u_core/encoder/error_mask[0]_i_2_n_0
+    SLICE_X39Y104        LUT6 (Prop_lut6_I2_O)        0.105    10.711 r  u_core/encoder/error_mask[0]_i_1/O
+                         net (fo=1, routed)           0.000    10.711    u_core/encoder_n_40
+    SLICE_X39Y104        FDRE                                         r  u_core/error_mask_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.390    11.390    u_core/clk
+    SLICE_X39Y104        FDRE                                         r  u_core/error_mask_reg[0]/C
+                         clock pessimism              0.142    11.532    
+                         clock uncertainty           -0.035    11.497    
+    SLICE_X39Y104        FDRE (Setup_fdre_C_D)        0.032    11.529    u_core/error_mask_reg[0]
+  -------------------------------------------------------------------
+                         required time                         11.529    
+                         arrival time                         -10.711    
+  -------------------------------------------------------------------
+                         slack                                  0.817    
+
+Slack (MET) :             0.826ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[9].sr1_reg[94]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        8.851ns  (logic 3.465ns (39.147%)  route 5.386ns (60.853%))
+  Logic Levels:           13  (CARRY4=4 LUT2=1 LUT3=1 LUT4=1 LUT5=2 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.320ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.228ns = ( 11.228 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.167 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.167    u_core/windows/g_pair[0].sr1_reg[9]_i_3_n_0
+    SLICE_X45Y96         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     3.347 r  u_core/windows/g_pair[6].sr1_reg[69]_i_3/O[0]
+                         net (fo=75, routed)          1.265     4.611    u_core/windows/g_pair[0].rank100_out[4]
+    SLICE_X44Y81         LUT5 (Prop_lut5_I0_O)        0.263     4.874 r  u_core/windows/g_pair[9].sr1[99]_i_14/O
+                         net (fo=3, routed)           0.483     5.358    u_core/windows/g_pair[9].sr1[99]_i_14_n_0
+    SLICE_X41Y80         LUT4 (Prop_lut4_I3_O)        0.275     5.633 r  u_core/windows/g_pair[9].sr1[99]_i_32/O
+                         net (fo=1, routed)           0.000     5.633    u_core/windows/g_pair[9].sr1[99]_i_32_n_0
+    SLICE_X41Y80         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.332     5.965 r  u_core/windows/g_pair[9].sr1_reg[99]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     5.965    u_core/windows/g_pair[9].sr1_reg[99]_i_8_n_0
+    SLICE_X41Y81         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     6.145 r  u_core/windows/g_pair[9].sr1_reg[99]_i_4/O[0]
+                         net (fo=112, routed)         1.210     7.355    u_core/windows/g_pair[9].sr1_reg[99]_i_4_n_7
+    SLICE_X53Y96         LUT6 (Prop_lut6_I2_O)        0.249     7.604 r  u_core/windows/g_pair[9].sr1[98]_i_53/O
+                         net (fo=1, routed)           0.000     7.604    u_core/windows/g_pair[9].sr1[98]_i_53_n_0
+    SLICE_X53Y96         MUXF7 (Prop_muxf7_I1_O)      0.206     7.810 r  u_core/windows/g_pair[9].sr1_reg[98]_i_25/O
+                         net (fo=1, routed)           0.000     7.810    u_core/windows/g_pair[9].sr1_reg[98]_i_25_n_0
+    SLICE_X53Y96         MUXF8 (Prop_muxf8_I0_O)      0.085     7.895 r  u_core/windows/g_pair[9].sr1_reg[98]_i_9/O
+                         net (fo=2, routed)           0.696     8.590    u_core/windows/g_pair[9].sr1_reg[98]_i_9_n_0
+    SLICE_X51Y86         LUT5 (Prop_lut5_I0_O)        0.264     8.854 r  u_core/windows/g_pair[9].sr1[96]_i_4/O
+                         net (fo=2, routed)           0.677     9.531    u_core/windows/g_pair[9].sr1[96]_i_4_n_0
+    SLICE_X51Y84         LUT3 (Prop_lut3_I2_O)        0.119     9.650 r  u_core/windows/g_pair[9].sr1[96]_i_2/O
+                         net (fo=2, routed)           0.494    10.144    u_core/windows/g_pair[9].sr1[96]_i_2_n_0
+    SLICE_X45Y83         LUT6 (Prop_lut6_I2_O)        0.267    10.411 r  u_core/windows/g_pair[9].sr1[94]_i_1/O
+                         net (fo=1, routed)           0.000    10.411    u_core/windows/g_pair[9].sr1[94]_i_1_n_0
+    SLICE_X45Y83         FDRE                                         r  u_core/windows/g_pair[9].sr1_reg[94]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.228    11.228    u_core/windows/clk
+    SLICE_X45Y83         FDRE                                         r  u_core/windows/g_pair[9].sr1_reg[94]/C
+                         clock pessimism              0.012    11.240    
+                         clock uncertainty           -0.035    11.205    
+    SLICE_X45Y83         FDRE (Setup_fdre_C_D)        0.033    11.238    u_core/windows/g_pair[9].sr1_reg[94]
+  -------------------------------------------------------------------
+                         required time                         11.238    
+                         arrival time                         -10.411    
+  -------------------------------------------------------------------
+                         slack                                  0.826    
+
+Slack (MET) :             0.881ns  (required time - arrival time)
+  Source:                 u_core/m_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_core/windows/g_pair[3].sr1_reg[35]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        8.845ns  (logic 3.262ns (36.880%)  route 5.583ns (63.120%))
+  Logic Levels:           11  (CARRY4=4 LUT2=1 LUT3=2 LUT5=2 LUT6=2)
+  Clock Path Skew:        -0.271ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.277ns = ( 11.277 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.560ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1136, unset)         1.560     1.560    u_core/clk
+    SLICE_X47Y100        FDSE                                         r  u_core/m_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y100        FDSE (Prop_fdse_C_Q)         0.348     1.908 r  u_core/m_reg[1]/Q
+                         net (fo=10, routed)          0.562     2.470    u_core/windows/Q[1]
+    SLICE_X45Y95         LUT2 (Prop_lut2_I0_O)        0.240     2.710 r  u_core/windows/g_pair[0].sr1[9]_i_11/O
+                         net (fo=1, routed)           0.000     2.710    u_core/windows/g_pair[0].sr1[9]_i_11_n_0
+    SLICE_X45Y95         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.167 r  u_core/windows/g_pair[0].sr1_reg[9]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.167    u_core/windows/g_pair[0].sr1_reg[9]_i_3_n_0
+    SLICE_X45Y96         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.180     3.347 r  u_core/windows/g_pair[6].sr1_reg[69]_i_3/O[0]
+                         net (fo=75, routed)          1.401     4.747    u_core/windows/g_pair[0].rank100_out[4]
+    SLICE_X48Y82         LUT5 (Prop_lut5_I0_O)        0.265     5.012 r  u_core/windows/g_pair[3].sr1[39]_i_14/O
+                         net (fo=3, routed)           0.428     5.441    u_core/windows/g_pair[3].sr1[39]_i_14_n_0
+    SLICE_X49Y81         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.481     5.922 r  u_core/windows/g_pair[3].sr1_reg[39]_i_8/CO[3]
+                         net (fo=1, routed)           0.000     5.922    u_core/windows/g_pair[3].sr1_reg[39]_i_8_n_0
+    SLICE_X49Y82         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     6.187 r  u_core/windows/g_pair[3].sr1_reg[39]_i_4/O[1]
+                         net (fo=112, routed)         0.922     7.109    u_core/windows/g_pair[3].sr1_reg[39]_i_4_n_6
+    SLICE_X57Y91         LUT6 (Prop_lut6_I4_O)        0.250     7.359 r  u_core/windows/g_pair[3].sr1[33]_i_9/O
+                         net (fo=2, routed)           0.678     8.037    u_core/windows/g_pair[3].sr1[33]_i_9_n_0
+    SLICE_X58Y90         LUT3 (Prop_lut3_I2_O)        0.115     8.152 r  u_core/windows/g_pair[3].sr1[39]_i_41/O
+                         net (fo=1, routed)           0.374     8.526    u_core/windows/g_pair[3].sr1[39]_i_41_n_0
+    SLICE_X58Y90         LUT5 (Prop_lut5_I0_O)        0.264     8.790 r  u_core/windows/g_pair[3].sr1[39]_i_13/O
+                         net (fo=2, routed)           0.819     9.608    u_core/windows/g_pair[3].sr1[39]_i_13_n_0
+    SLICE_X57Y84         LUT3 (Prop_lut3_I0_O)        0.123     9.731 r  u_core/windows/g_pair[3].sr1[37]_i_2/O
+                         net (fo=2, routed)           0.400    10.131    u_core/windows/g_pair[3].sr1[37]_i_2_n_0
+    SLICE_X55Y84         LUT6 (Prop_lut6_I2_O)        0.274    10.405 r  u_core/windows/g_pair[3].sr1[35]_i_1/O
+                         net (fo=1, routed)           0.000    10.405    u_core/windows/g_pair[3].sr1[35]_i_1_n_0
+    SLICE_X55Y84         FDRE                                         r  u_core/windows/g_pair[3].sr1_reg[35]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1136, unset)         1.277    11.277    u_core/windows/clk
+    SLICE_X55Y84         FDRE                                         r  u_core/windows/g_pair[3].sr1_reg[35]/C
+                         clock pessimism              0.012    11.289    
+                         clock uncertainty           -0.035    11.254    
+    SLICE_X55Y84         FDRE (Setup_fdre_C_D)        0.032    11.286    u_core/windows/g_pair[3].sr1_reg[35]
+  -------------------------------------------------------------------
+                         required time                         11.286    
+                         arrival time                         -10.405    
+  -------------------------------------------------------------------
+                         slack                                  0.881    
+
+
+
+

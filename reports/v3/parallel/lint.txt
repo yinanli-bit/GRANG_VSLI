@@ -1,0 +1,33 @@
+COMMAND: wsl -e verilator --lint-only --sv -Wall -Wno-fatal --top-module orbgrand_top -f scripts/v3/parallel.f
+EXIT_CODE: 0
+
+%Warning-PINCONNECTEMPTY: rtl/v3/orbgrand_top.sv:35:32: Instance pin connected by name with empty reference: 'busy'
+   35 |                               .busy(), .done(sort_done), .sorted_ind, .sorted_h(columns));
+      |                                ^~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.047
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:8:20: Parameter is not used: 'FRAC_BITS'
+                                                       : ... note: In instance 'orbgrand_top.u_core'
+    8 |     localparam int FRAC_BITS = 3;
+      |                    ^~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.047
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:10:20: Parameter is not used: 'HW_MAX'
+                                                        : ... note: In instance 'orbgrand_top.u_core'
+   10 |     localparam int HW_MAX = 4;
+      |                    ^~~~~~
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:12:20: Parameter is not used: 'RANK_W'
+                                                        : ... note: In instance 'orbgrand_top.u_core'
+   12 |     localparam int RANK_W = 5;
+      |                    ^~~~~~
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:13:20: Parameter is not used: 'LW_W'
+                                                        : ... note: In instance 'orbgrand_top.u_core'
+   13 |     localparam int LW_W = 5;
+      |                    ^~~~
+%Warning-UNUSEDPARAM: rtl/common/bch_config_pkg.sv:14:20: Parameter is not used: 'HW_W'
+                                                        : ... note: In instance 'orbgrand_top.u_core'
+   14 |     localparam int HW_W = 3;
+      |                    ^~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.047 devel rev v5.046-127-g9180eebdb
+- Verilator: Built from 0.135 MB sources in 8 modules, into 0.834 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 1.259 s (elab=0.234, cvt=0.792, bld=0.000); cpu 0.978 s on 1 threads; allocated 57.699 MB

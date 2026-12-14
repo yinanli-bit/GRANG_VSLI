@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Mon Dec 14 10:22:48 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/G3S1/VLSI/Project-V3/reports/v3/stream/ooc/clk20/utilization_hierarchical.rpt
+| Design       : orbgrand_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance     |         Module         | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| orbgrand_top     |                  (top) |       4605 |       4605 |       0 |    0 | 1137 |      0 |      0 |          0 |
+|   (orbgrand_top) |                  (top) |          2 |          2 |       0 |    0 |  511 |      0 |      0 |          0 |
+|   u_core         |           multi_search |       2845 |       2845 |       0 |    0 |  310 |      0 |      0 |          0 |
+|     (u_core)     |           multi_search |         88 |         88 |       0 |    0 |   90 |      0 |      0 |          0 |
+|     encoder      | abbas_priority_encoder |        102 |        102 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     windows      |       syndrome_windows |       2656 |       2656 |       0 |    0 |  220 |      0 |      0 |          0 |
+|   u_sorter       |        odd_even_sorter |       1688 |       1688 |       0 |    0 |  316 |      0 |      0 |          0 |
+|   u_syndrome     |          syndrome_calc |         75 |         75 |       0 |    0 |    0 |      0 |      0 |          0 |
++------------------+------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,7 @@
+period_ns=6.5
+setup_slack_ns=0.267
+hold_slack_ns=0.116
+setup_start=u_sorter/keys_reg[4][3]/C
+setup_end=u_sorter/keys_reg[6][7]/D
+hold_start=u_sorter/keys_reg[24][1]/C
+hold_end=u_sorter/keys_reg[26][1]/D

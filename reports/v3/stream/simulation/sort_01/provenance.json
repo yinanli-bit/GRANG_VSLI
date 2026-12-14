@@ -1,0 +1,30 @@
+{
+  "base_commit": "2180d015321a4ca1553d378541e195b7a2ae8d44",
+  "design": "stream",
+  "task": "sort",
+  "period_ns": null,
+  "part": "xc7z020clg400-2",
+  "source_sha256": {
+    "scripts/v3/stream.f": "26fa1f85d539ae2348d1a1318f17ff9419d17f200f19ea8d32a094827a1f4900",
+    "scripts/v3/run.py": "2add1e600020e2afeaa48960408bb7b58731c6c7e330136fe53595ae15bf9928",
+    "scripts/run_sim.py": "852ccb59933e53533cf24b7c0ca99c29d26213fe4351684b9c4ab15158eab65b",
+    "tb/v3/vectors/expected.mem": "1356cc9dc7d64e5b18780023a7fc9a21820091ecb02c149d35631296de1b4ebe",
+    "tb/v3/vectors/frames.mem": "8694ce4c8b19122256387c7a681da7c97d74b6b94d3eafa2409b817725fb18d5",
+    "tb/v3/vectors/llrs.mem": "474ed394f4528e5de1aa84230bcfd6726344bc585ebe81a23d6d6f818394f417",
+    "tb/v3/vectors/multi.mem": "efadc2d44bb5c1292e8e47857808a9963aa24662f5936374e52946d68e7ff64f",
+    "tb/v3/vectors/sort.mem": "69459ac8df7e3b1d07dec703f2a48a0747d47f82e6ddb212284a7027c982a271",
+    "tb/v3/vectors/counts.svh": "b0d431585dcb0bc35f98f13a941fc7043e854b5ace059981613b58b92e718e6b",
+    "rtl/common/bch_config_pkg.sv": "a73c9e05abd7163767c615eb5499243469865381ca71bfe6e30c728da523a97f",
+    "rtl/common/hard_decision.sv": "c13d7fbbafee588fe1142557019012aa628bd9ddc7cddfe61ab016000e72dcb2",
+    "rtl/common/syndrome_calc.sv": "c4217a66252c35ebb0c1b6fbd1e8c3c0b213959520a69a906207a81b6375c4d7",
+    "rtl/common/word_generator.sv": "8d966b2b6ea4771d5b4c11d99842fa15ccdc86777dfd304e4d5cd9a5537feadb",
+    "rtl/v3/odd_even_sorter.sv": "556bc73142370cb1efed9a1a7d5351d3fd29353135778b34bcf6fb1176fac7ef",
+    "rtl/abbas/abbas_config_pkg.sv": "92f0aaf49c0c2b2637703a2d8f4f352c8f29247bcbd1859ad0381bb94254a3f8",
+    "rtl/abbas/syndrome_windows.sv": "b1dc9b77238929e2ed461246381c9e5e4900c95099b2cd19e0bdd5aff61a5596",
+    "rtl/abbas/xor_bus_array.sv": "d592c01c21fbe8780309897f9048d6ac63b9d5b224ee976a66521d5363b0076c",
+    "rtl/abbas/abbas_priority_encoder.sv": "40669c9b6c62b5b4614c4b27d04411db055d9c0e35ace0907b16c49a7a0d92cd",
+    "rtl/v3/stream/multi_search.sv": "46aa76f2ee6887c528d3ce34e485067a9468e78de71df57498ef3ac69bcf2b6d",
+    "rtl/v3/orbgrand_top.sv": "dde836bb2a8066b38e15163e0b367a01758dd3ac623ba2f20dbed3fc9022a40b",
+    "tb/v3/tb_sort.sv": "1f59312e1218cad32d4ca38d1e83b86c161f7af6abbb36ef173c7ec1861f040c"
+  }
+}

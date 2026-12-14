@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=11.751
+hold_slack_ns=0.048
+setup_start=u_decoder/FSM_sequential_state_reg[2]/C
+setup_end=u_decoder/u_core/g_group[12].g_lane[7].hits_reg[199]/CE
+hold_start=dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/shift_reg_in_reg[1]/C
+hold_end=dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_4_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_0_5/RAMA/I

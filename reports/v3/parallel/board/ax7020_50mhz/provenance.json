@@ -1,0 +1,30 @@
+{
+  "base_commit": "2180d015321a4ca1553d378541e195b7a2ae8d44",
+  "design": "parallel",
+  "task": "board",
+  "period_ns": 20.0,
+  "part": "xc7z020clg400-2",
+  "source_sha256": {
+    "scripts/v3/parallel.f": "2f0da1c1610fb2940ce61eb8b6477f9ef2e88d518610a180cee722d4b21c852c",
+    "scripts/v3/run.py": "2add1e600020e2afeaa48960408bb7b58731c6c7e330136fe53595ae15bf9928",
+    "scripts/run_sim.py": "852ccb59933e53533cf24b7c0ca99c29d26213fe4351684b9c4ab15158eab65b",
+    "board/rtl.f": "05fd53093707f251c2f5e41a7cd1e67aea7b62298d5607a0ba3f9ebeafe05578",
+    "tb/v3/vectors/frames.mem": "8694ce4c8b19122256387c7a681da7c97d74b6b94d3eafa2409b817725fb18d5",
+    "tb/v2/tb_board_v2.sv": "097d02e800ffb635032aa04dc0b0f8e62f4aa9362c7bbe2d49567e4056e037d1",
+    "scripts/v3/board_build.tcl": "4b33ee7c221adddd21c62ae3e82830f5f6c4882aae2fea4933277f7145bca267",
+    "scripts/implementation_reports.tcl": "cd461cd2609993c63f7202993e2944b977b4b20391ab9da2f69e11cb8f4ab68d",
+    "board/ax7020.xdc": "176db44b1a04babfd99cb95b00cf48f227e547ea04959ac54e71233a6f6e3b78",
+    "tb/v3/vectors/manifest.json": "b712e7d754cfb7212349978867255b3a1b406d35125cebd514ad1a11a1a4c7ac",
+    "rtl/common/bch_config_pkg.sv": "a73c9e05abd7163767c615eb5499243469865381ca71bfe6e30c728da523a97f",
+    "rtl/common/hard_decision.sv": "c13d7fbbafee588fe1142557019012aa628bd9ddc7cddfe61ab016000e72dcb2",
+    "rtl/common/syndrome_calc.sv": "c4217a66252c35ebb0c1b6fbd1e8c3c0b213959520a69a906207a81b6375c4d7",
+    "rtl/common/word_generator.sv": "8d966b2b6ea4771d5b4c11d99842fa15ccdc86777dfd304e4d5cd9a5537feadb",
+    "rtl/v3/odd_even_sorter.sv": "556bc73142370cb1efed9a1a7d5351d3fd29353135778b34bcf6fb1176fac7ef",
+    "rtl/v3/parallel/multi_search.sv": "b0eff9c306446808b56544ad5ac45dd43946d76e901abfee8c0ed682519b3daf",
+    "rtl/v3/orbgrand_top.sv": "dde836bb2a8066b38e15163e0b367a01758dd3ac623ba2f20dbed3fc9022a40b",
+    "board/board_config_pkg.sv": "ffcf7b2160d5f6985e2cf8bb6ddb8679f5732398e864dfb2c5b9ae80ed866012",
+    "board/vector_rom.sv": "3f7eedb4347f54119a49967e6e3d138473d0fb4d86fe302ab5974e6a6a8c90bd",
+    "board/orbgrand_bist.sv": "5dad9cbf7e2cdebfd4dbe24bbf0d3680a8100af9fadefcb351f431f0db97b59d",
+    "board/ax7020_top.sv": "9a84ac17be5892554d74ddabda89333e8e70caf405fd81d152c19f0002e27ee3"
+  }
+}

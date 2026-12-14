@@ -1,0 +1,24 @@
+COMMAND: C:\Users\11568\AppData\Local\Programs\Python\Python311\python.exe -m model.v3_vectors
+EXIT_CODE: 0
+
+{
+  "policy": "ABBAS_SCHEDULE",
+  "frame_count": 299,
+  "seed": 13227,
+  "sort_count": 1355,
+  "multi_count": 1486,
+  "multi_outcomes": {
+    "miss": 799,
+    "hit": 644,
+    "multi_hit": 43
+  },
+  "forced_first_hits": 331,
+  "expected_decode_failures": 134,
+  "sha256": {
+    "expected.mem": "1356cc9dc7d64e5b18780023a7fc9a21820091ecb02c149d35631296de1b4ebe",
+    "frames.mem": "8694ce4c8b19122256387c7a681da7c97d74b6b94d3eafa2409b817725fb18d5",
+    "llrs.mem": "474ed394f4528e5de1aa84230bcfd6726344bc585ebe81a23d6d6f818394f417",
+    "multi.mem": "efadc2d44bb5c1292e8e47857808a9963aa24662f5936374e52946d68e7ff64f",
+    "sort.mem": "69459ac8df7e3b1d07dec703f2a48a0747d47f82e6ddb212284a7027c982a271"
+  }
+}
