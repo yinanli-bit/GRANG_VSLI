@@ -1,0 +1,34 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Tue Dec 15 18:04:45 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/G3S1/VLSI/Project/reports/general/l4/ooc/clk10/utilization_hierarchical.rpt
+| Design       : general_decoder
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------+------------------+------------+------------+---------+------+------+--------+--------+------------+
+|       Instance      |      Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------+------------------+------------+------------+---------+------+------+--------+--------+------------+
+| general_decoder     |            (top) |       6339 |       6323 |      16 |    0 | 3357 |      0 |      0 |          0 |
+|   (general_decoder) |            (top) |        406 |        390 |      16 |    0 | 1649 |      0 |      0 |          0 |
+|   core              | landslide_search |       4239 |       4239 |       0 |    0 | 1551 |      0 |      0 |          0 |
+|     (core)          | landslide_search |       3912 |       3912 |       0 |    0 | 1472 |      0 |      0 |          0 |
+|     gen_rows        |        landslide |        328 |        328 |       0 |    0 |   79 |      0 |      0 |          0 |
+|   sorter            |    rank_selector |       1698 |       1698 |       0 |    0 |  157 |      0 |      0 |          0 |
++---------------------+------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

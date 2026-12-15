@@ -7,7 +7,7 @@ module tb_top;
     logic [6:0] cfg_n;
     logic [4:0] cfg_r;
     logic [5:0] cfg_lw;
-    logic [2:0] cfg_hw;
+    logic [3:0] cfg_hw;
     logic [15:0] h_column;
     logic [319:0] llr_in;
     wire cfg_ready,h_ready,ready,busy,cfg_error,done,decode_fail;
@@ -15,13 +15,16 @@ module tb_top;
     logic [386:0] rom [0:WORDS-1];
     logic [463:0] meta [0:FRAMES-1];
     logic [63:0] rank_mask;
+    // Mask delayed in simulation only to align with registered hit bits.
+    logic [general_pkg::BAND*P-1:0] enabled;
+    always @(posedge clk) enabled<=dut.core.mask;
     integer frame=0, profile=-1, stats, cycles, checks, query, batches, selected_count;
     integer failed=0, total=0, worst=0, stalls, abort_frame;
     general_decoder #(.LANES(P)) dut (.*);
 
     task automatic header(input integer pc);
         if (!cfg_ready) $fatal(1,"header not ready");
-        {cfg_hw,cfg_lw,cfg_r,cfg_n}=rom[pc][20:0];
+        {cfg_hw,cfg_lw,cfg_r,cfg_n}=rom[pc][21:0];
         cfg_valid=1; start=1;
         @(negedge clk); cfg_valid=0; start=0;
         if (!busy || ready || !h_ready || cfg_error) $fatal(1,"header rejected");
@@ -55,10 +58,10 @@ module tb_top;
                     $fatal(1,"sort frame=%0d rank=%0d",frame,selected_count+1);
                 selected_count++;
             end
-            if (dut.core.rows.running && !dut.core.issue) stalls++;
-            if (dut.core.check) begin
+            if (dut.core.running && !dut.core.sorted) stalls++;
+            if (dut.core.check && |enabled) begin
                 batches++;
-                checks+=$countones(dut.core.enabled);
+                checks+=$countones(enabled);
             end
             cycles++;
             @(negedge clk);
@@ -70,9 +73,8 @@ module tb_top;
         if (checks<query || (decode_fail && checks!=query)) $fatal(1,"checks frame %0d",frame);
         if (!decode_fail && query>cfg_n+1) begin
             rank_mask=0;
-            rank_mask[dut.r1-1]=1; rank_mask[dut.r2-1]=1;
-            if (dut.r3) rank_mask[dut.r3-1]=1;
-            if (dut.r4) rank_mask[dut.r4-1]=1;
+            for (int r=1; r<=general_pkg::HW; r++)
+                if (dut.winner[r]) rank_mask[dut.winner[r]-1]=1;
             if (rank_mask!==meta[frame][79:16]) $fatal(1,"wrong priority");
         end
         if (query==1 && cycles!=1) $fatal(1,"zero path");
@@ -110,6 +112,10 @@ module tb_top;
         cfg_valid=1; cfg_n=65;
         @(negedge clk); cfg_valid=0;
         if (!cfg_error || !dut.configured) $fatal(1,"invalid header");
+        @(negedge clk);
+        cfg_n=31; cfg_valid=1; cfg_hw=9;
+        @(negedge clk); cfg_valid=0;
+        #1; if (!cfg_error || !ready) $fatal(1,"HW=9 accepted");
         @(negedge clk);
         header(0); column(1);
         rst=1; @(negedge clk); rst=0; #1;

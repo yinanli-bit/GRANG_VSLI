@@ -8,7 +8,7 @@ module tb_priority;
     logic [6:0] cfg_n;
     logic [4:0] cfg_r;
     logic [5:0] cfg_lw;
-    logic [2:0] cfg_hw=2;
+    logic [3:0] cfg_hw=2;
     logic [15:0] h_column;
     logic [319:0] llr_in;
     wire cfg_ready,h_ready,ready,busy,cfg_error,done,decode_fail;
@@ -45,7 +45,7 @@ module tb_priority;
         end
         if (done!==1 || decode_fail!==0 || codeword_out!==(zero_h ? 64'd9 : 64'd0))
             $fatal(1,"priority N=%0d word=%h",n,codeword_out);
-        if (!zero_h && {dut.r1,dut.r2}!=={6'(n),6'd1}) $fatal(1,"wrong rank");
+        if (!zero_h && {dut.winner[1],dut.winner[2]}!=={6'(n),6'd1}) $fatal(1,"wrong rank");
     endtask
 
     initial begin

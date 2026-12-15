@@ -9,10 +9,10 @@ from run import ROOT, VECTORS, run, sha, vivado_bin
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("design", choices=["g4", "g19"])
+    parser.add_argument("design", choices=["l4", "l8"])
     parser.add_argument("experiment")
     parser.add_argument("name")
-    parser.add_argument("--rtl", default="top_02")
+    parser.add_argument("--rtl", default="final_top")
     args = parser.parse_args()
     for label in (args.experiment, args.name, args.rtl):
         if Path(label).name != label or label in ("", ".."):

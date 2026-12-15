@@ -1,0 +1,10 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xvlog.bat netlist.v C:\Xilinx\2025.1\Vivado\data\verilog\src\glbl.v
+EXIT_CODE: 0
+
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/G3S1/VLSI/Project/build/general/l4/simulation/netlist/netlist.v" into library work
+INFO: [VRFC 10-311] analyzing module general_decoder
+INFO: [VRFC 10-311] analyzing module landslide
+INFO: [VRFC 10-311] analyzing module landslide_search
+INFO: [VRFC 10-311] analyzing module rank_selector
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Xilinx/2025.1/data/verilog/src/glbl.v" into library work

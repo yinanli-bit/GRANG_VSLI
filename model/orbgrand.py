@@ -36,7 +36,10 @@ def candidates(n: int = 31, lw_max: int = LW_MAX, hw_max: int = HW_MAX,
         raise ValueError(f"unknown search policy: {policy}")
     patterns = []
     for weight in range(1, min(n, hw_max) + 1):
-        for ranks in combinations(range(1, n + 1), weight):
+        # The other w-1 distinct positive ranks cost at least w(w-1)/2.
+        # Keep the independent combinations oracle practical for w=5..8.
+        largest = min(n, lw_max - weight * (weight - 1) // 2)
+        for ranks in combinations(range(1, largest + 1), weight):
             if sum(ranks) <= lw_max:
                 patterns.append(tuple(reversed(ranks)))
     patterns.sort(key=lambda ranks: (sum(ranks), len(ranks), *reversed(ranks[1:])))

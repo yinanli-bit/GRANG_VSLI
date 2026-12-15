@@ -15,8 +15,11 @@ lappend sources [file join $root board general ax7020_general.sv]
 set_property include_dirs [list $root] [get_filesets sources_1]
 set_property generic "LANES=[string range $stage 1 end]" [get_filesets sources_1]
 add_files -norecurse $sources
-add_files -norecurse [file join $root tb general vectors program.mem]
-file copy [file join $root tb general vectors program.mem] [file join $build program.mem]
+foreach mem {control.mem payload.mem} {
+    set src [file join $root tb general vectors $mem]
+    file copy $src [file join $build $mem]
+    add_files -norecurse [file join $build $mem]
+}
 file copy [file join $root board ax7020.xdc] [file join $build ax7020.xdc]
 add_files -fileset constrs_1 [file join $build ax7020.xdc]
 set_property top ax7020_general [get_filesets sources_1]

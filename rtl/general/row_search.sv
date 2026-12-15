@@ -38,8 +38,7 @@ module row_search #(parameter int LANES=4) (
         wire [6:0] j = 7'(j0)+7'(d);
         // high > j0+2d also excludes lanes with high-d <= 0.
         assign legal[d] = (j>7'(b)) && (7'(high)>j+7'(d)) && (7'(high)<=n+7'(d));
-        assign hits[d] = enabled[d] &&
-            (common_sc == (low_window[d*R +: R] ^ high_window[d*R +: R]));
+        assign hits[d] = enabled[d] && (common_sc == (low_window[d*R +: R] ^ high_window[d*R +: R]));
     end
     // First set lane in increasing lambda2. Priority only after registering hits.
     always_comb begin

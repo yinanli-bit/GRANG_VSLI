@@ -1,0 +1,14 @@
+{
+  "frames": 877,
+  "matches_rtl": true,
+  "mode": "routed funcsim, no SDF",
+  "sha256": {
+    "build/general/l4/ooc/final10/routed.dcp": "e8cb362f6e7f99fcbdb90487040d484d431905de63b6411ce3ae968ea171b672",
+    "reports/general/l4/simulation/final_top/frames.csv": "19515131e24992bce89050ac54d9f47139f33efce4555e9b3d14be83d41b2281",
+    "tb/general/tb_netlist.sv": "f4d9d715363cc00d85628089e6856c24a9c9f13c400d7a57d1edf0cca712a6d1",
+    "scripts/general/netlist.py": "b060b88f3970b339da1c5b66c164b3fd3161e2d08c5d7544eb964529e657fc78",
+    "tb/general/vectors/program.mem": "aecab65d9ddf278fee66b4159a1d5c6c8f6177e70c1524e744f6f61212466f1f",
+    "tb/general/vectors/counts.svh": "21bf938ace9a179e3213e593d9f10b76b328dded943da59d185c9fa24de48063",
+    "reports/general/l4/simulation/netlist/netlist_cycles.csv": "981cae9bad0e2ec466706401c937b9cfbcb38a92b4fd7c966648f88d9c8da28d"
+  }
+}

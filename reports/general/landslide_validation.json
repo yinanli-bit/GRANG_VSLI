@@ -1,0 +1,56 @@
+{
+  "branch": "dev/v3-general",
+  "base_commit": "6cc12b4b3f658aaf6ccf81287357641938d16ee1",
+  "original_805_commands_and_metadata_match": true,
+  "golden_regeneration_matches": true,
+  "python_tests": 26,
+  "lint": "No errors, warnings retained",
+  "sweeps_per_design": 22,
+  "tuples_per_design": 51496,
+  "rtl_frames_per_design": 877,
+  "routed_funcsim_100mhz_frames_per_design": 877,
+  "board": "split_50mhz",
+  "board_simulation_only": {
+    "configs": 31,
+    "frames": 877,
+    "passed": 877,
+    "failed": 0,
+    "decode_failures": 359,
+    "timed_out": false,
+    "config_fault": false,
+    "last_cycles": 27,
+    "max_cycles": 730,
+    "total_cycles": 67347,
+    "header_to_halt": 72432
+  },
+  "ltx_probes": {
+    "debug_control": 16,
+    "debug_counts": 45,
+    "debug_cycles": 80,
+    "debug_actual": 65,
+    "debug_expected": 65
+  },
+  "design": "l8",
+  "period_ns": 20,
+  "programmed": false,
+  "hardware_verified": false,
+  "artifact_sha256": {
+    "general.bit": "ce360b5cc5eda99591a2660593c0d074ee1e27e06d0572abe3126cac6ef0eca5",
+    "general.ltx": "3dd0038cb4ad1651d64fca88f00905781a70f3b036c28b0ef4e7e2b35bb40b31",
+    "routed.dcp": "3cc5b1149d0b0def313c4e6831b080cedce3fbd3248e346e17ea9ddc38639b9b"
+  },
+  "input_sha256": {
+    "tb/general/vectors/control.mem": "acb5c9d06e93ef7e7904bd40e48916dbdf2cb72d3b3fd912f9f4e638b766fbbf",
+    "tb/general/vectors/counts.svh": "21bf938ace9a179e3213e593d9f10b76b328dded943da59d185c9fa24de48063",
+    "tb/general/vectors/meta.mem": "d27f066e862dccf7773d1565f49a3a6bf8abb8d89fa09b23ba7fdf5fc1890087",
+    "tb/general/vectors/payload.mem": "ac4a502a4a575c2d4c9c4ade5e51e57d98f03ab807d9ec8c28e95208b16978fe",
+    "tb/general/vectors/profiles.json": "e2e20ec65752a36a7bd0aa73b96360b5cf1c428577046918b4b44393f6a631d5",
+    "tb/general/vectors/program.mem": "aecab65d9ddf278fee66b4159a1d5c6c8f6177e70c1524e744f6f61212466f1f",
+    "tb/general/vectors/sweeps.mem": "61f60bafc8c70d5d4a0eccd0588c84e04ed43eaf80e703d14b6e0a56d2b3c692",
+    "tb/general/vectors/tuples.mem": "b377a9399d0def96d7b96da22c4b8e0f1de84c2903b819b9060b211716b764a7",
+    "model/general_vectors.py": "0dd504cf8f17cbbe3ea8182565adbd0788e0fe29265d4a9df0096c4dfdeb110e",
+    "model/orbgrand.py": "b2fb98023a0734447b2478c7043892e841ba7337aaf28a86c004f362f5b67534",
+    "model/test_general.py": "fa948762f0321f90fae1256bb36b3787bd0215c1766da0c6f3303b65f6b2802b",
+    "scripts/general/summarize.py": "a8f594c85727051d596e77a7de95ec8fe8f7459c782570726f7e5a359d52f443"
+  }
+}

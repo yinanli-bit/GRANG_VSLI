@@ -1,0 +1,7 @@
+period_ns=10.0
+setup_slack_ns=-0.235
+hold_slack_ns=0.105
+setup_start=sc_reg[0]/C
+setup_end=core/cols_reg[20][8]/R
+hold_start=core/rd_reg[pref][7][3]/C
+hold_end=core/tag_reg[pref][7][3]/D

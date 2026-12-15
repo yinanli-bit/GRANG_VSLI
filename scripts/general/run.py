@@ -19,8 +19,8 @@ def sha(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("design", choices=["g4", "g19"])
-    ap.add_argument("task", choices=["ooc", "board", "rows", "top", "bist"])
+    ap.add_argument("design", choices=["l4", "l8"])
+    ap.add_argument("task", choices=["ooc", "board", "rows", "priority", "top", "bist"])
     ap.add_argument("name")
     ap.add_argument("--period", type=float)
     args = ap.parse_args()
@@ -54,7 +54,7 @@ def main():
     build.mkdir(parents=True)
     report.mkdir(parents=True)
     provenance = dict(design=design, task=task, period_ns=period, part="xc7z020clg400-2",
-                      base_commit="fe023f6f8642392a45acb01468e8dabbc52c3af2",
+                      base_commit="6cc12b4b3f658aaf6ccf81287357641938d16ee1",
                       source_sha256={p.relative_to(ROOT).as_posix():sha(p) for p in files+sources})
     (report/"provenance.json").write_text(json.dumps(provenance,indent=2)+"\n")
 

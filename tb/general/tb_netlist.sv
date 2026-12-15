@@ -7,7 +7,7 @@ module tb_netlist;
     logic [6:0] cfg_n;
     logic [4:0] cfg_r;
     logic [5:0] cfg_lw;
-    logic [2:0] cfg_hw;
+    logic [3:0] cfg_hw;
     logic [15:0] h_column;
     logic [319:0] llr_in;
     wire cfg_ready,h_ready,ready,busy,cfg_error,done,decode_fail;
@@ -27,7 +27,7 @@ module tb_netlist;
             case (rom[pc][386:385])
                 0: begin
                     if (cfg_ready!==1) $fatal(1,"header");
-                    {cfg_hw,cfg_lw,cfg_r,cfg_n}=rom[pc][20:0];
+                    {cfg_hw,cfg_lw,cfg_r,cfg_n}=rom[pc][21:0];
                     cfg_valid=1;
                     @(negedge clk); cfg_valid=0;
                     if (cfg_error!==0) $fatal(1,"configuration");

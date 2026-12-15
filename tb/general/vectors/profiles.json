@@ -253,14 +253,134 @@
       "frames": 8,
       "fail": 0,
       "candidates": 363
+    },
+    {
+      "name": "hw5",
+      "n": 64,
+      "r": 16,
+      "k": 48,
+      "lw": 40,
+      "hw": 5,
+      "first": 805,
+      "frames": 3,
+      "fail": 1,
+      "candidates": 7232
+    },
+    {
+      "name": "hw6",
+      "n": 64,
+      "r": 16,
+      "k": 48,
+      "lw": 40,
+      "hw": 6,
+      "first": 808,
+      "frames": 3,
+      "fail": 1,
+      "candidates": 8463
+    },
+    {
+      "name": "hw7",
+      "n": 64,
+      "r": 16,
+      "k": 48,
+      "lw": 40,
+      "hw": 7,
+      "first": 811,
+      "frames": 3,
+      "fail": 1,
+      "candidates": 8709
+    },
+    {
+      "name": "hw8",
+      "n": 64,
+      "r": 16,
+      "k": 48,
+      "lw": 40,
+      "hw": 8,
+      "first": 814,
+      "frames": 3,
+      "fail": 1,
+      "candidates": 8721
+    },
+    {
+      "name": "crc64_all",
+      "n": 64,
+      "r": 16,
+      "k": 48,
+      "lw": 40,
+      "hw": 8,
+      "first": 817,
+      "frames": 32,
+      "fail": 26,
+      "candidates": 8721
+    },
+    {
+      "name": "below8",
+      "n": 64,
+      "r": 16,
+      "k": 48,
+      "lw": 35,
+      "hw": 8,
+      "first": 849,
+      "frames": 1,
+      "fail": 1,
+      "candidates": 4339
+    },
+    {
+      "name": "at8",
+      "n": 64,
+      "r": 16,
+      "k": 48,
+      "lw": 36,
+      "hw": 8,
+      "first": 850,
+      "frames": 1,
+      "fail": 0,
+      "candidates": 5006
+    },
+    {
+      "name": "short8",
+      "n": 9,
+      "r": 4,
+      "k": 5,
+      "lw": 40,
+      "hw": 8,
+      "first": 851,
+      "frames": 24,
+      "fail": 0,
+      "candidates": 505
+    },
+    {
+      "name": "band_priority",
+      "n": 8,
+      "r": 5,
+      "k": 3,
+      "lw": 10,
+      "hw": 4,
+      "first": 875,
+      "frames": 1,
+      "fail": 0,
+      "candidates": 40
+    },
+    {
+      "name": "late_priority",
+      "n": 8,
+      "r": 5,
+      "k": 3,
+      "lw": 10,
+      "hw": 4,
+      "first": 876,
+      "frames": 1,
+      "fail": 0,
+      "candidates": 40
     }
   ],
   "counts": {
-    "WORDS": 1550,
-    "FRAMES": 805,
-    "CONFIGS": 21,
-    "FAILURES": 328,
-    "SWEEPS": 11,
-    "TUPLES": 17576
+    "WORDS": 2105,
+    "FRAMES": 877,
+    "CONFIGS": 31,
+    "FAILURES": 359,
+    "SWEEPS": 22,
+    "TUPLES": 51496
   }
 }

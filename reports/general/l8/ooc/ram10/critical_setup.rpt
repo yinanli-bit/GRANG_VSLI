@@ -1,0 +1,755 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Tue Dec 15 18:16:43 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -sort_by slack -file D:/G3S1/VLSI/Project/reports/general/l8/ooc/ram10/critical_setup.rpt
+| Design       : general_decoder
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.189ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/upper_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.745ns  (logic 2.469ns (25.336%)  route 7.276ns (74.664%))
+  Logic Levels:           12  (CARRY4=3 LUT2=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.427ns = ( 11.427 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.470    10.480    core/gen_rows/next_span[0]
+    SLICE_X56Y120        LUT5 (Prop_lut5_I4_O)        0.105    10.585 r  core/gen_rows/upper[0]_i_1/O
+                         net (fo=2, routed)           0.550    11.135    core/gen_rows/next_upper[0]
+    SLICE_X55Y120        FDRE                                         r  core/gen_rows/upper_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.427    11.427    core/gen_rows/clk
+    SLICE_X55Y120        FDRE                                         r  core/gen_rows/upper_reg[0]/C
+                         clock pessimism              0.012    11.439    
+                         clock uncertainty           -0.035    11.404    
+    SLICE_X55Y120        FDRE (Setup_fdre_C_D)       -0.080    11.324    core/gen_rows/upper_reg[0]
+  -------------------------------------------------------------------
+                         required time                         11.324    
+                         arrival time                         -11.135    
+  -------------------------------------------------------------------
+                         slack                                  0.189    
+
+Slack (MET) :             0.249ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/spare_reg[3][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.799ns  (logic 2.679ns (27.341%)  route 7.120ns (72.659%))
+  Logic Levels:           14  (CARRY4=3 LUT2=1 LUT5=2 LUT6=8)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.429ns = ( 11.429 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.264    10.275    core/gen_rows/next_span[0]
+    SLICE_X55Y118        LUT6 (Prop_lut6_I5_O)        0.105    10.380 r  core/gen_rows/spare[3][5]_i_7/O
+                         net (fo=2, routed)           0.251    10.631    core/gen_rows/spare[3][5]_i_7_n_0
+    SLICE_X54Y120        LUT6 (Prop_lut6_I1_O)        0.105    10.736 r  core/gen_rows/spare[3][4]_i_2/O
+                         net (fo=1, routed)           0.348    11.084    core/gen_rows/spare[3][4]_i_2_n_0
+    SLICE_X56Y120        LUT6 (Prop_lut6_I2_O)        0.105    11.189 r  core/gen_rows/spare[3][4]_i_1/O
+                         net (fo=1, routed)           0.000    11.189    core/gen_rows/spare[3][4]_i_1_n_0
+    SLICE_X56Y120        FDRE                                         r  core/gen_rows/spare_reg[3][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.429    11.429    core/gen_rows/clk
+    SLICE_X56Y120        FDRE                                         r  core/gen_rows/spare_reg[3][4]/C
+                         clock pessimism              0.012    11.441    
+                         clock uncertainty           -0.035    11.406    
+    SLICE_X56Y120        FDRE (Setup_fdre_C_D)        0.032    11.438    core/gen_rows/spare_reg[3][4]
+  -------------------------------------------------------------------
+                         required time                         11.438    
+                         arrival time                         -11.189    
+  -------------------------------------------------------------------
+                         slack                                  0.249    
+
+Slack (MET) :             0.354ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/spare_reg[3][2]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.688ns  (logic 2.574ns (26.569%)  route 7.114ns (73.431%))
+  Logic Levels:           13  (CARRY4=3 LUT2=1 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.047ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.425ns = ( 11.425 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.491    10.502    core/gen_rows/next_span[0]
+    SLICE_X54Y121        LUT6 (Prop_lut6_I3_O)        0.105    10.607 r  core/gen_rows/spare[3][2]_i_2/O
+                         net (fo=1, routed)           0.366    10.973    core/gen_rows/spare[3][2]_i_2_n_0
+    SLICE_X55Y121        LUT6 (Prop_lut6_I2_O)        0.105    11.078 r  core/gen_rows/spare[3][2]_i_1/O
+                         net (fo=1, routed)           0.000    11.078    core/gen_rows/spare[3][2]_i_1_n_0
+    SLICE_X55Y121        FDRE                                         r  core/gen_rows/spare_reg[3][2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.425    11.425    core/gen_rows/clk
+    SLICE_X55Y121        FDRE                                         r  core/gen_rows/spare_reg[3][2]/C
+                         clock pessimism              0.012    11.437    
+                         clock uncertainty           -0.035    11.402    
+    SLICE_X55Y121        FDRE (Setup_fdre_C_D)        0.030    11.432    core/gen_rows/spare_reg[3][2]
+  -------------------------------------------------------------------
+                         required time                         11.432    
+                         arrival time                         -11.078    
+  -------------------------------------------------------------------
+                         slack                                  0.354    
+
+Slack (MET) :             0.370ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/spare_reg[3][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.674ns  (logic 2.679ns (27.692%)  route 6.995ns (72.308%))
+  Logic Levels:           14  (CARRY4=3 LUT2=1 LUT4=1 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.047ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.425ns = ( 11.425 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.264    10.275    core/gen_rows/next_span[0]
+    SLICE_X55Y118        LUT6 (Prop_lut6_I5_O)        0.105    10.380 r  core/gen_rows/spare[3][5]_i_7/O
+                         net (fo=2, routed)           0.251    10.631    core/gen_rows/spare[3][5]_i_7_n_0
+    SLICE_X54Y120        LUT6 (Prop_lut6_I3_O)        0.105    10.736 r  core/gen_rows/spare[3][5]_i_3/O
+                         net (fo=1, routed)           0.223    10.959    core/gen_rows/spare[3][5]_i_3_n_0
+    SLICE_X55Y121        LUT4 (Prop_lut4_I2_O)        0.105    11.064 r  core/gen_rows/spare[3][5]_i_2/O
+                         net (fo=1, routed)           0.000    11.064    core/gen_rows/spare[3][5]_i_2_n_0
+    SLICE_X55Y121        FDRE                                         r  core/gen_rows/spare_reg[3][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.425    11.425    core/gen_rows/clk
+    SLICE_X55Y121        FDRE                                         r  core/gen_rows/spare_reg[3][5]/C
+                         clock pessimism              0.012    11.437    
+                         clock uncertainty           -0.035    11.402    
+    SLICE_X55Y121        FDRE (Setup_fdre_C_D)        0.033    11.435    core/gen_rows/spare_reg[3][5]
+  -------------------------------------------------------------------
+                         required time                         11.435    
+                         arrival time                         -11.064    
+  -------------------------------------------------------------------
+                         slack                                  0.370    
+
+Slack (MET) :             0.456ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/upper_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.628ns  (logic 2.574ns (26.734%)  route 7.054ns (73.266%))
+  Logic Levels:           13  (CARRY4=3 LUT2=1 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.047ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.425ns = ( 11.425 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.397    10.407    core/gen_rows/next_span[0]
+    SLICE_X54Y121        LUT6 (Prop_lut6_I5_O)        0.105    10.512 r  core/gen_rows/upper[5]_i_5/O
+                         net (fo=3, routed)           0.401    10.913    core/gen_rows/upper[5]_i_5_n_0
+    SLICE_X54Y121        LUT6 (Prop_lut6_I0_O)        0.105    11.018 r  core/gen_rows/upper[4]_i_1/O
+                         net (fo=1, routed)           0.000    11.018    core/gen_rows/next_upper[4]
+    SLICE_X54Y121        FDRE                                         r  core/gen_rows/upper_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.425    11.425    core/gen_rows/clk
+    SLICE_X54Y121        FDRE                                         r  core/gen_rows/upper_reg[4]/C
+                         clock pessimism              0.012    11.437    
+                         clock uncertainty           -0.035    11.402    
+    SLICE_X54Y121        FDRE (Setup_fdre_C_D)        0.072    11.474    core/gen_rows/upper_reg[4]
+  -------------------------------------------------------------------
+                         required time                         11.474    
+                         arrival time                         -11.018    
+  -------------------------------------------------------------------
+                         slack                                  0.456    
+
+Slack (MET) :             0.464ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/upper_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.624ns  (logic 2.574ns (26.745%)  route 7.050ns (73.255%))
+  Logic Levels:           13  (CARRY4=3 LUT2=1 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.047ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.425ns = ( 11.425 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.397    10.407    core/gen_rows/next_span[0]
+    SLICE_X54Y121        LUT6 (Prop_lut6_I5_O)        0.105    10.512 r  core/gen_rows/upper[5]_i_5/O
+                         net (fo=3, routed)           0.397    10.909    core/gen_rows/upper[5]_i_5_n_0
+    SLICE_X54Y121        LUT6 (Prop_lut6_I0_O)        0.105    11.014 r  core/gen_rows/upper[5]_i_2/O
+                         net (fo=1, routed)           0.000    11.014    core/gen_rows/next_upper[5]
+    SLICE_X54Y121        FDRE                                         r  core/gen_rows/upper_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.425    11.425    core/gen_rows/clk
+    SLICE_X54Y121        FDRE                                         r  core/gen_rows/upper_reg[5]/C
+                         clock pessimism              0.012    11.437    
+                         clock uncertainty           -0.035    11.402    
+    SLICE_X54Y121        FDRE (Setup_fdre_C_D)        0.076    11.478    core/gen_rows/upper_reg[5]
+  -------------------------------------------------------------------
+                         required time                         11.478    
+                         arrival time                         -11.014    
+  -------------------------------------------------------------------
+                         slack                                  0.464    
+
+Slack (MET) :             0.492ns  (required time - arrival time)
+  Source:                 sorter/g_local[6].local_min_reg[6][9]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sorter/remaining_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.461ns  (logic 3.650ns (38.580%)  route 5.811ns (61.420%))
+  Logic Levels:           12  (CARRY4=3 LUT3=2 LUT4=2 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.389ns = ( 11.389 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.545ns
+    Clock Pessimism Removal (CPR):    0.112ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.545     1.545    sorter/clk
+    SLICE_X45Y121        FDRE                                         r  sorter/g_local[6].local_min_reg[6][9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X45Y121        FDRE (Prop_fdre_C_Q)         0.348     1.893 r  sorter/g_local[6].local_min_reg[6][9]/Q
+                         net (fo=7, routed)           0.823     2.716    sorter/g[9]
+    SLICE_X37Y121        LUT4 (Prop_lut4_I0_O)        0.242     2.958 r  sorter/position[3]_i_15/O
+                         net (fo=1, routed)           0.000     2.958    sorter/position[3]_i_15_n_0
+    SLICE_X37Y121        CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.475     3.433 r  sorter/position_reg[3]_i_10/CO[2]
+                         net (fo=22, routed)          0.523     3.956    sorter/position_reg[3]_i_10_n_1
+    SLICE_X37Y122        LUT3 (Prop_lut3_I1_O)        0.263     4.219 r  sorter/position[5]_i_28/O
+                         net (fo=5, routed)           0.437     4.656    sorter/position[5]_i_28_n_0
+    SLICE_X35Y122        LUT6 (Prop_lut6_I0_O)        0.274     4.930 r  sorter/position[4]_i_44/O
+                         net (fo=1, routed)           0.375     5.304    sorter/position[4]_i_44_n_0
+    SLICE_X35Y121        CARRY4 (Prop_carry4_DI[0]_CO[2])
+                                                      0.446     5.750 r  sorter/position_reg[4]_i_26/CO[2]
+                         net (fo=11, routed)          0.420     6.170    sorter/position_reg[4]_i_26_n_1
+    SLICE_X32Y121        LUT6 (Prop_lut6_I0_O)        0.261     6.431 r  sorter/position[5]_i_17/O
+                         net (fo=2, routed)           0.666     7.097    sorter/position[5]_i_17_n_0
+    SLICE_X33Y119        LUT4 (Prop_lut4_I1_O)        0.105     7.202 r  sorter/position[5]_i_8/O
+                         net (fo=1, routed)           0.000     7.202    sorter/position[5]_i_8_n_0
+    SLICE_X33Y119        CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.475     7.677 r  sorter/position_reg[5]_i_3/CO[2]
+                         net (fo=18, routed)          0.577     8.254    sorter/smaller9_return1
+    SLICE_X36Y121        LUT6 (Prop_lut6_I1_O)        0.261     8.515 r  sorter/position[1]_i_3/O
+                         net (fo=1, routed)           0.544     9.059    sorter/position[1]_i_3_n_0
+    SLICE_X36Y114        LUT6 (Prop_lut6_I5_O)        0.105     9.164 f  sorter/position[1]_i_1/O
+                         net (fo=11, routed)          0.791     9.956    sorter/minimum87_return[1]
+    SLICE_X40Y112        LUT3 (Prop_lut3_I0_O)        0.127    10.083 r  sorter/remaining[63]_i_3/O
+                         net (fo=8, routed)           0.655    10.738    sorter/remaining[63]_i_3_n_0
+    SLICE_X39Y108        LUT5 (Prop_lut5_I1_O)        0.268    11.006 r  sorter/remaining[7]_i_1/O
+                         net (fo=1, routed)           0.000    11.006    sorter/remaining[7]_i_1_n_0
+    SLICE_X39Y108        FDRE                                         r  sorter/remaining_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.389    11.389    sorter/clk
+    SLICE_X39Y108        FDRE                                         r  sorter/remaining_reg[7]/C
+                         clock pessimism              0.112    11.501    
+                         clock uncertainty           -0.035    11.466    
+    SLICE_X39Y108        FDRE (Setup_fdre_C_D)        0.032    11.498    sorter/remaining_reg[7]
+  -------------------------------------------------------------------
+                         required time                         11.498    
+                         arrival time                         -11.006    
+  -------------------------------------------------------------------
+                         slack                                  0.492    
+
+Slack (MET) :             0.502ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/spare_reg[3][0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.542ns  (logic 2.574ns (26.976%)  route 6.968ns (73.024%))
+  Logic Levels:           13  (CARRY4=3 LUT2=1 LUT3=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.427ns = ( 11.427 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.470    10.480    core/gen_rows/next_span[0]
+    SLICE_X56Y120        LUT5 (Prop_lut5_I4_O)        0.105    10.585 f  core/gen_rows/upper[0]_i_1/O
+                         net (fo=2, routed)           0.242    10.827    core/gen_rows/next_upper[0]
+    SLICE_X56Y121        LUT3 (Prop_lut3_I0_O)        0.105    10.932 r  core/gen_rows/spare[3][0]_i_1/O
+                         net (fo=1, routed)           0.000    10.932    core/gen_rows/spare[3][0]_i_1_n_0
+    SLICE_X56Y121        FDRE                                         r  core/gen_rows/spare_reg[3][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.427    11.427    core/gen_rows/clk
+    SLICE_X56Y121        FDRE                                         r  core/gen_rows/spare_reg[3][0]/C
+                         clock pessimism              0.012    11.439    
+                         clock uncertainty           -0.035    11.404    
+    SLICE_X56Y121        FDRE (Setup_fdre_C_D)        0.030    11.434    core/gen_rows/spare_reg[3][0]
+  -------------------------------------------------------------------
+                         required time                         11.434    
+                         arrival time                         -10.932    
+  -------------------------------------------------------------------
+                         slack                                  0.502    
+
+Slack (MET) :             0.514ns  (required time - arrival time)
+  Source:                 sc_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core/gen_rows/upper_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.572ns  (logic 2.574ns (26.891%)  route 6.998ns (73.109%))
+  Logic Levels:           13  (CARRY4=3 LUT2=1 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.427ns = ( 11.427 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.390ns
+    Clock Pessimism Removal (CPR):    0.012ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.390     1.390    clk
+    SLICE_X42Y99         FDRE                                         r  sc_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.433     1.823 r  sc_reg[4]/Q
+                         net (fo=65, routed)          1.505     3.328    core/gen_rows/remaining_reg[61]_i_4_0[4]
+    SLICE_X35Y85         LUT6 (Prop_lut6_I1_O)        0.105     3.433 r  core/gen_rows/remaining[57]_i_10/O
+                         net (fo=1, routed)           0.000     3.433    core/gen_rows/remaining[57]_i_10_n_0
+    SLICE_X35Y85         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457     3.890 r  core/gen_rows/remaining_reg[57]_i_5/CO[3]
+                         net (fo=1, routed)           0.000     3.890    core/gen_rows/remaining_reg[57]_i_5_n_0
+    SLICE_X35Y86         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.132     4.022 r  core/gen_rows/remaining_reg[57]_i_4/CO[1]
+                         net (fo=2, routed)           1.140     5.162    core/gen_rows/sc_reg[15]_34[0]
+    SLICE_X38Y106        LUT6 (Prop_lut6_I3_O)        0.275     5.437 r  core/gen_rows/left[0]_i_27/O
+                         net (fo=1, routed)           0.464     5.901    core/gen_rows/left[0]_i_27_n_0
+    SLICE_X40Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.006 r  core/gen_rows/left[0]_i_17/O
+                         net (fo=1, routed)           0.475     6.481    core/gen_rows/left[0]_i_17_n_0
+    SLICE_X46Y107        LUT6 (Prop_lut6_I0_O)        0.105     6.586 r  core/gen_rows/left[0]_i_8/O
+                         net (fo=7, routed)           0.661     7.247    sorter/left_reg[0]_0
+    SLICE_X47Y112        LUT5 (Prop_lut5_I4_O)        0.105     7.352 f  sorter/left[0]_i_2/O
+                         net (fo=90, routed)          1.069     8.421    core/gen_rows/upper_reg[1]_0
+    SLICE_X57Y120        LUT6 (Prop_lut6_I4_O)        0.105     8.526 r  core/gen_rows/spare[3][5]_i_4/O
+                         net (fo=2, routed)           0.345     8.871    core/gen_rows/bottom[5]
+    SLICE_X55Y120        LUT2 (Prop_lut2_I1_O)        0.105     8.976 r  core/gen_rows/span[1]_i_8/O
+                         net (fo=1, routed)           0.000     8.976    core/gen_rows/span[1]_i_8_n_0
+    SLICE_X55Y120        CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.187     9.163 r  core/gen_rows/span_reg[1]_i_3/O[1]
+                         net (fo=2, routed)           0.598     9.761    core/gen_rows/span_reg[1]_i_3_n_6
+    SLICE_X54Y119        LUT5 (Prop_lut5_I1_O)        0.250    10.011 r  core/gen_rows/span[0]_i_1/O
+                         net (fo=9, routed)           0.397    10.407    core/gen_rows/next_span[0]
+    SLICE_X54Y121        LUT6 (Prop_lut6_I5_O)        0.105    10.512 r  core/gen_rows/upper[5]_i_5/O
+                         net (fo=3, routed)           0.344    10.857    core/gen_rows/upper[5]_i_5_n_0
+    SLICE_X54Y120        LUT6 (Prop_lut6_I0_O)        0.105    10.962 r  core/gen_rows/upper[3]_i_1/O
+                         net (fo=1, routed)           0.000    10.962    core/gen_rows/next_upper[3]
+    SLICE_X54Y120        FDRE                                         r  core/gen_rows/upper_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.427    11.427    core/gen_rows/clk
+    SLICE_X54Y120        FDRE                                         r  core/gen_rows/upper_reg[3]/C
+                         clock pessimism              0.012    11.439    
+                         clock uncertainty           -0.035    11.404    
+    SLICE_X54Y120        FDRE (Setup_fdre_C_D)        0.072    11.476    core/gen_rows/upper_reg[3]
+  -------------------------------------------------------------------
+                         required time                         11.476    
+                         arrival time                         -10.962    
+  -------------------------------------------------------------------
+                         slack                                  0.514    
+
+Slack (MET) :             0.597ns  (required time - arrival time)
+  Source:                 sorter/g_local[6].local_min_reg[6][9]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sorter/remaining_reg[39]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.350ns  (logic 3.650ns (39.036%)  route 5.700ns (60.964%))
+  Logic Levels:           12  (CARRY4=3 LUT3=2 LUT4=2 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.384ns = ( 11.384 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.545ns
+    Clock Pessimism Removal (CPR):    0.112ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3020, unset)         1.545     1.545    sorter/clk
+    SLICE_X45Y121        FDRE                                         r  sorter/g_local[6].local_min_reg[6][9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X45Y121        FDRE (Prop_fdre_C_Q)         0.348     1.893 r  sorter/g_local[6].local_min_reg[6][9]/Q
+                         net (fo=7, routed)           0.823     2.716    sorter/g[9]
+    SLICE_X37Y121        LUT4 (Prop_lut4_I0_O)        0.242     2.958 r  sorter/position[3]_i_15/O
+                         net (fo=1, routed)           0.000     2.958    sorter/position[3]_i_15_n_0
+    SLICE_X37Y121        CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.475     3.433 r  sorter/position_reg[3]_i_10/CO[2]
+                         net (fo=22, routed)          0.523     3.956    sorter/position_reg[3]_i_10_n_1
+    SLICE_X37Y122        LUT3 (Prop_lut3_I1_O)        0.263     4.219 r  sorter/position[5]_i_28/O
+                         net (fo=5, routed)           0.437     4.656    sorter/position[5]_i_28_n_0
+    SLICE_X35Y122        LUT6 (Prop_lut6_I0_O)        0.274     4.930 r  sorter/position[4]_i_44/O
+                         net (fo=1, routed)           0.375     5.304    sorter/position[4]_i_44_n_0
+    SLICE_X35Y121        CARRY4 (Prop_carry4_DI[0]_CO[2])
+                                                      0.446     5.750 r  sorter/position_reg[4]_i_26/CO[2]
+                         net (fo=11, routed)          0.420     6.170    sorter/position_reg[4]_i_26_n_1
+    SLICE_X32Y121        LUT6 (Prop_lut6_I0_O)        0.261     6.431 r  sorter/position[5]_i_17/O
+                         net (fo=2, routed)           0.666     7.097    sorter/position[5]_i_17_n_0
+    SLICE_X33Y119        LUT4 (Prop_lut4_I1_O)        0.105     7.202 r  sorter/position[5]_i_8/O
+                         net (fo=1, routed)           0.000     7.202    sorter/position[5]_i_8_n_0
+    SLICE_X33Y119        CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.475     7.677 r  sorter/position_reg[5]_i_3/CO[2]
+                         net (fo=18, routed)          0.577     8.254    sorter/smaller9_return1
+    SLICE_X36Y121        LUT6 (Prop_lut6_I1_O)        0.261     8.515 r  sorter/position[1]_i_3/O
+                         net (fo=1, routed)           0.544     9.059    sorter/position[1]_i_3_n_0
+    SLICE_X36Y114        LUT6 (Prop_lut6_I5_O)        0.105     9.164 f  sorter/position[1]_i_1/O
+                         net (fo=11, routed)          0.791     9.956    sorter/minimum87_return[1]
+    SLICE_X40Y112        LUT3 (Prop_lut3_I0_O)        0.127    10.083 r  sorter/remaining[63]_i_3/O
+                         net (fo=8, routed)           0.545    10.627    sorter/remaining[63]_i_3_n_0
+    SLICE_X37Y115        LUT5 (Prop_lut5_I1_O)        0.268    10.895 r  sorter/remaining[39]_i_1/O
+                         net (fo=1, routed)           0.000    10.895    sorter/remaining[39]_i_1_n_0
+    SLICE_X37Y115        FDRE                                         r  sorter/remaining_reg[39]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3020, unset)         1.384    11.384    sorter/clk
+    SLICE_X37Y115        FDRE                                         r  sorter/remaining_reg[39]/C
+                         clock pessimism              0.112    11.496    
+                         clock uncertainty           -0.035    11.461    
+    SLICE_X37Y115        FDRE (Setup_fdre_C_D)        0.032    11.493    sorter/remaining_reg[39]
+  -------------------------------------------------------------------
+                         required time                         11.493    
+                         arrival time                         -10.895    
+  -------------------------------------------------------------------
+                         slack                                  0.597    
+
+
+
+

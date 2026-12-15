@@ -1,0 +1,22 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_priority -tclbatch test.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Tue Dec 15 18:22:33 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_priority/xsim_script.tcl
+# xsim {tb_priority} -autoloadwcfg -tclbatch {test.tcl}
+Time resolution is 1 ps
+source test.tcl
+## log_wave /tb_priority/dut/*
+## run all
+PASS tb_priority lanes=4
+$finish called at time : 740 ns : File "D:/G3S1/VLSI/Project/tb/general/tb_priority.sv" Line 58
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 15 18:22:35 2026...

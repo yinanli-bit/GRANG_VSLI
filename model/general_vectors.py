@@ -77,6 +77,27 @@ def configurations():
         [1 if word>>i & 1 else -1 for i in range(64)]]
     yield "reload", H_COLUMNS, 10, 20, 4, llrs[35:43]
 
+    # Keep the first 805 frames byte-identical. Identity columns force
+    # a unique h-bit correction even at the final allowed query.
+    basis = tuple([1<<i for i in range(16)]+[0]*48)
+    def signs(mask):
+        return [1 if mask>>i & 1 else -1 for i in range(64)]
+    for h in range(5,9):
+        last = patterns(64,40,h)[-1]
+        assert len(last)==h and max(last)<=16
+        yield f"hw{h}", basis, 16, 40, h, [
+            signs((1<<h)-1), signs(rank_mask(last)), signs((1<<(h+1))-1)]
+    yield "crc64_all", CRC, 16, 40, 8, large
+    yield "below8", basis, 16, 35, 8, [signs(255)]
+    yield "at8", basis, 16, 36, 8, [signs(255)]
+    yield "short8", tuple(range(1,10)), 4, 40, 8, uniform(9,24)
+    # Pair (1,8) and (3,4) hit together in the 7..10 band.
+    # The later j has smaller LW and must win.
+    yield "band_priority", (1,8,4,7,16,0,0,2), 5, 10, 4, [[1,-1,-1,-1,-1,-1,-1,1]]
+    # Earlier physical row hits (1,8) at LW9, later triple (1,2,4)
+    # wins at LW7. No pair at LW <= 8 can cancel the syndrome.
+    yield "late_priority", (1,2,8,4,16,0,0,6), 5, 10, 4, [[1,-1,-1,-1,-1,-1,-1,1]]
+
 
 def main():
     OUT.mkdir(exist_ok=True,parents=True)
@@ -105,21 +126,29 @@ def main():
                 expected = expectations[len(meta)-1]
                 assert expected == (result.codeword | result.message<<31 | int(result.failed)<<52 |
                                     result.queries<<53 | mask<<62)
-            if name=="last64":
+            if name=="last64" or (name.startswith("hw") and len(meta)==start+2):
                 assert result.queries==len(pats) and not result.failed
         profiles.append(dict(name=name,n=n,r=r,k=n-rank(columns),lw=lw,hw=hw,first=start,
                              frames=len(frames),fail=fail,candidates=len(pats)))
     program.append(3<<385)
     write_mem(OUT,"program.mem",program,387)
+    # The PL BIST consumes the same stream, but H writes and headers do
+    # not need 385 payload bits. Keep one short opcode per original PC.
+    control = [(w>>385)<<22 | (w & ((1<<22)-1) if w>>385 < 2 else 0) for w in program]
+    payload = [w & ((1<<385)-1) for w in program if w>>385 == 2]
+    write_mem(OUT,"control.mem",control,24)
+    write_mem(OUT,"payload.mem",payload,385)
     write_mem(OUT,"meta.mem",meta,464)
     sweeps, tuples = [], []
     for n,lw,hw in [(64,40,4),(31,20,4),(31,40,4),(15,40,4),(7,40,4),
-                    (2,40,2),(64,40,3),(64,40,2),(39,39,4),(4,10,4),(31,3,2)]:
+                    (2,40,2),(64,40,3),(64,40,2),(39,39,4),(4,10,4),(31,3,2),
+                    (64,40,8),(64,40,5),(31,39,6),(17,36,7),(3,40,8),
+                    (8,40,8),(9,40,8),(15,40,8),(10,19,8),(12,35,8),(64,4,8)]:
         suffix = patterns(n,lw,hw)[n+1:]
-        sweeps.append(n | lw<<7 | hw<<13 | len(suffix)<<16)
+        sweeps.append(n | lw<<7 | hw<<13 | len(suffix)<<17)
         tuples.extend(pack(ranks,6) for ranks in suffix)
     write_mem(OUT,"sweeps.mem",sweeps,32)
-    write_mem(OUT,"tuples.mem",tuples,24)
+    write_mem(OUT,"tuples.mem",tuples,48)
     counts = dict(WORDS=len(program), FRAMES=len(meta), CONFIGS=len(profiles),
                   FAILURES=sum(p["fail"] for p in profiles), SWEEPS=len(sweeps), TUPLES=len(tuples))
     (OUT/"counts.svh").write_text("".join(f"localparam int {k} = {v};\n" for k,v in counts.items()))

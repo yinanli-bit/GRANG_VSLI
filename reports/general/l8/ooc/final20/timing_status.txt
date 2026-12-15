@@ -1,0 +1,7 @@
+period_ns=20.0
+setup_slack_ns=9.036
+hold_slack_ns=0.094
+setup_start=state_reg[1]/C
+setup_end=capacity_reg[0]/CE
+hold_start=core/g_pair[1].g_weight[3].mask_reg[3][1]/C
+hold_end=core/g_pair[1].g_weight[3].hits_reg[3][1]/D

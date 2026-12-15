@@ -1,275 +1,294 @@
-# V3-General · 运行时可配置的 ORBGRAND
+# V3-General · 从固定四错窗口到八错 Landslide
 
-2026-12-14 · `dev/v3-general` · 基于 `dev/v3-optimization` 的 `fe023f6` · Vivado 2025.1 · `xc7z020clg400-2`
+2026-12-15 · `dev/v3-general` · 基线提交 `6cc12b4b3f658aaf6ccf81287357641938d16ee1` · Vivado 2025.1 · `xc7z020clg400-2`
 
-**AX7020 选择 G19。** 同一份硬件可以连续加载 BCH、Hamming、CRC 和任意支持范围内的二元校验矩阵。在相同 32 帧 CRC(64,48)、LW40/HW4 下，G19 相比 G4 将平均周期从 1579.219 降到 753.938，下降 52.26%。100 MHz OOC 多用 1978 LUT、543 FF，工具估计总功耗增加 4 mW。原有固定 BCH 全并行版仍然更适合只跑 BCH(31,21) 的场景。
+**选用 L8 构建 AX7020。** 在同一组 805 帧上，原 G19 用 80,696 拍，L8 用 39,996 拍，降低 **50.44%**。100 MHz 独立实现的 LUT 从 5,707 降到 4,062，FF 从 3,149 降到 2,444。LW40 时最高可运行 HW8。代价包括跨 LW 的推测检查、高扇出列写入和部分短码的无效前缀周期。只处理固定 BCH(31,21) 时，原 V3-parallel 仍有更高的吞吐率。
 
-[运行时配置](../tb/general/vectors/profiles.json) · [分组性能](../reports/general/profiles.csv) · [综合与实现](../reports/general/implementation.csv) · [板级构建凭据](../reports/general/g19/board/ax7020_50mhz/ready.json) · [固定 V3 实验](V3_OPTIMIZATION.md)
+[综合和布线记录](../reports/general/landslide_implementation.csv) · [逐配置结果](../reports/general/landslide_profiles.csv) · [验证记录](../reports/general/landslide_validation.json) · [原 G4/G19 实现数据](../reports/general/implementation.csv) · [原 G4/G19 逐配置数据](../reports/general/profiles.csv) · [固定 V3 数据](../reports/v3/comparison.csv)
 
-## 1. 问题与适用范围
+## 1. 设计边界与瓶颈
 
-固定 V3 的提前零检查、并行单错比较、按查询次序提交和命中后再进行逆置换均可复用。推广到任意 H 时还需处理三个问题。
-
-1. 固定 BCH 的 31 列两两不同且非零，直接翻转匹配向量是安全的。通用 H 可有重复列，可能有多个单错同时满足校验。必须只选原查询序列中最早的一个。零列也使零模式优先级不可省略。
-2. 固定 V3-parallel 展开 331 个多错候选。n=64、LW40/HW4 时有 4565 个，候选数增至 13.79 倍，校验宽度也由 10 增至最高 16 位。直接扩展会使许多校验列驱动大量异或网络。这里的倍数只描述候选数，未合成 4565 路全展开网络。
-3. 固定 V3-stream 每拍处理一个预定批次，延续这个思路可以共享校验单元。对于动态边界，逐候选四次独立寻址会引入大量读选择器。本设计改成一对方向相反的连续窗口，公用低排名列，再对窗口内相邻候选做空间展开。
-
-| 项目 | 硬件上限与运行时语义 |
+| 功能 | 本版约定 |
 |---|---|
-| 校验矩阵 | 64 列 × 16 行。每次加载 n=2…64，r=1…min(16,n−1)，每列取低 r 位。允许非系统码、零列、重复列和行相关 |
-| 维数与输出 | k=n−rank_GF(2)(H)，仅用于软件计算信息吞吐率。硬件输出低 n 位完整码字，高位清零。失败时输出硬判决作诊断 |
-| 搜索 | LW_MAX=1…40，HW_MAX=1…4。零模式后总是检查全部 n 个单错。多错受两个上限约束，HW>n 时自然屏蔽 |
-| 输入 | 64×5 bit 并行，位置 i 使用 `llr_in[5*i +: 5]`，位 0 对应第 0 列。与 V1 相同的有符号 Q5、3 位小数，正数硬判 1，零判 0，−16 的幅度为 16 |
-| 固定选项 | 只支持 Basic ORBGRAND 的 `ABBAS_SCHEDULE`，不切换到 STRICT_LW。物理校验通道数 P 是综合选项，已验证 G4、G19。每版的一次仿真和同一网表中均切换了全部 21 组配置 |
+| 配置范围 | 同一个网表可加载 n=2…64、r=1…min(n−1,16)、LW_MAX=1…40、HW_MAX=1…8。综合时仅选择展开宽度 L4 或 L8 |
+| 码型 | 任意满足 $Hc^T=0$ 的二元线性码。支持零列、重复列、非系统码和不满秩检查行。软件按 $k=n-\mathrm{rank}_{GF(2)}(H)$ 折算信息吞吐率 |
+| 输入 | 64 个有符号 Q5，3 位小数。`llr_in[5*i +: 5]` 对应 H 第 i 列。正数硬判 1，零判 0，−16 的幅度为 16。未启用位置忽略 |
+| 查询 | Basic ORBGRAND，沿用 `ABBAS_SCHEDULE`。先零模式、再全部 n 个单错，不以 LW 限制单错。多错按 LW、HW、从最小到次大排名的字典序提交 |
+| 输出 | `done` 一拍。`codeword_out[63:0]` 为原始位序完整码字，高位清零。耗尽时 `decode_fail=1` 并返回硬判决作诊断。接口不提取信息位 |
+| 兼容性 | `cfg_hw` 扩为 **4 位**，ROM 头使用 [21:18]，原 [20:18] 的 1…4 均为零扩展。旧板级向量前 805 帧不变。其他译码及配置握手保持原语义 |
 
-这里的通用性限于通过 $Hc^T=0$ 定义的二元线性码。任意校验矩阵可以描述退化码，硬件不检查秩、距离或信息位位置。CRC 实验使用多项式余数定义的线性码，无协议初值、反射和末异或。超出上述上限的码需要改变物理设计。
+[顶层](../rtl/general/general_decoder.sv) 在空闲时以 `cfg_valid && cfg_ready` 接收一个配置头，优先于 start。非法头使 `cfg_error` 有效一拍并保留旧配置。随后按 `h_valid && h_ready` 写 n 个 16 位列向量，位置 0 在先，清掉 r 以上位，写入可停顿。无空拍时首次启动与配置头间隔 n+1 拍。`start && ready` 锁存输入，busy 期间不接收新事务。允许一套配置连续送帧。同步高有效复位中断当前事务并清除配置有效性。
+
+原 G4/G19 的 [G19 50 MHz 关键路径](../reports/general/g19/ooc/clk20/critical_setup.rpt) 为 j0 到高窗口寄存器，布线 9.015 / 11.051 ns，沿途扇出可达 130。另有三个结构限制。
+
+- 分拆状态只保存第三、第四排名，转移条件分别为三错、四错推导。换成八错后，枚举每种 HW 的专用公式难以维护。
+- LW40/HW4 下 G19 在 n=15 和 64 均发射 827 批，分别只有 1732 和 4565 个合法多错。有效通道利用率为 11.02% 和 29.05%。G4 的 1751 批中还含块对齐造成的前导空位。
+- 旧结构每拍由两个动态起点切出至多 38 个 16 位列，再对胜者并行查原位。最大排名仅 39，第三大排名最多 12。实际读出范围、并发需求和数据寿命均有差异。
 
 ## 2. 文献与课程依据
 
-论文均使用工程 `docs/references/` 中的 PDF，页码从文件第一页开始计数。课程使用 `docs/ppt/` 的幻灯片顺序。
+文献使用本地 `docs/references/` 的原始 PDF，页码按文件从 1 开始。下述四权重分组、提前提交条件和存储划分为本项目设计。未采用论文中的 ASIC 性能数字。
 
-| 依据 | 采用的原理与本项目实现选择 |
+| 资料 | 对应实现 |
 |---|---|
-| Duffy 等，2022，*Ordered Reliability Bits Guessing Random Additive Noise Decoding*，§III-B/C，PDF 4–6 页，正文 4532–4533 页式 (7)–(9)、Algorithm 2 | Basic 的排名和、固定重量后转成受限整数分拆。对 h≤4 直接解最后两个排名，免去通用 Landslide 的多层更新状态 |
-| Abbas 等，2022，*High-Throughput and Energy-Efficient VLSI Architecture for Ordered Reliability Bits GRAND*，§IV-A–D，PDF 6–9 页，Fig. 5–11 | 可装载 H、并行单错、错位列 XOR/NOR 与优先选择。用可变起点的两段窗口代替固定六条 Bus，保留项目确定的并列查询次序 |
-| Riaz 等，2025，*A Sub-0.8-pJ/bit Universal Soft-Detection Decoder Using ORBGRAND*，§III-A–F，PDF 4–9 页，正文 2648–2653 页，Fig. 3、4、6，Algorithm 1 | H 装载、带有效标记的最小值选择、排序与搜索重叠及多分支并行。这里选 8×8 分两拍归约，单错与多错共享选择器。未移植其专用 CRC 数据通路，未套用 ASIC 能效数字 |
-| [Chapter 1 Introduction](ppt/Chapter%201%20Introduction.pptx) 第 8、11–12 页 | 用数据依赖图分离硬判决、选择、窗口和逆置换，比较面积、速度和功耗 |
-| [Pipeline and parallel processing](ppt/Pipeline%20and%20parallel%20processing.pptx) 第 7–10、13–17、20–23 页 | 在前馈割集上同时寄存数据与有效标志，比较并行度与吞吐率。功耗与活动率、负载、电压、频率有关，增加流水或通道不保证省电 |
-| [Chapter 6 Folding](ppt/Chapter%206%20Folding.pptx) 第 3–5、8 页 | 跨排名复用最小值树，跨整数组复用 P 个校验单元。只保留仍可能被引用的排名前缀，允许边界空操作 |
-| [Unfolding](ppt/Unfolding.pptx) 第 2–3 页 | 只展开行内无依赖的候选。保留跨行的先后关系及最小值删除反馈，未假设每拍能产生一个新排名 |
+| Duffy 等，2022，*Ordered Reliability Bits Guessing Random Additive Noise Decoding*，§III-B/C，PDF 4–6 页，式 (7)–(9)、Fig. 3–4、Algorithm 2 | 去掉严格递增的基础阶梯，将整数分拆变为非降残量。找可移动的最右项，增一并重建右侧 |
+| Abbas 等，2022，*High-Throughput and Energy-Efficient VLSI Architecture for Ordered Reliability Bits GRAND*，§IV，PDF 6–9 页，Fig. 5–11 | 可载入 H、并行单错、公共补偿 syndrome、并行 XOR/判零与确定性优先选择 |
+| Riaz 等，2025，*A Sub-0.8-pJ/bit Universal Soft-Detection Decoder Using ORBGRAND*，§III，PDF 4–9 页，Fig. 3、4、6 | 按需提取最小可靠性值、排序与猜测重叠，按剩余量滑动，取消无用后续工作 |
+| Ji 等，2025，*Efficient ORBGRAND Implementation With Parallel Noise Sequence Generation*，§III-B、IV-C/D，PDF 4、8–10 页 | 固定前 h−2 个排名，将末对按 (+1,−1) 展开。这里在线生成全部前缀，未使用分拆种子 ROM，也未切换到 sLWO |
+| [Chapter 1 Introduction](ppt/Chapter%201%20Introduction.pptx) 第 8、11–12 页 | 用数据依赖分离必须等待排序的多错和只依赖 H 的并行单错，比较 PPA |
+| [Pipeline and parallel processing](ppt/Pipeline%20and%20parallel%20processing.pptx) 第 7–10、13–17、20–23 页 | 将地址、读取、校验、仲裁切开，同步传递标签。四个 LW 共享一次前缀更新，区分时钟、有效并行度和功耗 |
+| [Chapter 6 Folding](ppt/Chapter%206%20Folding.pptx) 第 3–5、8 页 | 排名树跨时间共享，胜者逆置换每拍复用两路读口。用有效计数管理排名缓存的生命周期 |
+| [Unfolding](ppt/Unfolding.pptx) 第 2–3 页 | 空间展开最后两项，横向每拍处理 P 个 j，按行保持逻辑依赖次序 |
+| [Chapter 9 Algorithm Strength Reduction](ppt/Chapter%209%20%20Algorithm%20Strength%20Reduction%20in%20Filters%20and%20Transformations.pptx) 第 3–5 页 | 用增量减法更新剩余重量，提取公共 XOR 和斜向共享的列读地址 |
+| [Retiming](ppt/Retiming.pptx) 第 3–5 页 | 检查环路寄存器依赖。保留最小值删除反馈，在单错归约之后、搜索启动之前增加一级前馈寄存，利用排序等待隐藏它。这是流水切分，未声称执行全图重定时 |
 
-## 3. 架构和时序
+## 3. Landslide 的数学变换
+
+### 3.1 边界与候选数
+
+设升序排名 $1\le v_1<\cdots<v_h\le n$，$m=\sum_i v_i$，$T_h=h(h+1)/2$。设 $u_i=v_i-i$，有
+
+$$
+0\le u_1\le\dots\le u_h\le n-h,\qquad \sum_i u_i=m-T_h.
+$$
+
+$T_8=36$，$T_9=45$。因此 LW_MAX=40 时，八错覆盖所有数学上可能的 HW。取 $h_c=\min(n,HW_{\max})$，可达的上限为
+
+$$
+M=\min\left(LW_{\max},\sum_{i=0}^{h_c-1}(n-i)\right).
+$$
+
+装载 H 的前 $h_c$ 次有效写入顺便累加并饱和至配置 LW，不增加加载周期。HW_MAX=1 或 M<3 时，单错未命中即失败。n=64、LW40 下，HW 上限为 4、5、6、7、8 时，含零与单错的完整候选数分别为 4630、7232、8463、8709、8721。
+
+### 3.2 把完整四权重组留给较大的 LW
+
+将 3…M 划成不重叠的区间 $[L,U]$。首组为 $L=3$，$U=3+((M-3)\bmod 4)$，随后每组宽 4，令 $D=U-L$。例如 M=40 对应 3…4、5…8、…、37…40。候选密集的高 LW 可完整复用前缀。每组只为上界 U 推进一次分拆状态，各子权重 $m=U-k$，$0\le k\le D$。
+
+### 3.3 通用前缀状态
+
+[landslide.sv](../rtl/general/landslide.sv) 使用倒序物理槽 $x_p=v_{h-p+1}$，p 表示含当前项在内尚需分配的项数。只有 $p=h,\dots,3$ 存在于前缀，未使用槽为零。x₃ 是第三大排名。其上界由 $3x_3+3\le40$ 得到 12，故所有前缀槽只需 4 位。零表示不存在，不会在校验中当作第零列。
+
+对于固定前缀，保存该处之后按最小阶梯重建后仍可分配的重量
+
+$$
+E_p=U-\sum_{q>p}x_q-px_p-T_{p-1}.
+$$
+
+初始化 $x_p=h-p+1$，所有 $E_p=U-T_h$。选择最小的可移动 p，也就是升序序列最右可移动的前缀项，条件为 $E_p\ge p$ 且 $x_p+p\le n$。将 $x_p$ 加一，所有 $3\le i\le p$ 以原值为基准并行更新
+
+$$
+x'_i=x_p+1+p-i,\qquad E'_i=E_p-p.
+$$
+
+更小的排名保持不变。提升基底时其右侧 p−1 项也须至少同步提升一级，恰好消耗 p。没有可移动项时，若 $h<h_c$ 且 $T_{h+1}\le U$ 则进入下一 HW，否则结束当前组。三角数以 $T_{h+1}=T_h+h+1$ 更新。h=2 使用空前缀及 $E_3=U-3$。
+
+这相当于对 Landslide 末两维作空间展开，并在最后裁剪 n 的上界。对短码，生成器可能访问无法容纳末对的前缀，随后跳过。此处没有使用可变除数的 Build-mountain，也没有逐 HW 编写分拆公式。
+
+### 3.4 紧凑末对、列复用与正确性
+
+[landslide_search.sv](../rtl/general/landslide_search.sv) 令 $a=x_3+1$，$b=a+1+E_3$。最早可行的左移量为 $s=\max(0,b-n-D)$。从 $lo=a+s,\ hi=b-s$ 开始，第 d 个水平通道在偏移 k 上生成
+
+$$
+x_2=lo+d,\qquad x_1=hi-d-k .
+$$
+
+仅当 $k\le D$、$hi>lo+2d+k$、$hi\le n+d+k$ 有效。下一块取 $(lo+P,hi-P)$，只有它仍满足 $lo+P<n$ 且 $hi>lo+2P$ 才占用下一拍。空行不发射任何比较，必要时传递结束标志。
+
+固定 h、前缀和 k 后，所有合法的次大排名是一个连续整数区间。比 s 更早的位置即使取最大 k 也越界，此后的各块互不重叠。每个合法元组有唯一的权重组、h、前缀、k 和 d 所在块。较小权重的合法前缀一定也满足 U 的最小阶梯条件。因此按上界生成不会漏解，越界或重复排名由有效掩码排除。
+
+记 $S_i=H_{\pi(i)}$ 为第 i 个排名对应的 H 列，$s_c=Hy^T$，其中 y 是硬判决。公共校验项为
+
+$$
+s'=s_c\oplus\bigoplus_{p=3}^{h} S_{x_p},\qquad
+hit_{k,d}=valid_{k,d}\land(s'=S_{lo+d}\oplus S_{hi-d-k}).
+$$
+
+每个前缀只求一次公共项。低侧只依赖 d，高侧只依赖 d+k。因此 4P 个通道共用 P 个低侧、P+3 个高侧和至多 6 个前缀读地址。L8 的 32 个候选最多用 25 个列地址。按三类地址分为 64×16、64×16 和 16×16 的逻辑阵列，广播写入，Vivado 按读口复制为分布式 RAM。16 深度的前缀阵列只写排名 1…15。每帧由 available 限定有效范围，无需清空阵列。
+
+### 3.5 启动与提交
 
 ```mermaid
 flowchart LR
-  CFG["配置头 + n 列"] --> H["原位 H 存储和有效位"]
-  LLR["64 个 Q5"] --> HD["硬判决 y 与幅度"]
-  H --> SC["syndrome 和零检查"]
-  HD --> SC
-  SC --> S["全部有效单错比较"]
-  H --> S
-  S --> MIN["8 组局部最小值 → 全局最小值"]
-  HD --> MIN
-  MIN -->|单错命中| OUT["码字、失败标志、done"]
-  SC -->|零命中| OUT
-  MIN -->|每两拍选一个位置| R["排名 H 和原位索引"]
-  H --> R
-  R -->|available| ROW["整数分拆 m,a,b,j0"]
-  ROW --> W["双向窗口、公共 syndrome、有效掩码"]
-  R --> W
-  SC --> W
-  W --> X["P 路并行 XOR 和判零"]
-  X --> WIN["最早窗口和最小通道"]
-  R --> FIX["逆置换并纠正"]
-  WIN --> FIX
+  CFG["运行时头和 n 列 H"] --> H["原位列、行掩码与 M"]
+  Y["64 × Q5"] --> HARD["硬判决和幅度"]
+  H --> SC["零校验及全部单错"]
+  HARD --> SC
+  SC -->|零命中| OUT["完整码字及失败位"]
+  SC --> MIN["原精确 8×8 最小值树"]
+  HARD --> MIN
+  MIN -->|匹配集合取一个| OUT
+  MIN -->|每两拍一个排名| BANK["低侧、高侧、前缀列存储"]
+  H --> BANK
+  SC -->|寄存启动| GEN["分组 Landslide"]
+  BANK -->|available| GEN
+  GEN --> BLOCK["按 n 裁剪并分块"]
+  BLOCK --> TAP["共享列读取与公共 XOR"]
+  BANK --> TAP
+  TAP --> MATCH["4 × P 判零"]
+  MATCH --> ARB["按 LW、批次、通道提交"]
+  ARB -->|取消后续排序| MIN
+  ARB --> FIX["每拍逆映射两个排名"]
+  MIN -->|原始位置表| FIX
   FIX --> OUT
 ```
 
-### 3.1 配置与帧协议
+- [rank_selector.sv](../rtl/general/rank_selector.sv) 保持基线源码不变。单错匹配集合非空时只在其中取一次最小的 $(|LLR_i|,i)$，包括重复列时也只翻转一个位置。否则每两拍删除全局最小项并输出一个原始位置，最多取 $\min(n,M-1)$ 项。零模式优先。单错检查不受多错排序前缀限制。
+- 零命中 1 拍，单错命中 5 拍，无多错且单错未命中 2 拍。多错启动在单错归约后寄存一拍，排序器同时开始 LOCAL、GLOBAL。`available` 达到 $\min(n,U-1)$ 即可推进该权重组。后续排序与当前组搜索重叠，完成后取消排序。
+- 依次寄存裁剪范围和前缀、读出列及有效掩码、比较结果与标签，然后仲裁。长行每拍发射一块，`more` 保持下一前缀。结束时冲刷未提交的年轻批次。搜索耗尽直接返回硬判决。多错成功复用两个原位读口，每拍翻转至多两位，用 $\lceil h/2\rceil$ 拍完成。
+- 组内按较大 k、较早批次、较小 d 判优。同 k 的首个命中保留，较大 k 可以取代旧结果。只有命中组内最小 LW 或到达组末才允许提交。不同组严格递增。例如末个定向帧先遇到 LW9 的 (1,8)，后来的 LW7 三错 (1,2,4) 才是正确选择。只按物理时间早停会给出另一合法码字。
 
-[general_pkg.sv](../rtl/general/general_pkg.sv) 定义物理容量与列、原位下标类型。[general_decoder.sv](../rtl/general/general_decoder.sv) 包含配置接口、H、帧状态机、硬判决和纠正逻辑。所有握手在上升沿采样。
+## 4. 功能验证
 
-| 阶段 | 接口和行为 |
+[独立 Python 模型](../model/orbgrand.py) 仍用 combinations 枚举、独立排序，再对每个候选码字重新算 syndrome。对重量 h，最大排名不超过 $LW_{\max}-T_{h-1}$。先用该上界限制组合池，避免构造 $\binom{64}{8}$ 个组合。[单元测试](../model/test_general.py) 再用递归定和枚举交叉验证。Golden 不调用 RTL 的剩余量转移或分组逻辑。
+
+[生成器](../model/general_vectors.py) 固定随机种子 `0x640410`。原 21 组、805 帧完整保留，新增 10 组、72 帧。原程序尾部的 STOP 移到最后。新增样本含 HW5…8 的最小重量、各自最后一项命中及再多一错的耗尽，LW35/36 的八错边界，同一 CRC 输入扩展到 HW8，短码及跨 LW 竞争。CRC 列为 $x^i\bmod(x^{16}+x^{12}+x^5+1)$，无协议初值、反射或末异或。
+
+| 证据 | 实际结果 |
 |---|---|
-| 配置头 | 空闲时 `cfg_valid && cfg_ready` 接收 `cfg_n[6:0]、cfg_r[4:0]、cfg_lw[5:0]、cfg_hw[2:0]`。优先于 start。非法头使 cfg_error 脉冲一拍，保留旧配置 |
-| 装载 | 合法头立即使旧配置失效。`h_valid && h_ready` 时顺序接收一列 `h_column[15:0]`，允许空拍。写完 n 列才接受帧。较短配置用 active 屏蔽旧列，写入时清掉 r 以上行 |
-| 译码 | `start && ready` 锁存输入。busy 覆盖加载和译码，期间不接受下一帧或新配置。done 脉冲一拍，`codeword_out[63:0]` 与 decode_fail 保持至下一帧开始或复位 |
-| 重用 | 同一 H 可连续送帧，改任一配置字段均重发头和 n 列。无空拍时从配置头到首次 start 间隔 n+1 拍。同步高有效 rst 可中断装载或搜索，复位后必须重新配置 |
+| [Python](../reports/general/landslide_tests.txt) | 26 项通过，含完整分拆对照、列秩、优先级、板级双 ROM 重组 |
+| [L4 lint](../reports/general/l4/lint.txt)、[L8 lint](../reports/general/l8/lint.txt)、[板级 lint](../reports/general/l8/lint_split.txt) | Verilator 无 Error。保留选择器未使用的键高位、板级调试端口、共享测试参数和复位链初始化警告 |
+| [L4 分拆](../reports/general/l4/simulation/final_rows/rows.csv)、[L8 分拆](../reports/general/l8/simulation/final_rows/rows.csv) | 各 22 组，51,496 个多错候选。列值写成排名标签，强制未命中。按 LW 独立游标逐项检查完整性、顺序和有效性。每 3 拍放行一列，独立测试周期不代表整机周期 |
+| [定向仲裁](../reports/general/l8/simulation/final_priority/simulate.txt) | 两版均通过同 LW 多命中、跨水平块、全零 H 的零模式优先。整机最后两帧另外检查同批和跨批较小 LW 后到 |
+| [L4 RTL](../reports/general/l4/simulation/final_top/frames.csv)、[L8 RTL](../reports/general/l8/simulation/final_top/frames.csv) | 每版 31 组 877 帧对比通过，359 帧预期译码耗尽。原 805 帧仍为 328 帧耗尽。覆盖 H 写入空拍、非法 n、HW=9 拒绝、连续帧、忙时干扰、平局、装载及搜索复位 |
+| [L4 网表](../reports/general/l4/simulation/netlist/comparison.json)、[L8 网表](../reports/general/l8/simulation/netlist/comparison.json) | 分别从 100 MHz OOC 布线后 DCP 导出功能网表，XSim 对照 877 帧完整码字及失败位，逐帧周期与 RTL 相同。无 SDF，时序取自 STA |
+| [板级 BIST](../reports/general/l8/simulation/split_bist/simulate.txt) | 行为级仿真 877 帧全部符合预期，0 自检失败、0 超时。未进行实板验证 |
 
-原位 H 的逻辑容量为 $64\times16=1024$ bit，排名缓存最多 $39\times(16+6)=858$ bit。需要并行读出全部有效 H 列完成 $s=Hy^T$ 和单错匹配。OOC 综合映射经过优化，逻辑位数不能直接当作额外 FF 数量。
+`queries` 是 Golden 的串行获胜序号或耗尽总数。`physical` 统计零、已检查的全体单错、提交到判定级的有效多错通道，含同一组内为保证顺序而额外检查的候选，排除无效通道及冲刷的在途批次。`batches` 只计含有效多错的批次。`stalls` 是生成器运行且排名未就绪的采样数，可能与末块工作重叠。上述数量不能直接相加作为时延。[汇总脚本](../scripts/general/summarize.py) 按 Golden 合法元组集合重新分组，独立核对物理检查数及完整搜索批次。
 
-### 3.2 重复列、按需精确排序与重叠
+| 输入 | 核心 | 串行查询总数 | 有效检查总数 | 多错批次 | 总周期 | 最大周期 |
+|---|---|---:|---:|---:|---:|---:|
+| 原 805 帧 | G4 | 359218 | 362621 | 137938 | 145660 | 1765 |
+| 原 805 帧 | G19 | 359218 | 362706 | 72137 | 80696 | 841 |
+| 原 805 帧 | L4 | 359218 | 371220 | 34533 | 49132 | 450 |
+| 原 805 帧 | L8 | 359218 | 371297 | 24661 | 39996 | 315 |
+| 全 877 帧 | L4 | 679849 | 694544 | 69085 | 85246 | 967 |
+| 全 877 帧 | L8 | 679849 | 694627 | 50407 | 67347 | 730 |
 
-对任意错误位置集合 E，$H(y\oplus e)^T=s\oplus\bigoplus_{i\in E}H_i$。先判断 $s=0$，再形成 $M_i=active_i\land(H_i=s)$。如果有匹配列，只在 M 中取 $(|LLR_i|,i)$ 的最小项。该项正是全排序中最先出现的匹配位置，所以重复列不会导致同时翻转多位。例如列 0、4、7 均为 1，若幅度依次为 9、2、1，则取 7。后两者同为 1 时取 4。
+## 5. 实验和方案选择
 
-[rank_selector.sv](../rtl/general/rank_selector.sv) 比较 12 位无符号键 `{invalid, magnitude[4:0], original_index[5:0]}`。LOCAL 并行执行 8 次八选一，GLOBAL 对 8 个局部最小值再取最小，输出下标并删除该项。单错最多取一次。无单错时，以 active 初始化候选集合，依次把获选原始位置和 H 列写入排名表。每次从仍有效的集合中取精确最小值，归纳可知产生的前缀与稳定全排序一致。
+### 5.1 分步实现，100 MHz OOC
 
-对多错，排名从 1 开始，LW 为 m 时最大排名不超过 m−1。整帧仅需 $\min(n,LW_{\max}-1)$ 项，最多 39。`available` 达到 $\min(n,m-1)$ 就可发射该 m 的窗口，无须等完整前缀。命中后取消后续选择，允许已经在途的项写入当前帧缓存。下一帧 available 清零。单错覆盖全部 n 位，不受 39 项前缀限制。
+每个实验在综合前设置时钟及 `HD.CLK_SRC BUFGCTRL_X0Y0`，最多两个线程，各自运行 synth、opt、place、route。表中为布线后数据。中间实验只保留测量证据，当前工作树只维护最终的一套 RTL。`l4`、`l8` 分别使用 P=4、8，实际并行比较器数为 16、32。旧 G4、G19 的比较器数分别为 4、19。
 
-### 3.3 有界整数分拆与物理窗口
-
-设严格递增排名为 $v_1<\dots<v_h$，令 $u_i=v_i-i$。则
-
-$$
-0\le u_1\le\dots\le u_h\le n-h,\qquad
-\sum u_i=m-\frac{h(h+1)}{2}.
-$$
-
-对 h=2、3、4，固定最小的 h−2 项即可解余下两项。以下按降序记 $\lambda_1,\ldots,\lambda_h$，令 $a=\lambda_4$、$b=\lambda_3$，缺项为 0。二错 a=b=0，三错 a=0、b>0，四错 0<a<b。设 $t=m-a-b$，$j=\lambda_2$，则 $\lambda_1=t-j$，合法区间为
-
-$$
-\max(b+1,t-n)\le j\le\left\lfloor(t-1)/2\right\rfloor.
-$$
-
-给定 m、h 后依次递增 a、b、j，保持 Golden 的次序。任一合法分拆唯一确定这三个量，反向代入也必有不同且有效的排名。窗口之间按 j 的不相交区间分块，故无重叠。[partition_rows.sv](../rtl/general/partition_rows.sv) 由下界直接判断转移。
-
-- 第一块 $j_0=1+P\lfloor b/P\rfloor$。若 $t>2(j_0+P)$，下一块仍有可能有效，令 $j_0$ 加 P。
-- 新 b 至少需要 $(b+1)+(b+2)+(b+3)+a$，即 $m\ge a+3b+6$，且允许三错。
-- 新 a 至少需要 $(a+1)+(a+2)+(a+3)+(a+4)$，即 $m\ge4a+10$，且允许四错。转移时 b 取旧 a+2。否则进入 m+1。m 从 3 开始，到 LW_MAX 为止。
-
-[row_search.sv](../rtl/general/row_search.sv) 的 $S_j$ 是排名 j 对应的校验列，$S_0=0$。共用 $s'=s\oplus S_a\oplus S_b$，令 $q=t-j_0$。通道 $d=0,\dots,P-1$ 仅比较
-
-$$
-s'=S_{j_0+d}\oplus S_{q-d},\qquad
-j_0+d>b,\quad q>j_0+2d,\quad q\le n+d .
-$$
-
-窗口寄存器前分别选择升序、降序连续切片，寄存器后是固定抽头。第一拍发射并锁存数据、掩码、排名和末批标志，下一拍判零，可同时接收下一窗口。最早命中或末批到达时阻止更年轻窗口进入检查级，寄存命中向量，再按最小 d 编码，仅获胜的排名做逆置换。末批无命中则报告耗尽。窗口读地址仍需动态选择，避免的是每个候选独立寻址四个排名。
-
-### 3.4 周期口径
-
-- C 是 start 接受沿到 done 置位沿的间隔。零命中 1 拍，非零且无单错又禁用多错时 2 拍，单错命中 5 拍。805 帧中三类分别为 71、28、266 帧，余下 440 帧进入多错。
-- 多错从两拍前置检查进入发射，等待足够前缀，最后经历末窗口检查、优先编码、结果交接、纠正。可写作 $C=6+B+W$，B 为实际进入检查的窗口数，W 为发射首窗口前或两个已检查窗口之间的等待拍数。CSV 中 `stalls` 直接采样 `running && !issue`，可能包含命中当拍被取消的下一窗口等待，此时比 W 多 1。不能用参考查询数代替周期。
-- `queries` 是串行参考中首个成功序号或耗尽总数，含零。`physical` 包含零、实际进入的全部单错比较、完整获胜窗口内的有效通道。空窗口占用周期，禁用通道和被冲刷的预取不计作有效检查。二者都不能表示实际开关次数。
-- 已配置且连续发帧时最短启动间隔为 C+1。以 MHz 计 f，平均延迟为 $\bar C/f$ μs，信息吞吐率为 $kf/(\bar C+1)$ Mbit/s，码字吞吐率将 k 换为 n。每 F 帧重载一次时，分母另加 $(n+1)/F$。这些是含预期译码失败在内的处理能力，未扣除无效载荷或误纠正。
-
-## 4. 验证证据
-
-[核验记录](../reports/general/validation.json) 包含模型输入哈希、板级仿真终态和 LTX 探针宽度。重新生成的 6 个 Golden 文件与归档逐字节一致。原始 XDC 与板级构建副本的有效内容一致，副本末尾多一个空行。
-
-[Python 向量生成器](../model/general_vectors.py) 复用 [combinations 枚举与逐码字校验](../model/orbgrand.py)，固定种子 `0x640410`。独立 Golden 对完全排序后的每个错误模式重新计算码字 syndrome，不复用 RTL 的分拆状态机或窗口。通用比较只取完整码字、首个命中排名、序号及失败标志。原 299 帧额外核对固定 V3 的原始期望文件。未启用的 LLR 填入 +15、未启用的行填 1，以检测旧状态和错误屏蔽。
-
-| 项目 | 实际结果 |
-|---|---|
-| [Python](../reports/general/python_tests.txt) | 24 项通过，含矩阵秩、分拆闭式枚举、重复列与平局优先级 |
-| Verilator | [G4](../reports/general/g4/lint.txt)、[G19](../reports/general/g19/lint.txt)、[板级](../reports/general/g19/lint_board.txt) 无 Error。保留未使用信号或参数、复位链声明初始化的警告。ILA 探针在综合后连接 |
-| [G4 窗口](../reports/general/g4/simulation/rows_01/rows.csv)、[G19 窗口](../reports/general/g19/simulation/rows_01/rows.csv) | 每版 11 组，17576 个多错元组全部按序匹配。用排名作列标签并强制搜尽，检查窗口抽头、公共项和虚假命中。独立测试每三拍放行一个排名，其周期不同于整机 |
-| [G4 定向](../reports/general/g4/simulation/priority_01/simulate.txt)、[G19 定向](../reports/general/g19/simulation/priority_01/simulate.txt) | LW5 同窗 (4,1) 先于 (3,2)。LW11 的 (10,1) 先于 (6,5)，在 G4 跨窗口、G19 同窗。另测全零 H 的零模式优先 |
-| [G4 RTL](../reports/general/g4/simulation/top_02/frames.csv)、[G19 RTL](../reports/general/g19/simulation/top_02/frames.csv) | 各 805 帧通过，含 328 帧预期耗尽。覆盖重加载、列写空拍、非法配置、忙时输入、复位中断、连续帧、幅度平局、最后一次查询命中 |
-| [G4 网表](../reports/general/g4/simulation/netlist_01/comparison.json)、[G19 网表](../reports/general/g19/simulation/netlist_01/comparison.json) | 各从 100 MHz 的 routed.dcp 导出 funcsim，XSim 回放 1550 字 ROM 中的配置及全部帧，逐帧比对期望码字和失败位，805 个周期数与各自 RTL 全相同。未加 SDF，时序另依据 STA |
-| [G19 板级 BIST](../reports/general/g19/simulation/bist_01/simulate.txt) | 仿真覆盖首次启动、装载中及搜索中按键复位，完整运行 805 帧通过，0 自检失败、0 超时。没有实板或 ILA 实测数据 |
-
-初次 [G4 top_01](../reports/general/g4/simulation/top_01/simulate.txt) 在 20 ns 因测试台释放复位的同一仿真时刻立即读取组合 `cfg_ready` 而失败。只调整测试台的采样时刻，保留失败记录及其旧测试台哈希。正式数据取两版 `top_02`。
-
-| 全部 805 帧 | 参考查询合计 | 有效物理检查合计 | 多错窗口数 | 总周期 | 平均 / 最大周期 |
+| 版本 / 实验前缀 | LUT / FF | WNS / WHS ns | 总功耗 W | 原 805 帧周期 | 全 877 帧周期 |
 |---|---:|---:|---:|---:|---:|
-| G4 | 359218 | 362621 | 137938 | 145660 | 180.944 / 1765 |
-| G19 | 359218 | 362706 | 72137 | 80696 | 100.243 / 841 |
+| L4 单数组 `clk` | 6339 / 3357 | +0.356 / +0.087 | 0.122 | 54704 | 97293 |
+| L4 分库存储 `ram` | 3658 / 2279 | +0.209 / +0.093 | 0.123 | 54704 | 97293 |
+| L4 末端对齐 `final` | 3661 / 2280 | +0.162 / +0.107 | 0.122 | 49132 | 85246 |
+| L8 单数组 `clk` | 7298 / 3524 | −0.235 / +0.105 | 0.124 | 43610 | 75645 |
+| L8 分库存储 `ram` | 4059 / 2443 | +0.189 / +0.078 | 0.122 | 43610 | 75645 |
+| L8 末端对齐 `final` | 4062 / 2444 | +0.393 / +0.069 | 0.125 | 39996 | 67347 |
 
-统计脚本再按 Golden 元组分组计算每帧应计入的物理检查数，并核对逐帧数据。组间帧数和输入分布不同，混合平均值仅用于回归。Hamming(7,4) 对置换列遍历全部 128 个硬判决。行相关例的 n=7、r=3、实际秩为 2，故 k=5。`last64` 在第 4630 次参考查询纠正成功，前一帧 `stress64` 在同一序号耗尽。最后重装 BCH 并复测 8 帧。
+1. [首轮综合日志](../reports/general/l8/ooc/clk10/vivado.txt) 出现 Synth 8-4767。单个多读口数组未能映射为分布式 RAM，展开为寄存器和 MUX，L8 最差路径从 sc 到列寄存器的复位端，100 MHz 未收敛。仅声明 ram_style 不能保证推断成功。
+2. [拆成三类读口](../reports/general/l8/ooc/ram10/utilization_hierarchical.rpt) 后，另将零排名处理改为屏蔽，检查计数的延迟掩码移到 TB，缩窄获胜标签。L8 的 LUT 降低 44.38%，FF 降低 30.68%，逐帧周期不变。100 MHz 最差路径转到 sc 经过单错归约至生成器 upper，布线占 7.276 / 9.745 ns。
+3. [末端对齐并寄存启动](../reports/general/l8/ooc/final10/critical_setup.rpt) 后，L8 的 877 帧总周期再降低 10.97%。在 n=64、LW40/HW8 下，批次数由 825 降至 697。启动新增的寄存器被排序等待覆盖。最终 [L8 层次报告](../reports/general/l8/ooc/final10/utilization_hierarchical.rpt) 给出搜索模块 2003 LUT、635 FF，其中生成器 279 LUT、79 FF。全核心 506 个 LUT 用于存储，含搜索模块 490 和原位映射 16。
 
-## 5. Vivado 实现与关键路径
+### 5.2 独立周期扫描
 
-[OOC 脚本](../scripts/general/ooc.tcl) 在综合前加入周期约束及 `HD.CLK_SRC BUFGCTRL_X0Y0`，每个周期单独执行 synth、opt、place、route，最多两个线程。每次只综合一种 P。资源、Setup/Hold、功耗及关键路径均可由 [implementation.csv](../reports/general/implementation.csv) 回查 [G4](../reports/general/g4/ooc/) 和 [G19](../reports/general/g19/ooc/) 的原始报告。
+综合后 L4 为 3732 LUT、2280 FF，L8 为 4151 LUT、2444 FF。两者在 20、10、9、8 ns 的综合 WNS 为 +11.862、+1.862、+0.862、−0.138 ns，WHS 均 +0.249 ns。8 ns 综合 TNS 为 −8.133 ns。最终 OOC 的 BRAM、DSP、布线错误及 THS 均为零。
 
-### 5.1 综合估计和布线后静态时序
-
-G4 综合 3763 LUT、2606 FF，G19 综合 5751 LUT、3149 FF。两版在 20、10、9、8 ns 下的综合 WNS 分别为 +11.653、+1.653、+0.653、−0.347 ns，WHS 均 +0.229 ns。8 ns 的综合 TNS 为 −8.665 ns。所有核心 OOC 均为 0 BRAM、0 DSP。下表只列布线后结果，各行 THS 和路由错误数为 0。
-
-| 版本 | 约束 MHz | LUT / FF | WNS / TNS ns | WHS ns | 总 / 动态功耗 W | Setup 数据路径 / 布线 ns |
+| 核心 | MHz | 布线后 LUT / FF | WNS / TNS ns | WHS ns | 总 / 动态功耗 W | 数据路径 / 布线 ns |
 |---|---:|---:|---:|---:|---:|---:|
-| G4 | 50 | 3729 / 2606 | +9.483 / 0 | +0.153 | 0.111 / 0.009 | 10.366 / 6.474 |
-| G4 | 100 | 3729 / 2606 | +0.495 / 0 | +0.155 | 0.120 / 0.018 | 9.355 / 5.736 |
-| G4 | 111.111 | 3732 / 2606 | +0.212 / 0 | +0.150 | 0.122 / 0.020 | 8.720 / 5.391 |
-| G4 | 125 | 3749 / 2606 | −0.207 / −4.323 | +0.103 | 0.125 / 0.022 | 8.175 / 4.855 |
-| G19 | 50 | 5708 / 3149 | +8.884 / 0 | +0.148 | 0.113 / 0.010 | 11.051 / 9.015 |
-| G19 | 100 | 5707 / 3149 | +0.595 / 0 | +0.151 | 0.124 / 0.021 | 9.349 / 5.767 |
-| G19 | 111.111 | 5720 / 3149 | +0.239 / 0 | +0.133 | 0.127 / 0.024 | 8.716 / 6.594 |
-| G19 | 125 | 5721 / 3149 | −0.252 / −4.264 | +0.085 | 0.130 / 0.027 | 8.115 / 4.818 |
+| L4 | 50 | 3660 / 2280 | +9.242 / 0 | +0.109 | 0.112 / 0.010 | 10.641 / 7.168 |
+| L4 | 100 | 3661 / 2280 | +0.162 / 0 | +0.107 | 0.122 / 0.019 | 9.685 / 6.358 |
+| L4 | 111.111 | 3667 / 2280 | +0.074 / 0 | +0.102 | 0.125 / 0.022 | 8.810 / 5.560 |
+| L4 | 125 | 3681 / 2280 | −0.312 / −6.860 | +0.104 | 0.127 / 0.025 | 8.177 / 4.915 |
+| L8 | 50 | 4061 / 2444 | +9.036 / 0 | +0.094 | 0.114 / 0.011 | 10.732 / 9.959 |
+| L8 | 100 | 4062 / 2444 | +0.393 / 0 | +0.069 | 0.125 / 0.022 | 9.505 / 5.927 |
+| L8 | 111.111 | 4067 / 2444 | +0.507 / 0 | +0.074 | 0.128 / 0.025 | 8.343 / 5.236 |
+| L8 | 125 | 4089 / 2444 | −0.259 / −2.168 | +0.087 | 0.131 / 0.028 | 8.196 / 4.950 |
 
-两版最高已测通过的 OOC 频点均为 **111.111 MHz（9 ns）**，按原 299 帧换算的信息吞吐率分别为 22.763、32.433 Mbit/s。G19 在 9 ns 下的最差路径从 b 寄存器到 high_window。两版在 125 MHz 均未满足 Setup，未将该频点折算为有效吞吐率。离散的独立实现不能证明绝对 Fmax。OOC 没有外部 I/O 延迟预算和分区引脚位置，Vivado 报告 `Route 35-198`，结论限于受约束的内部路径。功耗为 Vivado 默认活动率、无 SAIF 的 vectorless 估计，按报告精度取整。没有板上功耗数据，不能用这些估计推断每个码型的实测能耗。
+两版最高已测通过 **111.111 MHz**。各频点独立实现，布局变化会影响裕量，不能把它解释为精确 Fmax。125 MHz 的两条最差路径均为 `local_min_reg → remaining_reg`，跨越 12 级组合逻辑。100 MHz 也受该反馈限制。L8 在 50 MHz 单独实现中的最差路径是配置状态到 capacity 的使能，布线占 9.959 ns。OOC 未设外部输入输出延迟和分区引脚位置，`Route 35-198` 限制端口路径分析，比较仅针对内部约束。
 
-### 5.2 剩余瓶颈与并行度
+功耗采用 Vivado 默认活动率的 vectorless 估计，未导入 SAIF。L8 的 100 MHz 估计值较 G19 高 1 mW。这个差值不能证明真实功耗有显著变化，也不能从中推出单码型实测能耗。
 
-- 100 MHz 两版最差路径均从 `local_min_reg` 经过全局八选一和下标译码返回 `remaining_reg`，共 12 级逻辑。G19 的 [关键路径](../reports/general/g19/ooc/clk10/critical_setup.rpt) 为 3.582 ns 逻辑加 5.767 ns 布线。125 MHz 同样受此反馈路径限制。增加校验通道不能加速这个环。
-- G19 的 [50 MHz 最差路径](../reports/general/g19/ooc/clk20/critical_setup.rpt) 从 j0 到 high_window，布线占 81.58%，路径上可见扇出 88、75、130 的网。共享地址减小独立读端口需求，同时让一组控制信号驱动更多选择器。此处报告的是该路径上的扇出，不代表全芯片最大值。
-- 100 MHz 的 [G4](../reports/general/g4/ooc/clk10/utilization_hierarchical.rpt) 和 [G19](../reports/general/g19/ooc/clk10/utilization_hierarchical.rpt) 中，row_search 连同下级从 1269 LUT / 226 FF 增到 3219 LUT / 769 FF，选择器从 2072 / 156 变为 2099 / 156。整体 LUT 增加 53.04%，FF 增加 20.84%。Vivado 有跨层优化，不能把某个子层的 LUT 数直接解释成纯调度逻辑的面积。
+### 5.3 相同码型与边界的公平比较
 
-## 6. 性能、通用性代价及规模变化
+C 是 start 接受沿到 done 置位沿的间隔。复用当前配置、连续输入且不跨帧重叠时，最短启动间隔 C+1。以 MHz 计 f，平均延迟为 $\bar C/f$ μs，信息处理吞吐率为 $kf/(\bar C+1)$ Mbit/s，码字吞吐率把 k 换为 n。每 F 帧重装一次配置时分母增加 $(n+1)/F$。统计包含耗尽帧。未基于信道和真实发送字测量 BER、FER 或有效载荷吞吐率。
 
-### 6.1 固定 BCH(31,21) 公平对照
+**原 BCH(31,21) 的 299 帧。** 相同 Q5、LW20/HW4、ABBAS_SCHEDULE、134 帧预期失败。表中硬件指标均取 100 MHz OOC，50 MHz 一列只给该频点下的吞吐率。
 
-同一器件、Q5、原有 299 帧、LW20/HW4，均采用 ABBAS_SCHEDULE。各版 134 帧预期失败。旧版结果来自 [冻结的对照表](../reports/v3/comparison.csv)。V1 使用 STRICT_LW，其 138 帧预期失败属于不同策略，不并入此表。功耗列为 50 / 100 MHz OOC 总功耗估计。最大周期是这组输入的观测值。
+| 核心 | LUT / FF | WNS / WHS ns | 平均 / 最大周期 | 平均延迟 μs | 50 / 100 MHz Mbit/s | 功耗 W |
+|---|---:|---:|---:|---:|---:|---:|
+| V3-parallel | 3938 / 1357 | +2.393 / +0.126 | 16.789 / 23 | 0.168 | 59.024 / 118.049 | 0.136 |
+| V3-stream | 4607 / 1137 | +0.588 / +0.117 | 39.980 / 62 | 0.400 | 25.622 / 51.245 | 0.190 |
+| G4 | 3729 / 2606 | +0.495 / 0.155 | 101.505 / 173 | 1.015 | 10.243 / 20.487 | 0.120 |
+| G19 | 5707 / 3149 | +0.595 / 0.151 | 70.943 / 118 | 0.709 | 14.595 / 29.190 | 0.124 |
+| L4 | 3661 / 2280 | +0.162 / 0.107 | 45.478 / 70 | 0.455 | 22.591 / 45.182 | 0.122 |
+| L8 | 4062 / 2444 | +0.393 / 0.069 | 41.341 / 63 | 0.413 | 24.799 / 49.597 | 0.125 |
 
-| 核心 | 50 MHz LUT / FF | 平均 / 最大周期 | 50 MHz 平均延迟 μs | 50 / 100 MHz 信息吞吐率 Mbit/s | 功耗 W |
-|---|---:|---:|---:|---:|---:|
-| V2c | 8746 / 2765 | 56.826 / 90 | 1.137 | 18.158 / 未收敛 | 0.150 / 0.204 |
-| V3-stream | 4605 / 1137 | 39.980 / 62 | 0.800 | 25.622 / 51.245 | 0.145 / 0.190 |
-| V3-parallel | 3938 / 1357 | 16.789 / 23 | 0.336 | 59.024 / 118.049 | 0.119 / 0.136 |
-| G4 | 3729 / 2606 | 101.505 / 173 | 2.030 | 10.243 / 20.487 | 0.111 / 0.120 |
-| G19 | 5708 / 3149 | 70.943 / 118 | 1.419 | 14.595 / 29.190 | 0.113 / 0.124 |
+L8 比 G19 少 28.82% LUT、22.39% FF、41.73% 平均周期。相比 V3-parallel 多 124 LUT、1087 FF，平均周期约为其 2.46 倍。固定全并行版将 331 个多错候选一次展开，单错又有列唯一性保证。通用实现保留可写 H、精确仲裁、排名表和迭代控制，不能把整机资源差值单独算作 H 的代价。
 
-- 两版通用核心在该组的参考查询均为 63044。G4 共检查 64652 个有效候选、30350 拍，G19 为 64701 个、21212 拍。G19 的 9138 拍差额与多错窗口从 27073 减到 17935 的差额相等。
-- 对比 V3-parallel，在相同 100 MHz 下 G19 多 1769 LUT（+44.92%）和 1792 FF（+132.06%），BCH 平均周期为其 4.23 倍。G4 的 LUT 可减少 5.31%，FF 增加 92.04%。这些是整机差值，包含可加载 H、宽度和规模增加、选择器、窗口及调度变化，不能归因于 H 存储单项。
-- 原 V3-parallel 的 331 个多错候选固定连线一次并行判断，且单错不需仲裁。G19 在该码上搜尽要扫 104 个窗口，单错还要在匹配集合里取最小。固定业务无需为通用性承担这些开销。
+**CRC(64,48) 固定 32 帧。** 用同一批 64 位输入改变配置，HW8 只比较支持它的两版。另列随机满秩 (47,35) 的 32 帧。吞吐率按 100 MHz OOC 换算。
 
-### 6.2 固定码长，改变搜索边界
+| 码长和 LW/HW | 预期失败 | G4 / G19 平均周期 | L4 / L8 平均周期 | L4 / L8 信息吞吐率 Mbit/s |
+|---|---:|---:|---:|---:|
+| 64，20/4 | 29 | 157.125 / 107.281 | 61.969 / 55.625 | 76.228 / 84.768 |
+| 64，40/2 | 28 | 116.594 / 78.031 | 81.688 / 79.875 | 58.050 / 59.351 |
+| 64，40/3 | 28 | 591.469 / 246.750 | 167.750 / 120.188 | 28.444 / 39.608 |
+| 64，40/4 | 28 | 1579.219 / 753.938 | 402.281 / 281.406 | 11.902 / 16.997 |
+| 64，40/8 | 26 | 不支持 | 829.500 / 626.406 | 5.780 / 7.651 |
+| 47，32/4 | 15 | 601.250 / 331.375 | 179.938 / 137.688 | 19.344 / 25.237 |
 
-令 H 的第 i 列为 $x^i\bmod(x^{16}+x^{12}+x^5+1)$，i 从 0 到 63，实际秩 16。四组均使用相同 32 帧，含定向帧和均匀随机量化值。表中候选数含零与全部单错，延迟和吞吐按 50 MHz OOC 换算。
+在 CRC LW40/HW4 上，L8 相比 G19 减少 62.67% 周期。但 HW2 时平均增加 1.844 拍。原因是权重组等待到 U−1 个排名，少量的双错窗口无法覆盖每两拍一项的排序延迟。HW8 将多错集合从 4565 增至 8656，前缀数和短行数也增加。32 帧中耗尽数从 28 到 26，仅代表这组输入。
 
-| LW / HW | 候选上限 | 预期失败 | G4 / G19 平均周期 | G4 / G19 平均延迟 μs | G4 / G19 信息吞吐率 Mbit/s |
-|---|---:|---:|---:|---:|---:|
-| 20 / 4 | 396 | 29 | 157.125 / 107.281 | 3.143 / 2.146 | 15.178 / 22.165 |
-| 40 / 2 | 445 | 28 | 116.594 / 78.031 | 2.332 / 1.561 | 20.409 / 30.368 |
-| 40 / 3 | 1906 | 28 | 591.469 / 246.750 | 11.829 / 4.935 | 4.051 / 9.687 |
-| 40 / 4 | 4630 | 28 | 1579.219 / 753.938 | 31.584 / 15.079 | 1.519 / 3.179 |
+### 5.4 有效并行度和短码开销
 
-候选更多时也可能更快。LW40/HW2 的 380 个多错候选在 G19 仅需 38 个窗口，LW20/HW4 的 331 个却要 104 个窗口。HW2 搜尽时 G19 的 86 拍中有 42 拍在等前缀。HW4 搜尽时只等 8 拍，827 个窗口成为主要开销。随着 h 增加，固定最小排名的组合数迅速上升。更大边界并未在这批输入中持续降低耗尽数，样本没有信道模型或发送真值，不能据此估计 BER、FER 或编码增益。
+完整搜尽时的利用率为合法多错数除以实际发射批次及物理比较器数的乘积。旧版为 G4/G19 的 4/19 路，新版为 L4/L8 的 16/32 路。空前缀在新设计中不占用比较批次，但占用生成器时钟。
 
-### 6.3 固定 LW40/HW4，改变 n
+| n，LW/HW | 多错数 | G4 / G19 批次 | L4 / L8 批次 | G19 / L4 / L8 利用率 |
+|---|---:|---:|---:|---:|
+| 31，20/4 | 331 | 159 / 104 | 40 / 32 | 16.75% / 51.72% / 32.32% |
+| 64，40/4 | 4565 | 1751 / 827 | 420 / 284 | 29.05% / 67.93% / 50.23% |
+| 64，40/8 | 8656 | 不支持 | 935 / 697 | — / 57.86% / 38.81% |
 
-使用十行 H，列 i 为第 `i mod 10` 个单位向量，硬判决仅前十位为 1。初始 syndrome 有十个 1，四次及以内翻转无法清零，因而每个长度都必定搜尽。每个长度使用一帧构造输入以隔离提前终止的影响。
+保留原十行重复单位列构造，硬判决仅前十位为 1，四次翻转不能清空 syndrome。固定 LW40/HW4，n=15、31、47、64 的 G19 均为 841 拍，L8 依次为 **258、310、313、313** 拍。n≥39 后多错排名集合不再扩大。n=15 有 22 个跳过的前缀。更极端的 n=9、LW40/HW8 测试有 248 个跳过前缀、184 个有效批次。该架构在短码且上限过宽时仍有明显扫描成本。L4 的利用率较高，L8 的绝对批次数较少。
 
-| n | 合法多错数 | 含零与单错 | G4 / G19 检查窗口 | G4 / G19 周期 | G4 / G19 通道利用率 |
-|---:|---:|---:|---:|---:|---:|
-| 15 | 1732 | 1748 | 1751 / 827 | 1765 / 841 | 24.73% / 11.02% |
-| 31 | 4488 | 4520 | 1751 / 827 | 1765 / 841 | 64.08% / 28.56% |
-| 47 | 4565 | 4613 | 1751 / 827 | 1765 / 841 | 65.18% / 29.05% |
-| 64 | 4565 | 4630 | 1751 / 827 | 1765 / 841 | 65.18% / 29.05% |
+### 5.5 适用范围与最终选择
 
-利用率为合法多错数除以 $P\times B$。m≤40 时最多引用排名 39，因此 n≥39 后多错集合不再随码长增长。较短码只屏蔽越界通道，整行无效仍会发射，节省了边界跳转逻辑，却浪费周期。另一个满秩稠密矩阵 (47,35)、LW32/HW4 的 32 帧中有 15 帧耗尽，平均周期 601.250 / 331.375，50 MHz 信息吞吐率 2.906 / 5.265 Mbit/s。
+对于可切换码型和宽搜索边界，L8 比 L4 在 100 MHz 下多 401 LUT、164 FF 和约 3 mW 估计功耗。原 805 帧总周期从 49,132 降至 39,996，且 AX7020 有足够容量，因此板级选择 L8。面积最优先时可选 L4。对固定 BCH 的吞吐率需求仍应评估 V3-parallel。
 
-**选择依据。** G19 覆盖 LW40 下最大的 j=19，一行至多一拍发射。它相对 G4 的物理宽度为 4.75 倍，最大 CRC 配置的平均周期加速仅 2.09 倍，小码 Hamming(7,4) 则均为 4.5 拍。考虑目标器件的资源余量和大搜索边界的延迟，板级采用 G19。若面积优先，G4 保留了相同的配置范围和译码结果。尚存的短码空窗口、最小值反馈和宽窗口选通信号布线开销均可从上述数据直接观察。
+增加 HW 对应增加剩余量状态槽和公共 XOR 输入，无须为每种 HW 再推一条分拆方程。若将 LW 提高到 45 或以上，须同步审查 HW 容量、排名和余量位宽、前缀列地址、优先标签、配置格式与超时上界。当前通用性止于表列范围。除短码前缀外，排序反馈、列写入的高扇出和末行通道空闲仍是限制。
 
-## 7. AX7020 板级准备
+## 6. AX7020 板级验证准备
 
-[单独的板级顶层](../board/general/ax7020_general.sv) 与 [构建 Tcl](../scripts/general/board.tcl) 使用原 [引脚约束](../board/ax7020.xdc) 的副本。教程 V1.01 PDF 第 36–37 页给出 U18 的 50 MHz 时钟，第 58–60 页给出 N15 低有效按键和 M14、M15、K16、J16 低有效 LED，第 34、103–104 页为 LVCMOS33 的依据。板级设计的配置来自预置 ROM，通用核心有运行时接口，当前板级外壳没有主机写配置通道。
+[板级 RTL](../board/general/ax7020_general.sv) 从 ROM 自动加载全部 31 组配置。通用译码器有运行时握手，板级外壳只内置测试序列，没有外部主机配置通道。沿用 [原 AX7020 XDC](../board/ax7020.xdc) 副本，教程 V1.01 第 36–37 页的 U18、50 MHz，第 58–60 页的 N15 低有效 KEY1 和 M14、M15、K16、J16 低有效 LED，第 34、103–104 页的 LVCMOS33。LED 依次表示运行、完成、通过、失败。
 
-- ROM 为 1550×387 bit。高两位 00 表示配置头，01 为 H 列，10 为帧，11 停机。帧含 320 位 LLR 与 65 位期望值 `{decode_fail,codeword}`。FETCH、SEND、WAIT_RESULT、HALT 顺序工作，超时、配置拒绝或比较失败单独判错。LED[0…3] 依次表示运行、完成、通过、失败。
-- 板级综合插入 ILA 前为 5885 LUT、3421 FF、21.5 BRAM36 等效。含 ILA 的[布线结果](../reports/general/g19/board/ax7020_50mhz/utilization.rpt)为 **7528 LUT、6737 FF、29.5 BRAM36 等效、0 DSP**，分别占器件 14.15%、6.33%、21.07%、0%。[层次报告](../reports/general/g19/board/ax7020_50mhz/utilization_hierarchical.rpt) 中译码器为 5749 LUT、3149 FF、0 BRAM，ILA 为 8 BRAM36。
-- 20 ns 下 WNS/WHS 为 +8.707/+0.059 ns，TNS/THS 为 0，routing errors 为 0。最差 [Setup](../reports/general/g19/board/ax7020_50mhz/critical_setup.rpt) 从分拆控制到 high_window，11.277 ns 中布线占 9.062 ns。最差 Hold 位于 ILA 存储路径。总功耗估计 0.131 W，动态 0.023 W。
-- [bitstream DRC](../reports/general/g19/board/ax7020_50mhz/bitstream_drc.rpt) 无阻塞错误，有 PDCN-1569 三项、RTSTAT-10 和 ZPS7-1 各一项 Warning。[方法学报告](../reports/general/g19/board/ax7020_50mhz/methodology.rpt) 另列 LUTAR-1、SYNTH-6、XDCB-5。内部无未约束端点，按键同步首级和 LED 采用原 XDC 例外。未引入 PS。
-- ILA 深度 1024、输入寄存一级，依次观察 control 16 位、counts 45 位、cycles 80 位、actual 和 expected 各 65 位。深度不足以覆盖整轮，后续可在 complete 或 bad 触发查看终态。仿真预期为 configs=21、frames=passed=805、failed=0、decode_failures=328、无超时、last=42、max=841、total=80696，`led_n=4'b1001`。板级相邻帧启动间隔为 C+3。首配置头握手至停机共 $80696+3\times805+2\times744=84599$ 拍，即 1.69198 ms，含重新配置开销。
-- 本机构建目录提供 [工程](../build/general/g19/board/ax7020_50mhz/general.xpr)、[BIT](../build/general/g19/board/ax7020_50mhz/general.bit)、[LTX](../build/general/g19/board/ax7020_50mhz/general.ltx) 与 routed.dcp。二进制及波形按现有规则由 Git 忽略。BIT、LTX、DCP 的 SHA-256 见 [ready.json](../reports/general/g19/board/ax7020_50mhz/ready.json)。**未执行 Program Device，未采集真实波形，以上自检计数均来自仿真。**
+最初 2105×387 bit 命令 ROM 超出 2048 字深度，1228 个非帧命令只需短字。最终采用 2105×24 bit 控制 ROM，保存 2 位操作码和最多 22 位参数，另用 877×385 bit 数据 ROM 只保存 LLR、期望码字及失败位。FETCH 按 PC 和已完成帧数同步并行读取，两版 BIST 逐帧周期相同。
 
-## 8. 复现与归档
+| 50 MHz，含 ILA | LUT / FF | BRAM36 等效 / DSP | WNS / WHS ns | 总功耗 W |
+|---|---:|---:|---:|---:|
+| [原通用 G19，805 帧](../reports/general/g19/board/ax7020_50mhz/utilization.rpt) | 7528 / 6737 | 29.5 / 0 | +8.707 / +0.059 | 0.131 |
+| [L8 单 ROM，877 帧](../reports/general/l8/board/ax7020_50mhz/utilization.rpt) | 5878 / 6426 | 51 / 0 | +7.864 / +0.052 | 0.134 |
+| [L8 双 ROM，877 帧](../reports/general/l8/board/split_50mhz/utilization.rpt) | 5881 / 6033 | 22 / 0 | +8.656 / +0.057 | 0.130 |
 
-从项目根目录执行，使用 Windows Python 3.11、Vivado 2025.1 和 WSL Verilator。`run.py` 与 `netlist.py` 拒绝复用既有实验目录。以下复跑命令使用新名字，重复执行时需另选名称。`summarize.py` 固定核验本文的归档实验名，默认可在只含源码和报告的工作树中运行。本地有原产物时加 `--artifacts` 核对哈希。
+双 ROM 节省 29 块等效 BRAM，最终 14 块用于 BIST，8 块用于 ILA。布线后占用器件 LUT 11.05%、FF 5.67%、BRAM 15.71%。TNS/THS 均为零，无路由错误。[最差 Setup](../reports/general/l8/board/split_50mhz/critical_setup.rpt) 从选择器 position 到低侧 RAM 数据输入，10.841 ns 中布线占 9.763 ns。最差 Hold 在 ILA 采样存储器。[bitstream DRC](../reports/general/l8/board/split_50mhz/bitstream_drc.rpt) 无 Error，保留 PDCN-1569、RTSTAT-10、ZPS7-1 警告。[方法学报告](../reports/general/l8/board/split_50mhz/methodology.rpt) 另列 LUTAR-1、SYNTH-6、XDCB-5。
+
+ILA 深度 1024，输入寄存一级。control、counts、cycles、actual、expected 分别为 16、45、80、65、65 位。可在 complete 或 bad 触发查看终态。仿真预期为 configs=31、frames=passed=877、failed=0、decode_failures=359、无超时、last=27、max=730、total=67347，`led_n=4'b1001`。首个配置头到停机 $67347+3\times877+2\times1227=72432$ 拍，即 1.44864 ms。当前 BIST 配置计数为 5 位，31 组已到上限，扩展向量时需调整对应计数与探针。
+
+**交付为 split_50mhz，未执行 Program Device，未进行实板采集。** [工程](../build/general/l8/board/split_50mhz/general.xpr) · [BIT](../build/general/l8/board/split_50mhz/general.bit) · [LTX](../build/general/l8/board/split_50mhz/general.ltx) · [产物 SHA-256](../reports/general/l8/board/split_50mhz/ready.json)。构建文件和 WDB 在本地 `build/`，由 Git 忽略。
+
+## 7. 复现与归档
+
+在项目根目录、Vivado 2025.1 和 Python 3.11 环境运行。实验名不得重用，以下用 `repeat` 前缀。归档的 `final10` 使用 10 ns，其他后缀同理。`summarize.py` 按本文固定的归档目录核对，只有保留原始本地构建时才加 `--artifacts`。
 
 ```powershell
-python -m unittest discover -s model -p "test_*.py" -v
 python -m model.general_vectors
-foreach ($d in 'g4','g19') {
+python -m unittest discover -s model -p "test_*.py" -v
+foreach ($d in 'l4','l8') {
     $p = $d.Substring(1)
     wsl -e verilator --lint-only --sv -Wall -Wno-fatal "-GLANES=$p" --top-module general_decoder -f scripts/general/rtl.f
-    python scripts/general/run.py $d rows rows_repeat
-    python scripts/general/run.py $d top top_repeat
-    foreach ($period in 20,10,9,8) {
-        python scripts/general/run.py $d ooc "clk$($period)_repeat" --period $period
+    python scripts/general/run.py $d rows repeat_rows
+    python scripts/general/run.py $d priority repeat_priority
+    python scripts/general/run.py $d top repeat_top
+    foreach ($t in 20,10,9,8) {
+        python scripts/general/run.py $d ooc "repeat$t" --period $t
     }
-    python scripts/general/netlist.py $d clk10_repeat netlist_repeat --rtl top_repeat
+    python scripts/general/netlist.py $d repeat10 repeat_netlist --rtl repeat_top
 }
-python scripts/general/run.py g19 bist bist_repeat
-python scripts/general/run.py g19 board board_repeat
+python scripts/general/run.py l8 bist repeat_bist
+python scripts/general/run.py l8 board repeat_board
 python scripts/general/summarize.py --artifacts
 ```
 
-定向优先级测试不读 ROM，可在独立目录直接运行 XSim。
-
-```powershell
-$root = (Get-Location).Path
-$rtl = Get-Content scripts/general/rtl.f | ForEach-Object { Join-Path $root $_ }
-foreach ($p in 4,19) {
-    $dir = New-Item -ItemType Directory -Path "build/general/g$p/simulation/priority_repeat"
-    Push-Location $dir.FullName
-    try {
-        xvlog -sv -d "LANES=$p" @rtl "$root/tb/general/tb_priority.sv"
-        xelab --debug typical --mt off work.tb_priority -s tb_priority
-        xsim tb_priority -R
-    } finally {
-        Pop-Location
-    }
-}
-```
-
-`reports/general/{g4,g19}/simulation/` 保存 XSim 编译、展开、运行日志和逐帧或逐组 CSV。行为级 WDB 位于相应的 `build/general/` 目录。`ooc/clk20、clk10、clk9、clk8` 各自保留约束、输入哈希、综合及布线报告。板级单独归档在 `g19/board/ax7020_50mhz`。在其他工作树中重新构建的二进制随环境和时间戳可能变化，必须使用同次构建的 BIT 与 LTX。
+原 `partition_rows.sv`、`row_search.sv` 和旧版专用构建选择已移除。旧实现可由 `6cc12b4` 恢复，历史报告仍在 `reports/general/g4`、`g19`。当前 [filelist](../scripts/general/rtl.f) 只引用一套实现。`reports/general/l4`、`l8` 归档最终四频点、网表、仿真及 100 MHz 中间试验，首版与双 ROM 的板级报告分开保存。中间试验输入哈希对应当时源码，不能用最终 RTL 逐项复现。额外中间扫描和重复的模块自检原始日志存放于本地 `build/general/` 的对应 `trial_reports` 目录。

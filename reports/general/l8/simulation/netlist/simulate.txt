@@ -1,0 +1,22 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat routed_sim -R
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Tue Dec 15 18:29:03 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/routed_sim/xsim_script.tcl
+# xsim {routed_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS tb_netlist frames=877
+$finish called at time : 694670 ns : File "D:/G3S1/VLSI/Project/tb/general/tb_netlist.sv" Line 60
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:38 . Memory (MB): peak = 194.254 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 52232 KB (Peak: 52232 KB), Simulation CPU Usage: 37905 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 15 18:29:43 2026...

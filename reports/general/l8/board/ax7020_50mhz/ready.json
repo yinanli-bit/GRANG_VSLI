@@ -1,0 +1,11 @@
+{
+  "design": "l8",
+  "period_ns": 20,
+  "programmed": false,
+  "hardware_verified": false,
+  "artifact_sha256": {
+    "general.bit": "84b97de87f19c1a048ef4c4c948fe3642ba0d45a115911467c44811a98079f6f",
+    "general.ltx": "3dd0038cb4ad1651d64fca88f00905781a70f3b036c28b0ef4e7e2b35bb40b31",
+    "routed.dcp": "9a9963b5a5a8757a2176e963bbc4ff9f76f14a58a5bfece57218ed3a209e738c"
+  }
+}

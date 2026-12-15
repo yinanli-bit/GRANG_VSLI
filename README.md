@@ -1,19 +1,25 @@
 # ORBGRAND · V1 基线、V2 Abbas 复现与 V3 架构优化
 
-## V3-General 通用译码器
+## V3-General · 八错 Landslide
 
-[设计、实验与复现命令](docs/V3_GENERAL_OPTIMIZATION.md) · [运行时配置集](tb/general/vectors/profiles.json) · [逐配置性能](reports/general/profiles.csv) · [综合和布线结果](reports/general/implementation.csv)
+[设计、实测和复现命令](docs/V3_GENERAL_OPTIMIZATION.md) · [配置与向量清单](tb/general/vectors/profiles.json) · [分组性能](reports/general/landslide_profiles.csv) · [综合与布线](reports/general/landslide_implementation.csv) · [核验记录](reports/general/landslide_validation.json)
 
-`dev/v3-general` 在一次综合中支持运行时重载 H，码长 2–64，校验行数 1–min(16,n−1)，LW 上限 1–40，HW 上限 1–4。输出为原始位序码字。保留 ABBAS_SCHEDULE，匹配多列时按可靠性和原始下标选出一个单错。两版共享精确按需排序和双向窗口，仅物理通道数不同。
+2026-12-15 在 `dev/v3-general` 上由 `6cc12b4` 的 G4/G19 重构。单个网表可重载任意支持范围内的二元 H，n=2…64、r=1…min(16,n−1)、LW 上限 1…40、HW 上限 1…8。配置口 `cfg_hw` 扩为 4 位。保留 Q5、精确双拍最小值选择和 ABBAS_SCHEDULE。返回原位完整码字和失败标志。
 
-| 50 MHz OOC | LUT / FF | WNS / WHS ns | BCH(31,21) 平均周期 | CRC(64,48) 平均周期 |
-|---|---:|---:|---:|---:|
-| G4 | 3729 / 2606 | 9.483 / 0.153 | 101.505 | 1579.219 |
-| G19 | 5708 / 3149 | 8.884 / 0.148 | 70.943 | 753.938 |
+L4/L8 采用同一 Landslide 生成器和分库存储，四个相邻 LW 共享前缀。水平展开 4/8 路，每拍最多比较 16/32 个多错。两版均通过 877 帧 RTL 和 100 MHz 布线后功能网表验证。最高已测通过 111.111 MHz，125 MHz 均有 Setup 违例。
 
-BCH 使用原 299 帧和 LW20/HW4。CRC 使用同一组 32 帧和 LW40/HW4。两版均通过 21 组配置、805 帧 RTL 及 100 MHz 布线后功能网表对比，见[验证记录](reports/general/validation.json)。两版 OOC 最高已测通过 111.111 MHz，125 MHz 均未满足 Setup。固定 BCH 的最高吞吐率仍由原 V3 全并行版取得。
+| 100 MHz OOC | LUT / FF | WNS / WHS ns | 原 805 帧总周期 | BCH31 平均周期 | CRC64 平均周期 |
+|---|---:|---:|---:|---:|---:|
+| G4 | 3729 / 2606 | +0.495 / +0.155 | 145660 | 101.505 | 1579.219 |
+| G19 | 5707 / 3149 | +0.595 / +0.151 | 80696 | 70.943 | 753.938 |
+| L4 | 3661 / 2280 | +0.162 / +0.107 | 49132 | 45.478 | 402.281 |
+| L8 | 4062 / 2444 | +0.393 / +0.069 | 39996 | 41.341 | 281.406 |
 
-AX7020 选 G19，50 MHz 含 ROM、自检与 ILA 的板级系统 WNS/WHS 为 +8.707/+0.059 ns。已生成本地 [BIT](build/general/g19/board/ax7020_50mhz/general.bit)、[LTX](build/general/g19/board/ax7020_50mhz/general.ltx) 与 [哈希记录](reports/general/g19/board/ax7020_50mhz/ready.json)。**未下载，未实板验证。**
+BCH31 沿用 299 帧 LW20/HW4，CRC64 使用同一组 32 帧 LW40/HW4。只跑固定 BCH 时原 V3-parallel 更快。原通用架构见 [G4/G19 数据](reports/general/implementation.csv)。
+
+AX7020 选择 L8 双 ROM。50 MHz 含 ILA 的板级系统为 5881 LUT、6033 FF、22 BRAM36 等效，WNS/WHS 为 +8.656/+0.057 ns。BIST 仿真 31 组、877 帧符合预期，其中 359 帧为预期译码失败。**未执行下载或真实上板验证。**
+
+本地 [工程](build/general/l8/board/split_50mhz/general.xpr) · [BIT](build/general/l8/board/split_50mhz/general.bit) · [LTX](build/general/l8/board/split_50mhz/general.ltx) · [哈希](reports/general/l8/board/split_50mhz/ready.json)
 
 ## 固定 BCH 的 V3 优化
 

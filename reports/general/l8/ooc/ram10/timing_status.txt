@@ -1,0 +1,7 @@
+period_ns=10.0
+setup_slack_ns=0.189
+hold_slack_ns=0.078
+setup_start=sc_reg[4]/C
+setup_end=core/gen_rows/upper_reg[0]/D
+hold_start=g_input[52].hard_bits_reg[52]/C
+hold_end=codeword_out_reg[52]/D

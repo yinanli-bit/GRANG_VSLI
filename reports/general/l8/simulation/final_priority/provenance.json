@@ -1,0 +1,23 @@
+{
+  "design": "l8",
+  "task": "priority",
+  "period_ns": null,
+  "part": "xc7z020clg400-2",
+  "base_commit": "6cc12b4b3f658aaf6ccf81287357641938d16ee1",
+  "source_sha256": {
+    "scripts/general/rtl.f": "5c767966b2f70089eb00b953824de78659c1301dd0f165fee519d34d0ab65985",
+    "scripts/run_sim.py": "2eda0a9189b76a3f5f0ac78e6f47dd7ddd404fc268b254ba6fb81c99f55e8f5a",
+    "scripts/general/run.py": "1649c231bccd1df9835b030a4de9de1c0b544841003c0066cf9a4fac21fae90e",
+    "tb/general/vectors/meta.mem": "d27f066e862dccf7773d1565f49a3a6bf8abb8d89fa09b23ba7fdf5fc1890087",
+    "tb/general/vectors/program.mem": "aecab65d9ddf278fee66b4159a1d5c6c8f6177e70c1524e744f6f61212466f1f",
+    "tb/general/vectors/sweeps.mem": "61f60bafc8c70d5d4a0eccd0588c84e04ed43eaf80e703d14b6e0a56d2b3c692",
+    "tb/general/vectors/tuples.mem": "b377a9399d0def96d7b96da22c4b8e0f1de84c2903b819b9060b211716b764a7",
+    "tb/general/vectors/counts.svh": "21bf938ace9a179e3213e593d9f10b76b328dded943da59d185c9fa24de48063",
+    "rtl/general/general_pkg.sv": "eb227f31af0eab5f741ba37fced93e2f6795add96a4ae86dc24b925c599b1c07",
+    "rtl/general/rank_selector.sv": "b3fb62608cfc62c8dad989fea8e26f3111469634a3e4ac2faedb769cb2f9cd9b",
+    "rtl/general/landslide.sv": "208db363fa081f4c7aadd84fb631b9f2ded5f16cd0eef61008ee16ce532c29c3",
+    "rtl/general/landslide_search.sv": "292968694dd1416aeb55b116989307912baef6b06866d7067e2bb2b197e71a19",
+    "rtl/general/general_decoder.sv": "a067894cb0d7a5a175d7326ca0744e525cde7ae59fdb08880fa1cfe025955143",
+    "tb/general/tb_priority.sv": "169d9e1508de5a3b16ba49031410da632ba4cc545833e98d99228c6fb98f5ab8"
+  }
+}

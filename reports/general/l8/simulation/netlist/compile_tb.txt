@@ -1,0 +1,5 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xvlog.bat -sv -i D:\G3S1\VLSI\Project D:\G3S1\VLSI\Project\tb\general\tb_netlist.sv
+EXIT_CODE: 0
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/tb/general/tb_netlist.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_netlist
