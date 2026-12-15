@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=8.707
+hold_slack_ns=0.059
+setup_start=u_decoder/core/rows/next_m3[-1111111109]/C
+setup_end=u_decoder/core/high_window_reg[21]/D
+hold_start=u_ila/inst/ila_core_inst/shifted_data_in_reg[8][194]/C
+hold_end=u_ila/inst/ila_core_inst/ila_trace_memory_inst/SUBCORE_RAM_BLK_MEM_1.trace_block_memory/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/DIADI[13]

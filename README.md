@@ -1,6 +1,23 @@
 # ORBGRAND · V1 基线、V2 Abbas 复现与 V3 架构优化
 
-**V3 最新结果（2026-12-14）** · [优化报告与复现命令](docs/V3_OPTIMIZATION.md) · [同条件比较](reports/v3/comparison.csv) · [板级产物哈希](reports/v3/parallel/board/ax7020_50mhz/ready_to_program.json)
+## V3-General 通用译码器
+
+[设计、实验与复现命令](docs/V3_GENERAL_OPTIMIZATION.md) · [运行时配置集](tb/general/vectors/profiles.json) · [逐配置性能](reports/general/profiles.csv) · [综合和布线结果](reports/general/implementation.csv)
+
+`dev/v3-general` 在一次综合中支持运行时重载 H，码长 2–64，校验行数 1–min(16,n−1)，LW 上限 1–40，HW 上限 1–4。输出为原始位序码字。保留 ABBAS_SCHEDULE，匹配多列时按可靠性和原始下标选出一个单错。两版共享精确按需排序和双向窗口，仅物理通道数不同。
+
+| 50 MHz OOC | LUT / FF | WNS / WHS ns | BCH(31,21) 平均周期 | CRC(64,48) 平均周期 |
+|---|---:|---:|---:|---:|
+| G4 | 3729 / 2606 | 9.483 / 0.153 | 101.505 | 1579.219 |
+| G19 | 5708 / 3149 | 8.884 / 0.148 | 70.943 | 753.938 |
+
+BCH 使用原 299 帧和 LW20/HW4。CRC 使用同一组 32 帧和 LW40/HW4。两版均通过 21 组配置、805 帧 RTL 及 100 MHz 布线后功能网表对比，见[验证记录](reports/general/validation.json)。两版 OOC 最高已测通过 111.111 MHz，125 MHz 均未满足 Setup。固定 BCH 的最高吞吐率仍由原 V3 全并行版取得。
+
+AX7020 选 G19，50 MHz 含 ROM、自检与 ILA 的板级系统 WNS/WHS 为 +8.707/+0.059 ns。已生成本地 [BIT](build/general/g19/board/ax7020_50mhz/general.bit)、[LTX](build/general/g19/board/ax7020_50mhz/general.ltx) 与 [哈希记录](reports/general/g19/board/ax7020_50mhz/ready.json)。**未下载，未实板验证。**
+
+## 固定 BCH 的 V3 优化
+
+**V3 固定码型结果（2026-12-14）** · [优化报告与复现命令](docs/V3_OPTIMIZATION.md) · [同条件比较](reports/v3/comparison.csv) · [板级产物哈希](reports/v3/parallel/board/ax7020_50mhz/ready_to_program.json)
 
 V3 在 `dev/v3-optimization` 保持 V2c 的完整 ABBAS_SCHEDULE 与顶层接口。共享精确奇偶排序和单错旁路，分别构建逐拍发射、全并行两版多错核心。每份 filelist 只选择一个核心。
 

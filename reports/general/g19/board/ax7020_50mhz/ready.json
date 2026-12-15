@@ -1,0 +1,11 @@
+{
+  "design": "g19",
+  "period_ns": 20,
+  "programmed": false,
+  "hardware_verified": false,
+  "artifact_sha256": {
+    "general.bit": "a4592a55338cdb0ebef88966c32a7c91ec0d247314a9f4ec1311627ccdaa748b",
+    "general.ltx": "03d1a45d86f4932615de70f5deb5cd8c77a3f052c0f81de3fe9de13d4eb2db09",
+    "routed.dcp": "2494ceb234150a96f31de590b961012565fbdcd1be3c42f6dab0d9a688277e3d"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "design": "g4",
+  "task": "ooc",
+  "period_ns": 10.0,
+  "part": "xc7z020clg400-2",
+  "base_commit": "fe023f6f8642392a45acb01468e8dabbc52c3af2",
+  "source_sha256": {
+    "scripts/general/rtl.f": "d9b9d742ebcffe02bbd25ce4077269a635f6fceedbeca07165db34c1e9e2a54a",
+    "scripts/run_sim.py": "2eda0a9189b76a3f5f0ac78e6f47dd7ddd404fc268b254ba6fb81c99f55e8f5a",
+    "scripts/general/run.py": "19975d5d7441de93014410d8e49bd7a4e5b92139cbd72a0f18863b655cabc628",
+    "scripts/general/ooc.tcl": "46d8b9b8ecf7714aaad9b38720aaee57697e7a7439483d9173be11f377d3f836",
+    "scripts/implementation_reports.tcl": "46f09376f7b41eec62404f682679981d434febed1b57b79e924dd2594ffacba0",
+    "rtl/general/general_pkg.sv": "3bdc310222997fc4235dd6b04c30bba62292128202b37c97050716342fe974c8",
+    "rtl/general/rank_selector.sv": "b3fb62608cfc62c8dad989fea8e26f3111469634a3e4ac2faedb769cb2f9cd9b",
+    "rtl/general/partition_rows.sv": "f0f1171e953dd799524352c4ca3a061b8b5892b154cc9a28e18c3ddf735b01c5",
+    "rtl/general/row_search.sv": "eda6d6b8508014dcbda060c7db154b4cf8d0b86cea87e2f0f6728d0e1e26b27a",
+    "rtl/general/general_decoder.sv": "d2c1dc146e081365dd42fc7bfb649f2787b039a70aa444ce6f55ad5d39f31caa"
+  }
+}

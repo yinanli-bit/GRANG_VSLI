@@ -1,0 +1,16 @@
+COMMAND: wsl -e verilator --lint-only --sv -Wall -Wno-fatal -GLANES=4 --top-module general_decoder -f scripts/general/rtl.f
+EXIT_CODE: 0
+
+%Warning-UNUSEDSIGNAL: rtl/general/rank_selector.sv:14:44: Bits of signal are not used: 'best'[11:6]
+                                                         : ... note: In instance 'general_decoder.sorter'
+   14 |     key_t leaves [0:N-1], local_min [0:7], best;
+      |                                            ^~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.047
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/general/row_search.sv:15:16: Signal is not used: 'm'
+                                                      : ... note: In instance 'general_decoder.core'
+   15 |     wire [5:0] m, j0, high;
+      |                ^
+- V e r i l a t i o n   R e p o r t: Verilator 5.047 devel rev v5.046-127-g9180eebdb
+- Verilator: Built from 0.106 MB sources in 6 modules, into 0.424 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.337 s (elab=0.044, cvt=0.123, bld=0.000); cpu 0.196 s on 1 threads; allocated 35.703 MB

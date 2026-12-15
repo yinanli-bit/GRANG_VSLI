@@ -1,0 +1,7 @@
+period_ns=10.0
+setup_slack_ns=0.595
+hold_slack_ns=0.151
+setup_start=sorter/g_local[3].local_min_reg[3][7]/C
+setup_end=sorter/remaining_reg[43]/D
+hold_start=g_input[16].active_reg[16]/C
+hold_end=g_input[16].hard_bits_reg[16]/D

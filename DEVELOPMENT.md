@@ -7,6 +7,7 @@
 > V1 已冻结于 `81a9a5f9d25c296834e1e2e2a0f4209dd026c9fc`，基准为 [docs/V1_BASELINE.md](docs/V1_BASELINE.md)。
 > 2026-12-10 正式授权并完成 V2a/b/c 的功能验证、独立综合/实现及板级 bitstream 准备；V2 未上板，等待人工审查，见第 14 节。
 > 2026-12-14 授权 V3，在独立分支完成两种等价架构及最终板级文件，见 [V3 优化报告](docs/V3_OPTIMIZATION.md)。V3 尚未上板。
+> V3-General 在 `dev/v3-general` 完成通用 H、运行时搜索配置、两种物理并行度对照和 G19 板级准备，见 [通用架构报告](docs/V3_GENERAL_OPTIMIZATION.md) 与第 15 节。尚未上板。
 > 后续优化必须保留可比较的基准版本。
 
 ## 1. 文献与项目边界
@@ -501,3 +502,12 @@ V2b/c 的预期 decode_fail=134；验收不再引用 V1 固定的 138。采集�
 
 **本轮未 Program Device、未采集 V2 实板数据、未修改设备配置。** 代码与实验交付后停止，等待人工审查和另行授权上板。
 未提交、推送或合并至 main，未进入 V3/V4、PS+PL 或其他功能。完整结果和限制见 README、docs/V2_REPRODUCTION.md 与 reports/v2/validation.json。
+
+## 15. V3-General 运行时配置与验证边界
+
+从固定 V3 的 `fe023f6` 派生。原有版本按各自接口和向量继续保留。通用版本独立使用 `rtl/general`、`scripts/general`、`tb/general`、`board/general`、`build/general` 和 `reports/general`。
+
+- `general_decoder` 沿用 Q5、硬判决与 ABBAS_SCHEDULE。空闲时先接收一个配置头，再按原始位序写 n 列 H。每套配置可连续译多帧。复位后须重新配置。统一检查完整码字与失败位，信息维数按 n−rank(H) 计算。
+- 同一硬件可选 n=2–64、r=1–min(n−1,16)、LW=1–40、HW=1–4。单错覆盖所有有效位置，允许零列和重复列。多错按需精确取前缀，按整数分拆发射双向窗口。只在综合时选择 4 或 19 路。
+- 对两版分别核查 11 组完整多错序列、定向优先级、805 帧 RTL 与布线后功能网表。区分串行参考序号、实际检查数和周期。性能比较单列原 299 帧 BCH，其他码型独立统计。
+- 板级仅构建 G19。ROM 顺序发出 21 组配置和 805 帧，预期译码失败 328 帧。板级自检为仿真结果。已生成 50 MHz BIT/LTX，未连接设备。实验细节与限制见 [V3_GENERAL_OPTIMIZATION.md](docs/V3_GENERAL_OPTIMIZATION.md)。

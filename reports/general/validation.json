@@ -1,0 +1,50 @@
+{
+  "base_commit": "fe023f6f8642392a45acb01468e8dabbc52c3af2",
+  "branch": "dev/v3-general",
+  "golden_regeneration_matches": true,
+  "python_tests": 24,
+  "lint": "no errors, warnings retained",
+  "routed_funcsim_100mhz_frames_per_design": 805,
+  "rtl_frames_per_design": 805,
+  "board_simulation_only": {
+    "configs": 21,
+    "frames": 805,
+    "passed": 805,
+    "failed": 0,
+    "decode_failures": 328,
+    "timed_out": false,
+    "config_fault": false,
+    "last_cycles": 42,
+    "max_cycles": 841,
+    "total_cycles": 80696,
+    "header_to_halt": 84599
+  },
+  "ltx_probes": {
+    "debug_control": 16,
+    "debug_counts": 45,
+    "debug_cycles": 80,
+    "debug_actual": 65,
+    "debug_expected": 65
+  },
+  "design": "g19",
+  "period_ns": 20,
+  "programmed": false,
+  "hardware_verified": false,
+  "artifact_sha256": {
+    "general.bit": "a4592a55338cdb0ebef88966c32a7c91ec0d247314a9f4ec1311627ccdaa748b",
+    "general.ltx": "03d1a45d86f4932615de70f5deb5cd8c77a3f052c0f81de3fe9de13d4eb2db09",
+    "routed.dcp": "2494ceb234150a96f31de590b961012565fbdcd1be3c42f6dab0d9a688277e3d"
+  },
+  "inputs_sha256": {
+    "model/general_vectors.py": "a0e4cecc0bbe7f6b49f1c974945cb8b8c5dabd73c17f714950bd2f638c006cbc",
+    "model/test_general.py": "5cf0638076a6a9cd26d8132969a2a86be53eeacf9aa236aae03922e7bdbc9274",
+    "model/orbgrand.py": "c3df20f0de4addd44ff5e011f2763b7e0a765b7f300ab794227da1a661432ec4",
+    "model/bch.py": "b8463bc5a8b543dbdfd856c377426dc78fa0549822d9bfae9c47ea23ea467702",
+    "model/generate_vectors.py": "be25677487f8a1ea1270f0ea98e7e5be46f0a711ffdde7b289e34112edf6cc09",
+    "tb/vectors/llrs.mem": "474ed394f4528e5de1aa84230bcfd6726344bc585ebe81a23d6d6f818394f417",
+    "tb/v3/vectors/expected.mem": "1356cc9dc7d64e5b18780023a7fc9a21820091ecb02c149d35631296de1b4ebe",
+    "tb/general/vectors/profiles.json": "e0b4bab33868ce5bcf07274d8cdd61fedd61c7c30a2ddb5381b9bd8d4a3ecbda",
+    "scripts/general/summarize.py": "91db60d70cbbbca2d1790e3e8ff6a5594648b91328cad428bdf9ca57339235d0",
+    "scripts/summarize_impl.py": "698d7687e5e1e3dd9981966205cfcb654cedc1e0178af11934dc7b7ecc3383c6"
+  }
+}

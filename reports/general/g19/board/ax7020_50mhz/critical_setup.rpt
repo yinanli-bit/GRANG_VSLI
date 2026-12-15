@@ -1,0 +1,744 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Mon Dec 14 18:55:22 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -sort_by slack -file D:/G3S1/VLSI/Project/reports/general/g19/board/ax7020_50mhz/critical_setup.rpt
+| Design       : ax7020_general
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             8.707ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[21]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.277ns  (logic 2.215ns (19.641%)  route 9.062ns (80.359%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.480ns = ( 24.480 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         2.045    13.258    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X107Y68        LUT5 (Prop_lut5_I1_O)        0.267    13.525 r  u_decoder/core/rows/high_window[197]_i_4/O
+                         net (fo=2, routed)           0.515    14.040    u_decoder/core/rows/high_window[197]_i_4_n_0
+    SLICE_X106Y68        LUT6 (Prop_lut6_I5_O)        0.105    14.145 r  u_decoder/core/rows/high_window[69]_i_3/O
+                         net (fo=2, routed)           0.686    14.831    u_decoder/core/rows/high_window[69]_i_3_n_0
+    SLICE_X106Y70        LUT3 (Prop_lut3_I0_O)        0.119    14.950 r  u_decoder/core/rows/high_window[69]_i_2/O
+                         net (fo=4, routed)           0.892    15.842    u_decoder/core/rows/high_window[69]_i_2_n_0
+    SLICE_X103Y70        LUT6 (Prop_lut6_I3_O)        0.267    16.109 r  u_decoder/core/rows/high_window[21]_i_1/O
+                         net (fo=1, routed)           0.000    16.109    u_decoder/core/rows_n_609
+    SLICE_X103Y70        FDRE                                         r  u_decoder/core/high_window_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.338    24.480    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X103Y70        FDRE                                         r  u_decoder/core/high_window_reg[21]/C
+                         clock pessimism              0.342    24.821    
+                         clock uncertainty           -0.035    24.786    
+    SLICE_X103Y70        FDRE (Setup_fdre_C_D)        0.030    24.816    u_decoder/core/high_window_reg[21]
+  -------------------------------------------------------------------
+                         required time                         24.816    
+                         arrival time                         -16.109    
+  -------------------------------------------------------------------
+                         slack                                  8.707    
+
+Slack (MET) :             8.794ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[36]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.198ns  (logic 2.218ns (19.807%)  route 8.980ns (80.193%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.004ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.486ns = ( 24.486 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         2.158    13.371    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X104Y60        LUT5 (Prop_lut5_I1_O)        0.267    13.638 r  u_decoder/core/rows/high_window[180]_i_4/O
+                         net (fo=2, routed)           0.393    14.031    u_decoder/core/rows/high_window[180]_i_4_n_0
+    SLICE_X104Y60        LUT6 (Prop_lut6_I5_O)        0.105    14.136 r  u_decoder/core/rows/high_window[52]_i_3/O
+                         net (fo=1, routed)           0.679    14.814    u_decoder/core/rows/high_window[52]_i_3_n_0
+    SLICE_X104Y63        LUT3 (Prop_lut3_I0_O)        0.125    14.939 r  u_decoder/core/rows/high_window[52]_i_2/O
+                         net (fo=4, routed)           0.826    15.766    u_decoder/core/rows/high_window[52]_i_2_n_0
+    SLICE_X101Y63        LUT6 (Prop_lut6_I2_O)        0.264    16.030 r  u_decoder/core/rows/high_window[36]_i_1/O
+                         net (fo=1, routed)           0.000    16.030    u_decoder/core/rows_n_594
+    SLICE_X101Y63        FDRE                                         r  u_decoder/core/high_window_reg[36]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.344    24.486    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X101Y63        FDRE                                         r  u_decoder/core/high_window_reg[36]/C
+                         clock pessimism              0.342    24.827    
+                         clock uncertainty           -0.035    24.792    
+    SLICE_X101Y63        FDRE (Setup_fdre_C_D)        0.032    24.824    u_decoder/core/high_window_reg[36]
+  -------------------------------------------------------------------
+                         required time                         24.824    
+                         arrival time                         -16.030    
+  -------------------------------------------------------------------
+                         slack                                  8.794    
+
+Slack (MET) :             8.813ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[69]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.216ns  (logic 2.215ns (19.748%)  route 9.001ns (80.252%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.012ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.478ns = ( 24.478 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         2.045    13.258    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X107Y68        LUT5 (Prop_lut5_I1_O)        0.267    13.525 r  u_decoder/core/rows/high_window[197]_i_4/O
+                         net (fo=2, routed)           0.515    14.040    u_decoder/core/rows/high_window[197]_i_4_n_0
+    SLICE_X106Y68        LUT6 (Prop_lut6_I5_O)        0.105    14.145 r  u_decoder/core/rows/high_window[69]_i_3/O
+                         net (fo=2, routed)           0.686    14.831    u_decoder/core/rows/high_window[69]_i_3_n_0
+    SLICE_X106Y70        LUT3 (Prop_lut3_I0_O)        0.119    14.950 r  u_decoder/core/rows/high_window[69]_i_2/O
+                         net (fo=4, routed)           0.830    15.780    u_decoder/core/rows/high_window[69]_i_2_n_0
+    SLICE_X100Y72        LUT6 (Prop_lut6_I4_O)        0.267    16.047 r  u_decoder/core/rows/high_window[69]_i_1/O
+                         net (fo=1, routed)           0.000    16.047    u_decoder/core/rows_n_561
+    SLICE_X100Y72        FDRE                                         r  u_decoder/core/high_window_reg[69]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.336    24.478    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X100Y72        FDRE                                         r  u_decoder/core/high_window_reg[69]/C
+                         clock pessimism              0.342    24.819    
+                         clock uncertainty           -0.035    24.784    
+    SLICE_X100Y72        FDRE (Setup_fdre_C_D)        0.076    24.860    u_decoder/core/high_window_reg[69]
+  -------------------------------------------------------------------
+                         required time                         24.860    
+                         arrival time                         -16.047    
+  -------------------------------------------------------------------
+                         slack                                  8.813    
+
+Slack (MET) :             8.816ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[53]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.209ns  (logic 2.215ns (19.761%)  route 8.994ns (80.239%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.012ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.478ns = ( 24.478 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         2.045    13.258    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X107Y68        LUT5 (Prop_lut5_I1_O)        0.267    13.525 r  u_decoder/core/rows/high_window[197]_i_4/O
+                         net (fo=2, routed)           0.515    14.040    u_decoder/core/rows/high_window[197]_i_4_n_0
+    SLICE_X106Y68        LUT6 (Prop_lut6_I5_O)        0.105    14.145 r  u_decoder/core/rows/high_window[69]_i_3/O
+                         net (fo=2, routed)           0.686    14.831    u_decoder/core/rows/high_window[69]_i_3_n_0
+    SLICE_X106Y70        LUT3 (Prop_lut3_I0_O)        0.119    14.950 r  u_decoder/core/rows/high_window[69]_i_2/O
+                         net (fo=4, routed)           0.823    15.773    u_decoder/core/rows/high_window[69]_i_2_n_0
+    SLICE_X100Y72        LUT6 (Prop_lut6_I2_O)        0.267    16.040 r  u_decoder/core/rows/high_window[53]_i_1/O
+                         net (fo=1, routed)           0.000    16.040    u_decoder/core/rows_n_577
+    SLICE_X100Y72        FDRE                                         r  u_decoder/core/high_window_reg[53]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.336    24.478    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X100Y72        FDRE                                         r  u_decoder/core/high_window_reg[53]/C
+                         clock pessimism              0.342    24.819    
+                         clock uncertainty           -0.035    24.784    
+    SLICE_X100Y72        FDRE (Setup_fdre_C_D)        0.072    24.856    u_decoder/core/high_window_reg[53]
+  -------------------------------------------------------------------
+                         required time                         24.856    
+                         arrival time                         -16.040    
+  -------------------------------------------------------------------
+                         slack                                  8.816    
+
+Slack (MET) :             8.863ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[84]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.129ns  (logic 2.218ns (19.929%)  route 8.911ns (80.071%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.004ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.486ns = ( 24.486 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         1.913    13.127    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X103Y65        LUT5 (Prop_lut5_I1_O)        0.267    13.394 r  u_decoder/core/rows/high_window[20]_i_3/O
+                         net (fo=2, routed)           0.382    13.775    u_decoder/core/rows/high_window[20]_i_3_n_0
+    SLICE_X102Y65        LUT6 (Prop_lut6_I0_O)        0.105    13.880 r  u_decoder/core/rows/high_window[148]_i_3/O
+                         net (fo=2, routed)           0.753    14.634    u_decoder/core/rows/high_window[148]_i_3_n_0
+    SLICE_X102Y65        LUT3 (Prop_lut3_I2_O)        0.125    14.759 r  u_decoder/core/rows/high_window[84]_i_2/O
+                         net (fo=4, routed)           0.938    15.697    u_decoder/core/rows/high_window[84]_i_2_n_0
+    SLICE_X99Y63         LUT6 (Prop_lut6_I4_O)        0.264    15.961 r  u_decoder/core/rows/high_window[84]_i_1/O
+                         net (fo=1, routed)           0.000    15.961    u_decoder/core/rows_n_546
+    SLICE_X99Y63         FDRE                                         r  u_decoder/core/high_window_reg[84]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.344    24.486    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X99Y63         FDRE                                         r  u_decoder/core/high_window_reg[84]/C
+                         clock pessimism              0.342    24.827    
+                         clock uncertainty           -0.035    24.792    
+    SLICE_X99Y63         FDRE (Setup_fdre_C_D)        0.032    24.824    u_decoder/core/high_window_reg[84]
+  -------------------------------------------------------------------
+                         required time                         24.824    
+                         arrival time                         -15.961    
+  -------------------------------------------------------------------
+                         slack                                  8.863    
+
+Slack (MET) :             8.889ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[228]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.146ns  (logic 2.414ns (21.658%)  route 8.732ns (78.342%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.002ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.488ns = ( 24.488 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         1.913    13.127    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X103Y65        LUT5 (Prop_lut5_I2_O)        0.281    13.408 r  u_decoder/core/rows/high_window[292]_i_10/O
+                         net (fo=2, routed)           0.381    13.789    u_decoder/core/rows/high_window[292]_i_10_n_0
+    SLICE_X102Y65        LUT6 (Prop_lut6_I5_O)        0.267    14.056 r  u_decoder/core/rows/high_window[276]_i_3/O
+                         net (fo=2, routed)           0.528    14.584    u_decoder/core/rows/high_window[276]_i_3_n_0
+    SLICE_X102Y65        LUT3 (Prop_lut3_I0_O)        0.126    14.710 r  u_decoder/core/rows/high_window[276]_i_2/O
+                         net (fo=4, routed)           0.985    15.695    u_decoder/core/rows/high_window[276]_i_2_n_0
+    SLICE_X98Y60         LUT6 (Prop_lut6_I3_O)        0.283    15.978 r  u_decoder/core/rows/high_window[228]_i_1/O
+                         net (fo=1, routed)           0.000    15.978    u_decoder/core/rows_n_402
+    SLICE_X98Y60         FDRE                                         r  u_decoder/core/high_window_reg[228]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.346    24.488    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X98Y60         FDRE                                         r  u_decoder/core/high_window_reg[228]/C
+                         clock pessimism              0.342    24.829    
+                         clock uncertainty           -0.035    24.794    
+    SLICE_X98Y60         FDRE (Setup_fdre_C_D)        0.072    24.866    u_decoder/core/high_window_reg[228]
+  -------------------------------------------------------------------
+                         required time                         24.866    
+                         arrival time                         -15.978    
+  -------------------------------------------------------------------
+                         slack                                  8.889    
+
+Slack (MET) :             8.903ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[100]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.088ns  (logic 2.039ns (18.389%)  route 9.049ns (81.611%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.004ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.486ns = ( 24.486 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         1.913    13.127    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X103Y65        LUT5 (Prop_lut5_I1_O)        0.267    13.394 r  u_decoder/core/rows/high_window[20]_i_3/O
+                         net (fo=2, routed)           0.382    13.775    u_decoder/core/rows/high_window[20]_i_3_n_0
+    SLICE_X102Y65        LUT6 (Prop_lut6_I0_O)        0.105    13.880 r  u_decoder/core/rows/high_window[148]_i_3/O
+                         net (fo=2, routed)           0.753    14.634    u_decoder/core/rows/high_window[148]_i_3_n_0
+    SLICE_X102Y65        LUT3 (Prop_lut3_I0_O)        0.105    14.739 r  u_decoder/core/rows/high_window[148]_i_2/O
+                         net (fo=4, routed)           1.076    15.814    u_decoder/core/rows/high_window[148]_i_2_n_0
+    SLICE_X99Y63         LUT6 (Prop_lut6_I3_O)        0.105    15.919 r  u_decoder/core/rows/high_window[100]_i_1/O
+                         net (fo=1, routed)           0.000    15.919    u_decoder/core/rows_n_530
+    SLICE_X99Y63         FDRE                                         r  u_decoder/core/high_window_reg[100]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.344    24.486    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X99Y63         FDRE                                         r  u_decoder/core/high_window_reg[100]/C
+                         clock pessimism              0.342    24.827    
+                         clock uncertainty           -0.035    24.792    
+    SLICE_X99Y63         FDRE (Setup_fdre_C_D)        0.030    24.822    u_decoder/core/high_window_reg[100]
+  -------------------------------------------------------------------
+                         required time                         24.822    
+                         arrival time                         -15.919    
+  -------------------------------------------------------------------
+                         slack                                  8.903    
+
+Slack (MET) :             8.911ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.082ns  (logic 2.222ns (20.050%)  route 8.860ns (79.950%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.004ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.486ns = ( 24.486 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         2.124    13.338    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X103Y61        LUT5 (Prop_lut5_I1_O)        0.267    13.605 r  u_decoder/core/rows/high_window[164]_i_4/O
+                         net (fo=2, routed)           0.424    14.029    u_decoder/core/rows/high_window[164]_i_4_n_0
+    SLICE_X102Y61        LUT6 (Prop_lut6_I5_O)        0.105    14.134 r  u_decoder/core/rows/high_window[36]_i_3/O
+                         net (fo=1, routed)           0.708    14.842    u_decoder/core/rows/high_window[36]_i_3_n_0
+    SLICE_X101Y63        LUT3 (Prop_lut3_I0_O)        0.126    14.968 r  u_decoder/core/rows/high_window[36]_i_2/O
+                         net (fo=3, routed)           0.678    15.647    u_decoder/core/rows/high_window[36]_i_2_n_0
+    SLICE_X101Y63        LUT6 (Prop_lut6_I2_O)        0.267    15.914 r  u_decoder/core/rows/high_window[20]_i_1/O
+                         net (fo=1, routed)           0.000    15.914    u_decoder/core/rows_n_610
+    SLICE_X101Y63        FDRE                                         r  u_decoder/core/high_window_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.344    24.486    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X101Y63        FDRE                                         r  u_decoder/core/high_window_reg[20]/C
+                         clock pessimism              0.342    24.827    
+                         clock uncertainty           -0.035    24.792    
+    SLICE_X101Y63        FDRE (Setup_fdre_C_D)        0.032    24.824    u_decoder/core/high_window_reg[20]
+  -------------------------------------------------------------------
+                         required time                         24.824    
+                         arrival time                         -15.914    
+  -------------------------------------------------------------------
+                         slack                                  8.911    
+
+Slack (MET) :             8.955ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[68]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.035ns  (logic 2.218ns (20.100%)  route 8.817ns (79.900%))
+  Logic Levels:           9  (CARRY4=2 LUT3=2 LUT5=3 LUT6=2)
+  Clock Path Skew:        -0.005ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.485ns = ( 24.485 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.314     9.374 r  u_decoder/core/rows/check_high_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.374    u_decoder/core/rows/check_high_reg[3]_i_1_n_0
+    SLICE_X66Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.189     9.563 r  u_decoder/core/rows/check_high_reg[5]_i_1/O[0]
+                         net (fo=68, routed)          1.392    10.954    u_decoder/core/rows/high[4]
+    SLICE_X89Y75         LUT5 (Prop_lut5_I4_O)        0.259    11.213 r  u_decoder/core/rows/high_window[295]_i_21/O
+                         net (fo=164, routed)         1.913    13.127    u_decoder/core/rows/high_window[295]_i_21_n_0
+    SLICE_X103Y65        LUT5 (Prop_lut5_I1_O)        0.267    13.394 r  u_decoder/core/rows/high_window[20]_i_3/O
+                         net (fo=2, routed)           0.382    13.775    u_decoder/core/rows/high_window[20]_i_3_n_0
+    SLICE_X102Y65        LUT6 (Prop_lut6_I0_O)        0.105    13.880 r  u_decoder/core/rows/high_window[148]_i_3/O
+                         net (fo=2, routed)           0.753    14.634    u_decoder/core/rows/high_window[148]_i_3_n_0
+    SLICE_X102Y65        LUT3 (Prop_lut3_I2_O)        0.125    14.759 r  u_decoder/core/rows/high_window[84]_i_2/O
+                         net (fo=4, routed)           0.843    15.602    u_decoder/core/rows/high_window[84]_i_2_n_0
+    SLICE_X99Y64         LUT6 (Prop_lut6_I2_O)        0.264    15.866 r  u_decoder/core/rows/high_window[68]_i_1/O
+                         net (fo=1, routed)           0.000    15.866    u_decoder/core/rows_n_562
+    SLICE_X99Y64         FDRE                                         r  u_decoder/core/high_window_reg[68]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.343    24.485    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X99Y64         FDRE                                         r  u_decoder/core/high_window_reg[68]/C
+                         clock pessimism              0.342    24.826    
+                         clock uncertainty           -0.035    24.791    
+    SLICE_X99Y64         FDRE (Setup_fdre_C_D)        0.030    24.821    u_decoder/core/high_window_reg[68]
+  -------------------------------------------------------------------
+                         required time                         24.821    
+                         arrival time                         -15.866    
+  -------------------------------------------------------------------
+                         slack                                  8.955    
+
+Slack (MET) :             8.963ns  (required time - arrival time)
+  Source:                 u_decoder/core/rows/next_m3[-1111111109]/C
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_decoder/core/high_window_reg[212]/D
+                            (rising edge-triggered cell FDRE clocked by pl_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             pl_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (pl_clk rise@20.000ns - pl_clk rise@0.000ns)
+  Data Path Delay:        11.077ns  (logic 1.938ns (17.496%)  route 9.139ns (82.504%))
+  Logic Levels:           8  (CARRY4=1 LUT3=3 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.001ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.489ns = ( 24.489 - 20.000 ) 
+    Source Clock Delay      (SCD):    4.831ns
+    Clock Pessimism Removal (CPR):    0.342ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pl_clk rise edge)     0.000     0.000 r  
+    U18                                               0.000     0.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000     0.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.429     1.429 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.873     3.302    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     3.387 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.444     4.831    u_decoder/core/rows/sys_clk_IBUF_BUFG
+    SLICE_X65Y56         FDRE                                         r  u_decoder/core/rows/next_m3[-1111111109]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y56         FDRE (Prop_fdre_C_Q)         0.348     5.179 r  u_decoder/core/rows/next_m3[-1111111109]/Q
+                         net (fo=50, routed)          2.047     7.226    u_decoder/core/rows/next_m3[-1111111109]_0
+    SLICE_X94Y76         LUT3 (Prop_lut3_I1_O)        0.242     7.468 r  u_decoder/core/rows/check_high[3]_i_10/O
+                         net (fo=1, routed)           1.486     8.955    u_decoder/core/rows/check_high[3]_i_10_n_0
+    SLICE_X66Y60         LUT5 (Prop_lut5_I4_O)        0.105     9.060 r  u_decoder/core/rows/check_high[3]_i_6/O
+                         net (fo=1, routed)           0.000     9.060    u_decoder/core/rows/check_high[3]_i_6_n_0
+    SLICE_X66Y60         CARRY4 (Prop_carry4_S[3]_O[3])
+                                                      0.211     9.271 r  u_decoder/core/rows/check_high_reg[3]_i_1/O[3]
+                         net (fo=71, routed)          1.953    11.223    u_decoder/core/rows/high[3]
+    SLICE_X89Y76         LUT6 (Prop_lut6_I4_O)        0.250    11.473 r  u_decoder/core/rows/high_window[294]_i_11/O
+                         net (fo=141, routed)         1.578    13.051    u_decoder/core/rows/high_window[294]_i_11_n_0
+    SLICE_X103Y61        LUT3 (Prop_lut3_I1_O)        0.126    13.177 r  u_decoder/core/rows/high_window[292]_i_23/O
+                         net (fo=1, routed)           0.344    13.522    u_decoder/core/rows/high_window[292]_i_23_n_0
+    SLICE_X103Y61        LUT6 (Prop_lut6_I2_O)        0.267    13.789 r  u_decoder/core/rows/high_window[292]_i_12/O
+                         net (fo=2, routed)           0.737    14.526    u_decoder/core/rows/high_window[292]_i_12_n_0
+    SLICE_X100Y63        LUT3 (Prop_lut3_I2_O)        0.125    14.651 r  u_decoder/core/rows/high_window[228]_i_2/O
+                         net (fo=4, routed)           0.993    15.644    u_decoder/core/rows/high_window[228]_i_2_n_0
+    SLICE_X100Y59        LUT6 (Prop_lut6_I2_O)        0.264    15.908 r  u_decoder/core/rows/high_window[212]_i_1/O
+                         net (fo=1, routed)           0.000    15.908    u_decoder/core/rows_n_418
+    SLICE_X100Y59        FDRE                                         r  u_decoder/core/high_window_reg[212]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock pl_clk rise edge)    20.000    20.000 r  
+    U18                                               0.000    20.000 r  sys_clk (IN)
+                         net (fo=0)                   0.000    20.000    sys_clk
+    U18                  IBUF (Prop_ibuf_I_O)         1.363    21.363 r  sys_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.701    23.064    sys_clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077    23.141 r  sys_clk_IBUF_BUFG_inst/O
+                         net (fo=7020, routed)        1.347    24.489    u_decoder/core/sys_clk_IBUF_BUFG
+    SLICE_X100Y59        FDRE                                         r  u_decoder/core/high_window_reg[212]/C
+                         clock pessimism              0.342    24.830    
+                         clock uncertainty           -0.035    24.795    
+    SLICE_X100Y59        FDRE (Setup_fdre_C_D)        0.076    24.871    u_decoder/core/high_window_reg[212]
+  -------------------------------------------------------------------
+                         required time                         24.871    
+                         arrival time                         -15.908    
+  -------------------------------------------------------------------
+                         slack                                  8.963    
+
+
+
+

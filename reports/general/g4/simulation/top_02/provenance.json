@@ -1,0 +1,23 @@
+{
+  "design": "g4",
+  "task": "top",
+  "period_ns": null,
+  "part": "xc7z020clg400-2",
+  "base_commit": "fe023f6f8642392a45acb01468e8dabbc52c3af2",
+  "source_sha256": {
+    "scripts/general/rtl.f": "d9b9d742ebcffe02bbd25ce4077269a635f6fceedbeca07165db34c1e9e2a54a",
+    "scripts/run_sim.py": "2eda0a9189b76a3f5f0ac78e6f47dd7ddd404fc268b254ba6fb81c99f55e8f5a",
+    "scripts/general/run.py": "19975d5d7441de93014410d8e49bd7a4e5b92139cbd72a0f18863b655cabc628",
+    "tb/general/vectors/meta.mem": "d50c50d083c5be1bf60b9cec7b2c229005bbc6b363447924a2b6e7ad768052ef",
+    "tb/general/vectors/program.mem": "1481cf5b2bf348e6b8d8e9de65b5707060e3daa86658369113f8cccb7e649e85",
+    "tb/general/vectors/sweeps.mem": "16b53e106eb22d241f117bcad1ae32677cd7a0d2ad0be956323969b6d88d358c",
+    "tb/general/vectors/tuples.mem": "9fd4936a25793a77819297515b536052f1ed58185f8f3b1df45a1dea3dc739c8",
+    "tb/general/vectors/counts.svh": "a2b584f3b00689aa7639ca38e5fc28530af7aa1c3bb94ebe2e54f5b0d8150cb8",
+    "rtl/general/general_pkg.sv": "3bdc310222997fc4235dd6b04c30bba62292128202b37c97050716342fe974c8",
+    "rtl/general/rank_selector.sv": "b3fb62608cfc62c8dad989fea8e26f3111469634a3e4ac2faedb769cb2f9cd9b",
+    "rtl/general/partition_rows.sv": "f0f1171e953dd799524352c4ca3a061b8b5892b154cc9a28e18c3ddf735b01c5",
+    "rtl/general/row_search.sv": "eda6d6b8508014dcbda060c7db154b4cf8d0b86cea87e2f0f6728d0e1e26b27a",
+    "rtl/general/general_decoder.sv": "d2c1dc146e081365dd42fc7bfb649f2787b039a70aa444ce6f55ad5d39f31caa",
+    "tb/general/tb_top.sv": "14a2bbc04d2d6f1d2110590e0feb22e147d1cee9ea774a90be01b5eda17fbd8d"
+  }
+}

@@ -1,0 +1,22 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_bist -tclbatch test.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Mon Dec 14 18:45:05 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_bist/xsim_script.tcl
+# xsim {tb_bist} -autoloadwcfg -tclbatch {test.tcl}
+Time resolution is 1 ps
+source test.tcl
+## log_wave /tb_bist/dut/*
+## run all
+PASS tb_bist configs=21 frames=805 passed=805 expected_fail=328 max=841 total=80696 header_to_halt=84599
+$finish called at time : 1699240 ns : File "D:/G3S1/VLSI/Project/tb/general/tb_bist.sv" Line 48
+## quit
+INFO: [Common 17-206] Exiting xsim at Mon Dec 14 18:45:09 2026...

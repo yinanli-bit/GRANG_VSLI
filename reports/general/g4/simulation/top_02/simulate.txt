@@ -1,0 +1,23 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_top -tclbatch test.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Mon Dec 14 18:32:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top/xsim_script.tcl
+# xsim {tb_top} -autoloadwcfg -tclbatch {test.tcl}
+Time resolution is 1 ps
+source test.tcl
+## log_wave /tb_top/dut/*
+## run all
+PASS tb_top lanes=4 configs=21 frames=805 failed=328 total=145660 max=1765
+$finish called at time : 1475480 ns : File "D:/G3S1/VLSI/Project/tb/general/tb_top.sv" Line 132
+run: Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 198.770 ; gain = 0.000
+## quit
+INFO: [Common 17-206] Exiting xsim at Mon Dec 14 18:32:52 2026...

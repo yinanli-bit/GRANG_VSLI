@@ -1,0 +1,21 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xelab.bat --debug typical --mt off work.tb_top -s tb_top
+EXIT_CODE: 0
+
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe --debug typical --mt off work.tb_top -s tb_top 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.general_pkg
+Compiling module work.rank_selector
+Compiling module work.partition_rows(LANES=19)
+Compiling module work.row_search(LANES=19)
+Compiling module work.general_decoder(LANES=19)
+Compiling module work.tb_top
+Built simulation snapshot tb_top
