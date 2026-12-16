@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=9.230
+hold_slack_ns=0.047
+setup_start=system_i/orb/inst/regs/decoder/g_input[8].hard_bits_reg[8]/C
+setup_end=system_i/orb/inst/regs/decoder/codeword_out_reg[32]/CE
+hold_start=system_i/orb/inst/regs/decoder/core/tag_reg[pref][5][2]/C
+hold_end=system_i/orb/inst/regs/decoder/core/best_prefix_reg[5][2]/D

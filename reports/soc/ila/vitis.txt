@@ -1,0 +1,19 @@
+****** Xilinx Vitis Development Environment
+****** Vitis v2025.1 (64-bit)
+****** SW Build 6137779 on 2025-05-21-18:10:19
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Vitis Server started on port '63781'.
+Platform ax7020 creation started.
+SDT generated successfully.
+Shutting down Vitis server running on port '63781'
+Traceback (most recent call last):
+  File "D:\G3S1\VLSI\Project\soc\scripts\vitis_app.py", line 17, in <module>
+    platform = client.create_platform_component(name="ax7020", hw_design=str(out/"soc.xsa"),
+        cpu="ps7_cortexa9_0", os="standalone", domain_name="bare")
+  File "C:\Xilinx\2025.1\Vitis\cli\vitis\cli_client.py", line 1713, in create_platform_component
+    raise exc_type(f"{exc_value}") from None
+Exception: Cannot create platform, status = StatusCode.UNKNOWN,
+
+            details = 'Application error processing RPC''

@@ -1,0 +1,18 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xvlog.bat -sv -i D:\G3S1\VLSI\Project D:\G3S1\VLSI\Project\rtl\general\general_pkg.sv D:\G3S1\VLSI\Project\rtl\general\rank_selector.sv D:\G3S1\VLSI\Project\rtl\general\landslide.sv D:\G3S1\VLSI\Project\rtl\general\landslide_search.sv D:\G3S1\VLSI\Project\rtl\general\general_decoder.sv D:\G3S1\VLSI\Project\soc\rtl\orb_regs.sv D:\G3S1\VLSI\Project\soc\rtl\orb_axi.v D:\G3S1\VLSI\Project\soc\tb\tb_axi.sv
+EXIT_CODE: 0
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/general/general_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/general/rank_selector.sv" into library work
+INFO: [VRFC 10-311] analyzing module rank_selector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/general/landslide.sv" into library work
+INFO: [VRFC 10-311] analyzing module landslide
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/general/landslide_search.sv" into library work
+INFO: [VRFC 10-311] analyzing module landslide_search
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/rtl/general/general_decoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module general_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/soc/rtl/orb_regs.sv" into library work
+INFO: [VRFC 10-311] analyzing module orb_regs
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/soc/rtl/orb_axi.v" into library work
+INFO: [VRFC 10-311] analyzing module orb_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/soc/tb/tb_axi.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_axi

@@ -1,5 +1,11 @@
 # ORBGRAND · V1 基线、V2 Abbas 复现与 V3 架构优化
 
+## AX7020 · 冻结 L8 与 PS+PL
+
+[集成说明、寄存器表、上板步骤和验收清单](docs/V3_GENERAL_PS_PL_INTEGRATION.md) · [源码和测试](soc) · [独立报告](reports/soc)
+
+保留原 877 帧纯 PL 双 ROM 自检。新增 GP0 AXI4-Lite、KEY1 启动、PS 裸机信道和串口实验。两套 50 MHz PS+PL 工程已导出 bit、DCP、XSA，调试版另有 LTX。AXI 回归 877 帧通过，独立 Cortex-A9 ELF 与 RTL 联合仿真 121 帧通过。本机 Vitis 平台创建受安装缺项阻塞，ELF 由 Clang/LLD 链接。纯 PL 和 PS+PL 均待实板验证，尚无板测通信曲线。
+
 ## V3-General · 八错 Landslide
 
 [设计、实测和复现命令](docs/V3_GENERAL_OPTIMIZATION.md) · [配置与向量清单](tb/general/vectors/profiles.json) · [分组性能](reports/general/landslide_profiles.csv) · [综合与布线](reports/general/landslide_implementation.csv) · [核验记录](reports/general/landslide_validation.json)

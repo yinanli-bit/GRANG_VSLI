@@ -1,0 +1,7 @@
+period_ns=20.000
+setup_slack_ns=8.996
+hold_slack_ns=0.029
+setup_start=system_i/orb/inst/regs/decoder/sorter/g_local[7].local_min_reg[7][9]/C
+setup_end=system_i/orb/inst/regs/decoder/sorter/remaining_reg[0]/D
+hold_start=system_i/analyzer/inst/ila_core_inst/u_ila_regs/MU_SRL[21].mu_srl_reg/parallel_dout_reg[5]/C
+hold_end=system_i/analyzer/inst/ila_core_inst/u_ila_regs/MU_SRL[21].mu_srl_reg/parallel_dout_reg[4]/D

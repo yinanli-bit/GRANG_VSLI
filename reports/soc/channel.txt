@@ -1,0 +1,22 @@
+PASS 201 rounding/clip cases, 32 signed values at all 64 offsets
+PASS n=7 k=4 encoder H syndrome BPSK AWGN LLR Q5 samples=14000 mean=0.0041787 variance=0.5514824 target=0.5520877
+PASS n=31 k=21 encoder H syndrome BPSK AWGN LLR Q5 samples=62000 mean=0.0027935 variance=0.4631451 target=0.4657066
+PASS n=64 k=48 encoder H syndrome BPSK AWGN LLR Q5 samples=128000 mean=0.0003630 variance=0.4195442 target=0.4206382
+C channel only: BCH31, 2000 random words/point, seed=12345, same words/noise by scale
+db scale clips/62000 fraction mean_distinct_magnitudes
+0 0.0625 0 0.000000 4.689
+0 0.125 0 0.000000 7.9305
+0 0.25 757 0.012210 12.8615
+0 1 39696 0.640258 9.3085
+2 0.0625 0 0.000000 5.993
+2 0.125 3 0.000048 10.123
+2 0.25 6428 0.103677 14.093
+2 1 49476 0.798000 6.676
+4 0.0625 0 0.000000 7.625
+4 0.125 434 0.007000 12.533
+4 0.25 22992 0.370839 11.78
+4 1 56530 0.911774 4.238
+6 0.0625 0 0.000000 9.433
+6 0.125 8122 0.131000 12.7235
+6 0.25 45021 0.726145 7.2475
+6 1 60398 0.974161 2.6965
