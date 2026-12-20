@@ -7,7 +7,10 @@ enum { READY=1, BUSY=2, DONE=4, FAIL=8, INVALID=16, ILLEGAL=32, TIMEOUT=64,
        LOAD=128, CFG_READY=256, KEY=512 };
 enum { RESET=1, CLEAR=2, CONFIGURE=4, START=8, ACK=16 };
 enum { OK, TIMED_OUT, IO_ERROR };
-#define PL_HZ 50000000u
+#ifndef PL_MHZ
+#define PL_MHZ 100
+#endif
+#define PL_HZ (PL_MHZ * 1000000u)
 #define TICKS_PER_S (666666666.0/2)
 
 uint32_t read_reg(unsigned addr);

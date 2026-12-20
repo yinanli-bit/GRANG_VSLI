@@ -1,0 +1,28 @@
+{
+  "design": "l8",
+  "task": "bist",
+  "period_ns": 10.0,
+  "part": "xc7z020clg400-2",
+  "base_commit": "a56d6cb8ecdce5b7484b49dc618cc9d637421a1d",
+  "source_sha256": {
+    "build/l8_frozen/rtl.f": "58472098fa5145587abf0d92fc6d03296365c7e958877ec72414327ccdb8dca3",
+    "scripts/run_sim.py": "2eda0a9189b76a3f5f0ac78e6f47dd7ddd404fc268b254ba6fb81c99f55e8f5a",
+    "scripts/general/run.py": "741acae754000b83716e9731a21c6378c799d456365860ce1106c39c0974696f",
+    "tb/general/vectors/program.mem": "aecab65d9ddf278fee66b4159a1d5c6c8f6177e70c1524e744f6f61212466f1f",
+    "tb/general/vectors/counts.svh": "21bf938ace9a179e3213e593d9f10b76b328dded943da59d185c9fa24de48063",
+    "board/ax7020.xdc": "176db44b1a04babfd99cb95b00cf48f227e547ea04959ac54e71233a6f6e3b78",
+    "tb/general/vectors/control.mem": "acb5c9d06e93ef7e7904bd40e48916dbdf2cb72d3b3fd912f9f4e638b766fbbf",
+    "tb/general/vectors/meta.mem": "d27f066e862dccf7773d1565f49a3a6bf8abb8d89fa09b23ba7fdf5fc1890087",
+    "tb/general/vectors/payload.mem": "ac4a502a4a575c2d4c9c4ade5e51e57d98f03ab807d9ec8c28e95208b16978fe",
+    "tb/general/vectors/sweeps.mem": "61f60bafc8c70d5d4a0eccd0588c84e04ed43eaf80e703d14b6e0a56d2b3c692",
+    "tb/general/vectors/tuples.mem": "b377a9399d0def96d7b96da22c4b8e0f1de84c2903b819b9060b211716b764a7",
+    "build/l8_frozen/general_pkg.sv": "eb227f31af0eab5f741ba37fced93e2f6795add96a4ae86dc24b925c599b1c07",
+    "build/l8_frozen/rank_selector.sv": "b3fb62608cfc62c8dad989fea8e26f3111469634a3e4ac2faedb769cb2f9cd9b",
+    "build/l8_frozen/landslide.sv": "208db363fa081f4c7aadd84fb631b9f2ded5f16cd0eef61008ee16ce532c29c3",
+    "build/l8_frozen/landslide_search.sv": "292968694dd1416aeb55b116989307912baef6b06866d7067e2bb2b197e71a19",
+    "build/l8_frozen/general_decoder.sv": "a067894cb0d7a5a175d7326ca0744e525cde7ae59fdb08880fa1cfe025955143",
+    "board/general/ax7020_general.sv": "49f3d568c4f4ac38c202112594a391e65798ebb057ba146ea1deb21a2de7a041",
+    "board/general/ax7020_l8_100.sv": "17a8044e3c66c9c982e238c4b683e8dde3f3619fdc8b0825411d7f1c4a591dd4",
+    "tb/general/tb_bist_100.sv": "62d2e06cb4eebf84926727cbee9bc995d666c50fc006d39118445332cdfa422a"
+  }
+}

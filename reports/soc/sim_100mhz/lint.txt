@@ -1,0 +1,17 @@
+%Warning-UNUSEDSIGNAL: soc/rtl/orb_axi.v:13:22: Signal is not used: 's_axi_awprot'
+                                              : ... note: In instance 'orb_axi'
+   13 |     input wire [2:0] s_axi_awprot,
+      |                      ^~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.047
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: soc/rtl/orb_axi.v:24:22: Signal is not used: 's_axi_arprot'
+                                              : ... note: In instance 'orb_axi'
+   24 |     input wire [2:0] s_axi_arprot,
+      |                      ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: build/l8_frozen/rank_selector.sv:14:44: Bits of signal are not used: 'best'[11:6]
+                                                             : ... note: In instance 'orb_axi.regs.decoder.sorter'
+   14 |     key_t leaves [0:N-1], local_min [0:7], best;
+      |                                            ^~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.047 devel rev v5.046-127-g9180eebdb
+- Verilator: Built from 0.188 MB sources in 8 modules, into 0.641 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.256 s (elab=0.031, cvt=0.104, bld=0.000); cpu 0.162 s on 1 threads; allocated 38.711 MB

@@ -1,0 +1,27 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xsim.bat tb_axi -tclbatch sim.tcl
+EXIT_CODE: 0
+
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Sun Dec 20 10:41:38 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_axi/xsim_script.tcl
+# xsim {tb_axi} -autoloadwcfg -tclbatch {sim.tcl}
+Time resolution is 1 ps
+source sim.tcl
+## log_wave /tb_axi/key_n /tb_axi/dut/regs/pending
+## run 119 ms
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:28 . Memory (MB): peak = 199.121 ; gain = 0.000
+## log_wave /tb_axi/dut/regs/*
+## run all
+PASS KEY1 100 MHz, 2 sync + 2000000 ticks, 20 ms, bounce/hold/busy
+PASS tb_axi configs=31 frames=877 expected_fail=359 total=67347 peak=730
+$finish called at time : 121301330 ns : File "D:/G3S1/VLSI/Project/soc/tb/tb_axi.sv" Line 160
+## quit
+INFO: xsimkernel Simulation Memory Usage: 20096 KB (Peak: 20096 KB), Simulation CPU Usage: 89406 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 10:43:10 2026...

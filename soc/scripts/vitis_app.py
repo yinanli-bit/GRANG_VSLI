@@ -7,7 +7,8 @@ import vitis
 root = Path(__file__).resolve().parents[2]
 variant = os.environ.get("ORB_VARIANT","ila")
 assert variant in ("ila","plain")
-out = root/"build/soc"/variant
+# Match io.h's default PL_MHZ when the IDE supplies no compiler override.
+out = root/"build/soc"/(variant+"_100mhz")
 ws = Path(os.environ.get("ORB_WORKSPACE", str(out/"workspace"))).resolve()
 src = root/"soc/ps"
 assert (out/"soc.xsa").is_file()

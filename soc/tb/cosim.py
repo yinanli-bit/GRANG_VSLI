@@ -2,6 +2,8 @@
 from pathlib import Path
 from ctypes import CDLL, c_uint32
 from collections import deque
+import argparse
+import hashlib
 import contextlib
 import io
 import math
@@ -20,13 +22,18 @@ from model.orbgrand import decode, ABBAS_SCHEDULE, quantize, hard_decision
 from soc.pc.collect import capture, diagnostic
 from soc.tb.channel import next32
 
-bus = CDLL('build/soc/cosim/bus.so')
+parser=argparse.ArgumentParser()
+parser.add_argument('--mhz',type=int,choices=(50,100),default=100)
+mhz=parser.parse_args().mhz
+work=Path('build/soc/cosim_100mhz')
+firmware=Path('build/soc/arm_100mhz' if mhz==100 else 'build/soc/arm')/'orb.elf'
+bus = CDLL(str(work/'bus.so'))
 bus.get.restype = c_uint32
 bus.init()
 cpu = Uc(UC_ARCH_ARM,UC_MODE_ARM)
 cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_A9)
 cpu.mem_map(0x100000,8<<20)
-with open('build/soc/arm/orb.elf','rb') as stream:
+with firmware.open('rb') as stream:
     elf = ELFFile(stream)
     for seg in elf.iter_segments():
         if seg['p_type']=='PT_LOAD':
@@ -172,7 +179,11 @@ class SimPort:
 
 def main():
     global inject,stop_at
-    assert 'MANUAL BCH31 AWGN' in run()
+    banner=run()
+    assert 'MANUAL BCH31 AWGN' in banner
+    if mhz==100:
+        assert 'PL_HZ=100000000' in banner
+    print('ELF',firmware,hashlib.sha256(firmware.read_bytes()).hexdigest())
     assert 'MSG=0x12345' in run('MSG 0x12345')
     for bad in ['CW 0x1','MSG 01','MSG 0x200000','FRAMES 0','SEED 0','SCALE nan','CODE BAD',
                 'HW 9','LW 41','MODE ZZ','SWEEP 2 1 1','X'*330]:
@@ -196,7 +207,9 @@ def main():
     run('CODE HAM7')
     run('CW 0000000')
     run('LLR 1 -1 -1 -1 -1 -1 -1')
-    assert 'PL_CW=0x0' in run('RUN')
+    one=run('RUN')
+    assert 'PL_CW=0x0' in one and f'CYCLES=5 US={5/mhz:.3f}' in one
+    print(f'PASS manual 5 cycles = {5/mhz:.3f} us')
     run('CODE CRC64')
     run('LLR '+' '.join(['-16','15','0','-1']*16))
     assert 'DIRECT' in run('RUN')
@@ -213,6 +226,13 @@ def main():
         verify_counts(row,len(records)-36+i*12)
         assert int(row['valid'])==12 and float(row['db'])==i
         assert int(row['total_cycles'])==sum(x[2] for x in records[-36+i*12:][:12])
+        total=int(row['total_cycles'])
+        assert int(row['pl_hz'])==mhz*1000000
+        assert math.isclose(float(row['core_mbps']),21*12*mhz/total)
+        assert math.isclose(float(row['historical_mbps']),21*12*mhz/(total+12))
+        assert math.isclose(float(row['system_mbps']),21*12*333.333333/int(row['ps_ticks']))
+        print('PASS CSV',row['pl_hz'],'Hz, BCH31 cycles',total,'core/historical Mbps',
+              row['core_mbps'],row['historical_mbps'])
         assert float(row['post_ber'])==float(f"{int(row['post_bits'])/(31*12):.10g}")
     assert sum(int(x['undetected']) for x in sweep)>0
     assert sum(int(x['exhausted']) for x in sweep)>0
@@ -227,7 +247,7 @@ def main():
     assert row['timeouts']=='1' and row['valid']=='0' and row['attempted']=='1' and bus.get(44)==9
     assert rows(run('RUN'))[0]['valid']=='12'
     print('PASS busy lock, STOP, forced hardware timeout, reset and automatic H reload')
-    out=Path(tempfile.mkdtemp(dir='build/soc/cosim'))
+    out=Path(tempfile.mkdtemp(dir=work))
     with contextlib.redirect_stdout(io.StringIO()):
         for index in [40,50,300,820]:
             cmds,expected=diagnostic(index)
@@ -236,7 +256,9 @@ def main():
             cmds=['MODE BATCH','CODE BCH31',f'LW {lw}',f'HW {hw}','SEED 12345','FRAMES 10','SWEEP 0 2 1']
             capture(SimPort(),cmds,out/f'lw{lw}',True,10,source='simulation')
     print('PASS PC diagnostics 40/50/300/820, independent BCH error counts, simulated UART collection')
-    Path('build/soc/cosim/latest').write_text(str(out.relative_to(Path.cwd())))
+    (work/'latest').write_text(str(out.relative_to(Path.cwd())))
+    print('Input and (codeword, fail, cycles) SHA256',
+          hashlib.sha256(repr((inputs,records)).encode()).hexdigest())
     print('PASS ARM ELF + RTL vs Python:',len(records),'valid frames,',headers,'headers. Synthetic timer only.')
 
 

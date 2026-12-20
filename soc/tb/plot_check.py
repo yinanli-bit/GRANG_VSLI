@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from soc.pc.plot import plot
 
-out=Path(Path('build/soc/cosim/latest').read_text())
+out=Path(Path('build/soc/cosim_100mhz/latest').read_text())
 files=list(out.glob('*.csv'))
 assert len(files)==2
 plot(files,out/'plots','simulation')

@@ -1,13 +1,16 @@
 # Vivado 2025.1 project flow. No device or cable operations.
 set root [file normalize [file join [file dirname [info script]] ../..]]
-set variant [lindex $argv 0]
+lassign $argv variant mhz
 if {$variant ni {plain ila}} {error "select plain or ila"}
-set build [file join $root build soc $variant]
-set reports [file join $root reports soc $variant]
+if {$mhz ni {50 100}} {error "specify FCLK0 MHz (50 or 100)"}
+set hz [expr {$mhz*1000000}]
+set period [format %.3f [expr {1000.0/$mhz}]]
+set build [file join $root build soc ${variant}_${mhz}mhz]
+set reports [file join $root reports soc ${variant}_${mhz}mhz]
 file mkdir $reports
 set_param general.maxThreads 2
-create_project -force soc $build -part xc7z020clg400-2
-set f [open $root/scripts/general/rtl.f]
+create_project soc $build -part xc7z020clg400-2
+set f [open $root/build/l8_frozen/rtl.f]
 while {[gets $f file] >= 0} {if {$file ne ""} {add_files -norecurse $root/$file}}
 close $f
 add_files -norecurse [list $root/soc/rtl/orb_regs.sv $root/soc/rtl/orb_axi.v]
@@ -31,13 +34,14 @@ set_property -dict [list \
     CONFIG.PCW_UART1_BAUD_RATE {115200} \
     CONFIG.PCW_UART_PERIPHERAL_FREQMHZ {100} \
     CONFIG.PCW_USE_M_AXI_GP0 {1} \
-    CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {50}] $ps
+    CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ $mhz] $ps
 apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config \
     {make_external "FIXED_IO, DDR" apply_board_preset "0" Master "Disable" Slave "Disable"} $ps
 set bridge [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:* bridge]
 set_property -dict [list CONFIG.NUM_SI 1 CONFIG.NUM_MI 1] $bridge
 set reset [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:* reset]
 create_bd_cell -type module -reference orb_axi orb
+set_property CONFIG.DEBOUNCE [expr {$hz/50}] [get_bd_cells orb]
 connect_bd_intf_net [get_bd_intf_pins ps7/M_AXI_GP0] [get_bd_intf_pins bridge/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins bridge/M00_AXI] [get_bd_intf_pins orb/S_AXI]
 connect_bd_net [get_bd_pins ps7/FCLK_RESET0_N] [get_bd_pins reset/ext_reset_in]
@@ -58,6 +62,18 @@ if {$variant eq "ila"} {
 assign_bd_address -offset 0x43C00000 -range 64K -target_address_space [get_bd_addr_spaces ps7/Data] [get_bd_addr_segs orb/S_AXI/*]
 validate_bd_design
 if {[get_property CONFIG.C_EXT_RESET_HIGH $reset] != 0} {error "Expected active-low FCLK reset"}
+if {[get_property CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ $ps] != $mhz} {error "FCLK0 mismatch"}
+set log [open $reports/clock_config.txt w]
+puts $log "DEBOUNCE=[get_property CONFIG.DEBOUNCE [get_bd_cells orb]]"
+puts $log "C_EXT_RESET_HIGH=[get_property CONFIG.C_EXT_RESET_HIGH $reset]"
+set pins {ps7/FCLK_CLK0 ps7/M_AXI_GP0_ACLK reset/slowest_sync_clk bridge/aclk orb/aclk}
+if {$variant eq "ila"} {lappend pins analyzer/clk}
+foreach pin $pins {
+    set freq [get_property CONFIG.FREQ_HZ [get_bd_pins $pin]]
+    puts $log "$pin=$freq"
+    if {$freq != $hz} {error "Clock propagation mismatch on $pin: $freq"}
+}
+close $log
 save_bd_design
 report_property -all $ps -file $reports/ps7.txt
 report_property -all [get_bd_addr_segs ps7/Data/*orb*] -file $reports/address.txt
@@ -80,7 +96,6 @@ report_utilization -file $reports/synth.rpt
 report_utilization -hierarchical -file $reports/synth_hierarchical.rpt
 close_design
 build_run impl_1 -to_step write_bitstream
-set period 20.000
 source $root/scripts/implementation_reports.tcl
 report_clock_utilization -file $reports/clock_utilization.rpt
 report_clocks -file $reports/clocks.rpt

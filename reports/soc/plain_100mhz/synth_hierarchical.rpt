@@ -1,0 +1,51 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Sun Dec 20 10:42:55 2026
+| Host         : liyinan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/G3S1/VLSI/Project/reports/soc/plain_100mhz/synth_hierarchical.rpt
+| Design       : system_wrapper
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------------+------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                     Instance                     |                     Module                     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------------------------+------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| system_wrapper                                   |                                          (top) |       5197 |       4689 |     506 |    2 | 3703 |      0 |      0 |          0 |
+|   (system_wrapper)                               |                                          (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   system_i                                       |                                         system |       5197 |       4689 |     506 |    2 | 3703 |      0 |      0 |          0 |
+|     orb                                          |                                   system_orb_0 |       4679 |       4173 |     506 |    0 | 3030 |      0 |      0 |          0 |
+|       inst                                       |                                        orb_axi |       4679 |       4173 |     506 |    0 | 3030 |      0 |      0 |          0 |
+|         (inst)                                   |                                        orb_axi |         37 |         37 |       0 |    0 |   90 |      0 |      0 |          0 |
+|         regs                                     |                                       orb_regs |       4642 |       4136 |     506 |    0 | 2940 |      0 |      0 |          0 |
+|           (regs)                                 |                                       orb_regs |        409 |        409 |       0 |    0 |  496 |      0 |      0 |          0 |
+|           decoder                                |                                general_decoder |       4233 |       3727 |     506 |    0 | 2444 |      0 |      0 |          0 |
+|             (decoder)                            |                                general_decoder |       1177 |       1161 |      16 |    0 | 1650 |      0 |      0 |          0 |
+|             core                                 |                               landslide_search |       1467 |        977 |     490 |    0 |  635 |      0 |      0 |          0 |
+|               (core)                             |                               landslide_search |       1183 |        693 |     490 |    0 |  556 |      0 |      0 |          0 |
+|               gen_rows                           |                                      landslide |        284 |        284 |       0 |    0 |   79 |      0 |      0 |          0 |
+|             sorter                               |                                  rank_selector |       1589 |       1589 |       0 |    0 |  159 |      0 |      0 |          0 |
+|     bridge                                       |                                system_bridge_0 |        479 |        478 |       0 |    1 |  640 |      0 |      0 |          0 |
+|       inst                                       |                                        bd_2d1a |        479 |        478 |       0 |    1 |  640 |      0 |      0 |          0 |
+|         s00_nodes                                |                          s00_nodes_imp_1BW0HSI |         60 |         60 |       0 |    0 |  167 |      0 |      0 |          0 |
+|         s00_entry_pipeline                       |                 s00_entry_pipeline_imp_1FD8FT4 |        395 |        395 |       0 |    0 |  434 |      0 |      0 |          0 |
+|           s00_mmu                                |                               bd_2d1a_s00mmu_0 |        169 |        169 |       0 |    0 |  211 |      0 |      0 |          0 |
+|             inst                                 |                             sc_mmu_v1_0_15_top |        169 |        169 |       0 |    0 |  211 |      0 |      0 |          0 |
+|               gen_endpoint.decerr_slave_inst     |                    sc_mmu_v1_0_15_decerr_slave |         55 |         55 |       0 |    0 |   41 |      0 |      0 |          0 |
+|               ar_reg_stall                       |   sc_util_v1_0_4_axi_reg_stall__parameterized0 |         45 |         45 |       0 |    0 |   76 |      0 |      0 |          0 |
+|               aw_reg_stall                       | sc_util_v1_0_4_axi_reg_stall__parameterized0_7 |         46 |         46 |       0 |    0 |   76 |      0 |      0 |          0 |
+|           s00_si_converter                       |                               bd_2d1a_s00sic_0 |        215 |        215 |       0 |    0 |  191 |      0 |      0 |          0 |
+|             inst                                 |                    sc_si_converter_v1_0_15_top |        215 |        215 |       0 |    0 |  191 |      0 |      0 |          0 |
+|               gen_axilite_conv.axilite_conv_inst |           sc_si_converter_v1_0_15_axilite_conv |        213 |        213 |       0 |    0 |  187 |      0 |      0 |          0 |
++--------------------------------------------------+------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+

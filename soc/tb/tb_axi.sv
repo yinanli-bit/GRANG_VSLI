@@ -2,7 +2,9 @@
 module tb_axi;
     `include "tb/general/vectors/counts.svh"
     logic clk=0, reset_n=0, key_n=1;
-    always #10 clk=~clk;
+    localparam int MHZ=`PL_MHZ;
+    localparam int DEBOUNCE=MHZ*20000; // 20 ms, same as BD
+    always #(500/MHZ) clk=~clk;
     logic [15:0] aw, ar;
     logic [31:0] wd;
     logic [3:0] st;
@@ -12,7 +14,7 @@ module tb_axi;
     wire [31:0] rd;
     wire [3:0] led_n;
     wire [127:0] trace_bus;
-    orb_axi #(.DEBOUNCE(6)) dut (
+    orb_axi #(.DEBOUNCE(DEBOUNCE)) dut (
         .aclk(clk),.aresetn(reset_n),.key_n,.led_n,.trace_bus,
         .s_axi_awaddr(aw),.s_axi_awvalid(av),.s_axi_awready(ardy),.s_axi_awprot(3'b0),
         .s_axi_wdata(wd),.s_axi_wstrb(st),.s_axi_wvalid(wv),.s_axi_wready(wrdy),
@@ -69,7 +71,7 @@ module tb_axi;
     logic [31:0] s,lo,hi,c;
     int f=0, headers=0, fails=0, total=0, peak=0, n, columns, fd;
     initial begin
-        #20000000; $fatal(1,"AXI deadlock");
+        #200000000; $fatal(1,"AXI deadlock");
     end
     initial begin
         $readmemh("program.mem",stream);
@@ -90,14 +92,21 @@ module tb_axi;
         wr(8,8); check(12,32,32); wr(8,2);
         wr(16,1); wr(8,4); check(12,16,17); wr(8,2);
         wr(20,1); check(12,32,32); wr(8,1);
+        repeat(DEBOUNCE+4) @(negedge clk);
         key_n=0; repeat(3) @(negedge clk); key_n=1;
         repeat(12) @(negedge clk); check(12,0,512);
-        key_n=0; repeat(20) @(negedge clk); check(12,512,512);
-        wr(8,16); repeat(20) @(negedge clk); check(12,0,512);
-        key_n=1; repeat(12) @(negedge clk); wr(44,3);
+        key_n=0;
+        repeat(DEBOUNCE+1) @(negedge clk);
+        if (dut.regs.pending) $fatal(1,"early button event");
+        @(negedge clk);
+        if (!dut.regs.pending) $fatal(1,"late button event");
+        check(12,512,512);
+        wr(8,16); repeat(DEBOUNCE+4) @(negedge clk); check(12,0,512);
+        key_n=1; repeat(DEBOUNCE+4) @(negedge clk); wr(44,3);
         if (led_n!==4'b1100) $fatal(1,"LED");
-        key_n=0; repeat(14) @(negedge clk); wr(44,0);
-        repeat(20) @(negedge clk); check(12,0,512); key_n=1;
+        key_n=0; repeat(DEBOUNCE+4) @(negedge clk); wr(44,0);
+        repeat(DEBOUNCE+4) @(negedge clk); check(12,0,512); key_n=1;
+        $display("PASS KEY1 %0d MHz, 2 sync + %0d ticks, 20 ms, bounce/hold/busy",MHZ,DEBOUNCE);
         // Reset aborts an incomplete load, also an outstanding half-write.
         wr(16,stream[0][21:0]); wr(8,4); wr(20,0,0,1);
         wr(8,8); check(12,162,163); check(24,0);

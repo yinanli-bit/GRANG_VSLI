@@ -34,7 +34,7 @@ def reference(m, msg):
                 sum(((x>>i)&1)<<j for j,i in enumerate((0,2,4,5)))==msg)
 
 def main():
-    work=root/'build/soc'
+    work=root/'build/soc/channel_test'
     work.mkdir(parents=True,exist_ok=True)
     dll=work/'link.dll'
     subprocess.run(['gcc','-Wall','-Wextra','-Werror','-O2','-fPIC','-shared',str(root/'soc/ps/link.c'),

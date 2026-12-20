@@ -1,0 +1,11 @@
+ELF build/soc/arm/orb.elf d23c1999e5f3f55d663365eba290bfe9f979a0e977399798208c5f8003f5e9db
+PASS boot, malformed commands, KEY1, clean BCH, seed replay and H reuse
+PASS manual 5 cycles = 0.100 us
+PASS CSV 50000000 Hz, BCH31 cycles 620 core/historical Mbps 20.32258065 19.93670886
+PASS CSV 50000000 Hz, BCH31 cycles 503 core/historical Mbps 25.04970179 24.46601942
+PASS CSV 50000000 Hz, BCH31 cycles 516 core/historical Mbps 24.41860465 23.86363636
+PASS direct HAM7/CRC64, 3-point BCH sweep, CSV, exhaustion and undetected errors
+PASS busy lock, STOP, forced hardware timeout, reset and automatic H reload
+PASS PC diagnostics 40/50/300/820, independent BCH error counts, simulated UART collection
+Input and (codeword, fail, cycles) SHA256 543dce3572ac6ee02bdf475cd0d25c2516c8ea5712fd25fb329bfc10585b6ece
+PASS ARM ELF + RTL vs Python: 121 valid frames, 9 headers. Synthetic timer only.

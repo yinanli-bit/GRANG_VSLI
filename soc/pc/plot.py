@@ -20,7 +20,7 @@ def plot(files,out,source='uart'):
         if len({tuple(r[k] for k in ('code','lw','hw','scale','seed','pl_hz')) for r in rows})!=1:
             raise ValueError('split configurations into separate CSV files')
         a=rows[0]
-        label=f"{a['code']} LW{a['lw']}/HW{a['hw']} α={a['scale']} ({file.stem})"
+        label=f"{a['code']} {int(a['pl_hz'])/1e6:g} MHz LW{a['lw']}/HW{a['hw']} α={a['scale']} ({file.stem})"
         groups.append((label,sorted(rows,key=lambda r:float(r['db']))))
     charts={'ber':('Coded BER',['pre_ber','post_ber']),'bler':('BLER',['pre_bler','post_bler']),
             'mean':('Mean cycles',['avg_cycles']),'max':('Maximum cycles',['max_cycles']),

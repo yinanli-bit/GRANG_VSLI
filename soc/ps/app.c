@@ -51,9 +51,9 @@ static void status(void) {
     static const char *const states[]={"IDLE","READY","RUNNING","COMPLETE","ERROR"};
     static const char *const modes[]={"AWGN","CLEAN","DIRECT"};
     say("%s %s %s %s SNR=%.6g END=%.6g STEP=%.6g LW=%u HW=%u FRAMES=%u SEED=%u RNG=%u SCALE=%.8g "
-        "MSG=0x%llX CW=0x%llX PL=0x%03X\r\n",states[state],p.batch?"BATCH":"MANUAL",names[m.code],
+        "MSG=0x%llX CW=0x%llX PL=0x%03X PL_HZ=%u\r\n",states[state],p.batch?"BATCH":"MANUAL",names[m.code],
         p.batch?"AWGN":modes[p.source],p.db,p.step?p.end:p.db,p.step,p.lw,p.hw,p.frames,p.seed,rng,p.scale,
-        (unsigned long long)message(&m,p.tx),(unsigned long long)p.tx,(unsigned)read_reg(STATUS));
+        (unsigned long long)message(&m,p.tx),(unsigned long long)p.tx,(unsigned)read_reg(STATUS),PL_HZ);
     if (state!=RUNNING) send_text("READY. Press KEY1 to start.\r\n");
 }
 

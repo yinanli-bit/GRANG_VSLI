@@ -1,0 +1,20 @@
+COMMAND: C:\Xilinx\2025.1\Vivado\bin\xvlog.bat -sv -i D:\G3S1\VLSI\Project -d LANES=8 D:\G3S1\VLSI\Project\build\l8_frozen\general_pkg.sv D:\G3S1\VLSI\Project\build\l8_frozen\rank_selector.sv D:\G3S1\VLSI\Project\build\l8_frozen\landslide.sv D:\G3S1\VLSI\Project\build\l8_frozen\landslide_search.sv D:\G3S1\VLSI\Project\build\l8_frozen\general_decoder.sv D:\G3S1\VLSI\Project\board\general\ax7020_general.sv D:\G3S1\VLSI\Project\board\general\ax7020_l8_100.sv D:\G3S1\VLSI\Project\tb\general\tb_bist_100.sv C:\Xilinx\2025.1\Vivado\data\verilog\src\glbl.v
+EXIT_CODE: 0
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/build/l8_frozen/general_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/build/l8_frozen/rank_selector.sv" into library work
+INFO: [VRFC 10-311] analyzing module rank_selector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/build/l8_frozen/landslide.sv" into library work
+INFO: [VRFC 10-311] analyzing module landslide
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/build/l8_frozen/landslide_search.sv" into library work
+INFO: [VRFC 10-311] analyzing module landslide_search
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/build/l8_frozen/general_decoder.sv" into library work
+INFO: [VRFC 10-311] analyzing module general_decoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/board/general/ax7020_general.sv" into library work
+INFO: [VRFC 10-311] analyzing module ax7020_general
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/board/general/ax7020_l8_100.sv" into library work
+INFO: [VRFC 10-311] analyzing module ax7020_l8_100
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/G3S1/VLSI/Project/tb/general/tb_bist_100.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_bist_100
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Xilinx/2025.1/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl

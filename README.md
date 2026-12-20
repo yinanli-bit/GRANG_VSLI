@@ -2,6 +2,8 @@
 
 ## AX7020 · 冻结 L8 与 PS+PL
 
+**2026-12-20 上板入口**　[100 MHz 文件、回归、时序对比和 50 MHz 备用步骤](docs/L8_100MHZ.md)。升频工程从 Git 导出经原 50 MHz 哈希核对的 L8，保留当前分支已有的核心文件差异。实板验证由操作者完成。
+
 [集成说明、寄存器表、上板步骤和验收清单](docs/V3_GENERAL_PS_PL_INTEGRATION.md) · [源码和测试](soc) · [独立报告](reports/soc)
 
 保留原 877 帧纯 PL 双 ROM 自检。新增 GP0 AXI4-Lite、KEY1 启动、PS 裸机信道和串口实验。两套 50 MHz PS+PL 工程已导出 bit、DCP、XSA，调试版另有 LTX。AXI 回归 877 帧通过，独立 Cortex-A9 ELF 与 RTL 联合仿真 121 帧通过。本机 Vitis 平台创建受安装缺项阻塞，ELF 由 Clang/LLD 链接。纯 PL 和 PS+PL 均待实板验证，尚无板测通信曲线。
