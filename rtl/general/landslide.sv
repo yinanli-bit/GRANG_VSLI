@@ -9,16 +9,16 @@ module landslide (
     output logic running,
     output logic [5:0] upper, residual,
     output logic [1:0] span,
-    output general_pkg::prefix_t prefix,
+    output general_pkg::prefix_t prefix, //当前前缀中的排名
     output wire band_end, final_band
 );
     import general_pkg::*;
-    logic [3:0] h;
-    logic [5:0] triangle;
-    logic [5:0] spare [3:HW];
-    logic [HW:3] movable;
-    logic [3:0] pivot, level;
-    logic [5:0] left;
+    logic [3:0] h; //当前搜索的 HW
+    logic [5:0] triangle; //当前 HW 的最小 LW，即三角数
+    logic [5:0] spare [3:HW]; //该位置及其右侧完成基础阶梯后剩余的重量
+    logic [HW:3] movable; //当前槽位是否允许增加
+    logic [3:0] pivot, level; //pivot为下一次 Landslide 发生的位置，level为pivot 更新后的排名
+    logic [5:0] left; //完成此次移动后的剩余重量
     // spare[p] = U - sum(larger slot numbers) - p*x[p] - p*(p-1)/2.
     // Raising x[p] by one and rebuilding the minimal suffix costs p.
     for (genvar p=3; p<=HW; p++) begin : g_drop

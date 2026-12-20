@@ -19,8 +19,8 @@ module decoder_core_abbas (
     wire [R-1:0] s_comp;
     wire [LANES-1:0] lane_valid,lane_hit;
     wire array_hit;
-    wire [BUS_W-1:0] winning_bus;
-    wire [SLOT_W-1:0] winning_slot;
+    wire [BUS_W-1:0] winning_bus;//b
+    wire [SLOT_W-1:0] winning_slot;//j
     wire [N-1:0] batch_mask;
     wire check_hit=(check_zero && sc_reg=='0) ||
                    (check_single && single_shift[0 +: R]==sc_reg) || (check_batch && array_hit);

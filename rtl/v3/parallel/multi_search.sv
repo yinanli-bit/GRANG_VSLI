@@ -46,7 +46,7 @@ module multi_search (
         localparam int SIZE=(g+1)*GROUP<=COUNT ? GROUP : COUNT-g*GROUP;
         wire [SIZE-1:0] match=hits[g*GROUP +: SIZE];
         // x & -x isolates the first hit, with zero mapping to zero.
-        wire [SIZE-1:0] first=match & (~match + 1'b1);
+        wire [SIZE-1:0] first=match & (~match + 1'b1); //保留候选编号最小的
         mask_t winner;
         for (genvar i=0; i<SIZE; i++) begin : g_lane
             localparam int K_LANE=g*GROUP+i;

@@ -11,10 +11,11 @@ module odd_even_sorter (
     // the last odd phase acts on an already sorted vector.
     localparam int PASSES = (N+1)/2;
     typedef logic [Q+INDEX_W-1:0] key_t;
-    key_t keys [0:N-1], even [0:N-1], odd [0:N-1];
+    key_t keys [0:N-1], even [0:N-1], odd [0:N-1];//keys为时序寄存器，保存上一轮结果。even和odd为组合信号，保存偶数/奇数位置比较结果。
     logic [$clog2(PASSES)-1:0] pass;
 
     always_comb begin
+        //同一个 Phase 中的15个比较单元并行工作，even与odd串联工作
         for (int i=0; i<N-1; i+=2) begin
             {even[i],even[i+1]} = (keys[i] > keys[i+1]) ?
                 {keys[i+1],keys[i]} : {keys[i],keys[i+1]};

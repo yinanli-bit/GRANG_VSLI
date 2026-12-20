@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+//并行装载的寄存器窗口
 module syndrome_windows (
     input logic clk, rst, load,
     input logic [bch_config_pkg::LW_W-1:0] lw,
@@ -16,15 +17,16 @@ module syndrome_windows (
     // a=0 checks HW2/3; a=lambda4>0 folds HW4 (Fig.8/9).
     // Loading multiplexers are ONLY before these registers. Every check lane
     // reads constant physical slots, never dynamically addressed H columns.
+    //LOAD信号到，所有寄存器并行装载，同时更新，下一周期就可以进行XOR/NOR/优先编码器的计算
     for (genvar slot=0; slot<PAIR_SLOTS; slot++) begin : g_pair
-        wire signed [7:0] rank1 = 8'(lw)-8'(3*int'(fold))-8'(slot+1);
+        wire signed [7:0] rank1 = 8'(lw)-8'(3*int'(fold))-8'(slot+1);//SR1[l]=s_(m-3a-l) = s_(lw-3*fold-slot-1)，slot从0开始，而物理槽位是1-based
         always_ff @(posedge clk) begin
             if (rst) begin
                 sr1[slot*R +: R] <= '0;
                 sr2[slot*R +: R] <= '0;
             end else if (load) begin
                 sr1[slot*R +: R] <= (rank1>0) ? sorted_h[(int'(rank1)-1)*R +: R] : '0;
-                sr2[slot*R +: R] <= sorted_h[(slot+int'(fold))*R +: R];
+                sr2[slot*R +: R] <= sorted_h[(slot+int'(fold))*R +: R];//SR2[j]=s_(j+a) = s_(slot+fold)
             end
         end
     end

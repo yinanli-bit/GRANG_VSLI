@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+//优先选择最小总线的最小命中位，组合逻辑，立即输出
 module abbas_priority_encoder (
     input logic [abbas_config_pkg::LANES-1:0] lane_hit,
     input logic [bch_config_pkg::LW_W-1:0] lw,
